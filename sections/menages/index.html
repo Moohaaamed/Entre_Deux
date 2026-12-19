@@ -1,0 +1,579 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/entre-deux-mark.svg">
+  <title>ENTRE-DEUX — 02 / Ménages &amp; Structure par âge (2014–2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'atlantic-navy': '#0E2239',
+        'alabaster-cream': '#F6F4EF',
+        'saffron-terracotta': '#D45B2C',
+        'cedar-teal': '#1D6B68',
+        'limestone': '#E4DFD4',
+        'ink-charcoal': '#1B1C1D',
+        'light-primary': '#0E2239',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F3149',
+        'light-on-primary-container': '#EAF1FF',
+        'light-secondary': '#A63A0B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1A00',
+        'light-tertiary': '#1A6966',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3F0EE',
+        'light-on-tertiary-container': '#003735',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F4EF',
+        'light-on-background': '#1B1C1D',
+        'light-surface': '#F6F4EF',
+        'light-surface-dim': '#E4DFD4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE5',
+        'light-surface-container': '#E8E4DB',
+        'light-surface-container-high': '#DFDAD0',
+        'light-surface-container-highest': '#D5CFC3',
+        'light-on-surface': '#1B1C1D',
+        'light-surface-variant': '#E0E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#6E7178',
+        'light-outline-variant': '#C9C5BC',
+        'light-inverse-surface': '#0E2239',
+        'light-inverse-on-surface': '#F6F4EF',
+        'light-inverse-primary': '#9AACCA',
+        'dark-primary': '#B5C8E6',
+        'dark-on-primary': '#071C33',
+        'dark-primary-container': '#1F3149',
+        'dark-on-primary-container': '#D3E4FF',
+        'dark-secondary': '#FF9F7A',
+        'dark-on-secondary': '#4D1500',
+        'dark-secondary-container': '#822800',
+        'dark-on-secondary-container': '#FFDBCF',
+        'dark-tertiary': '#8CD3CF',
+        'dark-on-tertiary': '#003735',
+        'dark-tertiary-container': '#00504D',
+        'dark-on-tertiary-container': '#A8F0EB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E2239',
+        'dark-on-background': '#F6F4EF',
+        'dark-surface': '#0E2239',
+        'dark-surface-dim': '#071C33',
+        'dark-surface-bright': '#1F3149',
+        'dark-surface-container-lowest': '#071C33',
+        'dark-surface-container-low': '#152942',
+        'dark-surface-container': '#1F3149',
+        'dark-surface-container-high': '#2A3E59',
+        'dark-surface-container-highest': '#354861',
+        'dark-on-surface': '#F6F4EF',
+        'dark-surface-variant': '#354861',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9197',
+        'dark-outline-variant': '#354861',
+        'dark-inverse-surface': '#F6F4EF',
+        'dark-inverse-on-surface': '#1B1C1D',
+        'dark-inverse-primary': '#0E2239',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-stat': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    html, body { font-family: 'Lato', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+<link rel="stylesheet" href="../../assets/css/language.css">
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-secondary selection:text-light-on-secondary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+        <div class="h-14 flex items-center justify-between border-b border-light-outline-variant/60">
+          <div class="flex items-center gap-gutter-md">
+            <a href="../../index.html" class="inline-flex items-center gap-gutter-sm font-headline text-title-lg font-bold tracking-tight text-light-primary uppercase"><img src="../../assets/images/entre-deux-mark.svg" class="w-9 h-9 shrink-0" alt="" aria-hidden="true">ENTRE-DEUX</a>
+            <span class="hidden md:inline-block font-mono text-label-sm uppercase text-light-secondary">Une région. Des rythmes inégaux.</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="hidden sm:inline-block font-mono text-label-sm text-light-on-surface-variant">CASABLANCA-SETTAT · 33.57°N 7.59°W</span>
+            <div class="language-switcher"><select class="language-select" aria-label="Langue" title="Langue"><option value="fr">FR</option><option value="en">EN</option><option value="ar">&#1593;&#1585;&#1576;&#1610;</option></select></div><button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 border border-light-outline-variant rounded-sm font-mono text-label-sm uppercase text-light-primary">Menu</button>
+          </div>
+        </div>
+        <nav aria-label="Navigation principale" class="hidden lg:flex items-center justify-between h-11 font-mono text-label-sm uppercase">
+          <div class="flex items-center gap-gutter-md overflow-x-auto nav-scroll">
+            <a href="../../index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Accueil</a>
+            <a href="../demographie/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">01 Démographie</a>
+            <a href="../urbanisation/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">02 Urbanisation</a>
+            <a href="../menages/index.html" aria-current="page" class="whitespace-nowrap py-2.5 text-light-primary font-semibold border-b-2 border-light-secondary"><span class="text-light-secondary mr-1">●</span>02 Ménages</a>
+            <a href="../education/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">03 Éducation</a>
+            <a href="../sante/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">04 Santé</a>
+            <a href="../travail/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">06 Travail</a>
+            <a href="../conditions/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">07 Conditions de vie</a>
+          </div>
+          <a href="../../methodologie.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Méthodologie</a><a href="../../transversal.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Vue transversale</a>
+        </nav>
+      </div>
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm font-mono text-label-sm uppercase">
+          <a href="../../index.html" class="py-1.5 text-light-on-surface-variant">Accueil</a>
+          <a href="../demographie/index.html" class="py-1.5 text-light-on-surface-variant">01 / Démographie &amp; Urbanisation</a>
+            <a href="../urbanisation/index.html" class="py-1.5 text-light-on-surface-variant">02 / Urbanisation ? En cours</a>
+          <a href="../menages/index.html" class="py-1.5 text-light-primary font-semibold">02 / Ménages &amp; âges</a>
+          <a href="../education/index.html" class="py-1.5 text-light-on-surface-variant">03 / Éducation</a>
+          <a href="../sante/index.html" class="py-1.5 text-light-on-surface-variant">04 / Santé &amp; AMO</a>
+          <a href="../travail/index.html" class="py-1.5 text-light-on-surface-variant">05 / Marché du travail</a>
+          <a href="../conditions/index.html" class="py-1.5 text-light-on-surface-variant">07 / Conditions de vie</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HERO -->
+      <section class="bg-light-inverse-surface text-light-inverse-on-surface py-section border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-lg mb-gutter-lg border-b border-light-outline-variant/30">
+            <span class="font-mono text-label-sm uppercase text-dark-secondary">02 / Profil des ménages &amp; Structure par âge · 2014–2026</span>
+            <span class="font-mono text-label-sm uppercase text-light-inverse-primary">Casablanca-Settat · Enquête visuelle</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-7">
+              <h1 data-design-text-token="display-xl" class="font-headline text-display-xl-mobile md:text-display-xl text-light-inverse-on-surface text-balance">
+                Des foyers plus restreints et une population qui vieillit.
+              </h1>
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <p class="font-body text-body-md text-light-inverse-on-surface/85">
+                La pyramide des âges se rétrécit à la base et s&#39;élargit au sommet, tandis que la nucléarisation des foyers fait croître le nombre de ménages deux fois plus vite que la population.
+              </p>
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30">
+                <div>
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Taille 2024</span>
+                  <span class="font-headline text-headline-md text-light-inverse-on-surface tabular-nums">3,80 pers.</span>
+                </div>
+                <div>
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">60 ans et +</span>
+                  <span class="font-headline text-headline-md text-dark-secondary tabular-nums">11,6 %</span>
+                </div>
+                <div>
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Vieillissement</span>
+                  <span class="font-headline text-headline-md text-dark-tertiary tabular-nums">30,6 → 52,4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: INTERACTIVE POPULATION PYRAMID (ALABASTER CREAM) -->
+      <section class="py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-light-outline-variant">
+            <div>
+              <span class="font-mono text-label-sm uppercase text-light-secondary">01 — La pyramide des âges (2014–2026)</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-1">
+                Un basculement continu de la base vers le sommet
+              </h2>
+            </div>
+            <div class="flex items-center gap-gutter-xs font-mono text-label-sm">
+              <button type="button" data-yr="2014" class="pyr-btn px-gutter-md py-1.5 border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant rounded-sm">2014 (RGPH)</button>
+              <button type="button" data-yr="2024" class="pyr-btn px-gutter-md py-1.5 border border-light-primary bg-light-primary text-light-on-primary rounded-sm">2024 (RGPH)</button>
+              <button type="button" data-yr="2026" class="pyr-btn px-gutter-md py-1.5 border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant rounded-sm">2026 (Proj.)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg rounded-md">
+              <div class="flex items-center justify-between pb-gutter-sm mb-gutter-md border-b border-light-outline-variant font-mono text-label-sm">
+                <span class="text-light-primary font-semibold">◀ HOMMES (% pop. totale)</span>
+                <span id="pyr-source" class="uppercase text-light-on-surface-variant">2024 · RGPH (Recensement)</span>
+                <span class="text-light-secondary font-semibold">FEMMES (% pop. totale) ▶</span>
+              </div>
+              <div id="pyramid-container" class="flex flex-col gap-1"></div>
+            </div>
+
+            <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg rounded-md flex flex-col gap-gutter-md">
+                <span class="font-mono text-label-sm uppercase text-light-secondary">Mutation des grands groupes (2014 → 2026)</span>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex justify-between items-baseline border-b border-light-outline-variant pb-2">
+                    <span class="font-body text-body-sm font-semibold">Jeunes (0–14 ans)</span>
+                    <span class="font-mono text-label-sm text-light-primary tabular-nums">26,8 % → 24,0 % → 23,4 %</span>
+                  </div>
+                  <div class="flex justify-between items-baseline border-b border-light-outline-variant pb-2">
+                    <span class="font-body text-body-sm font-semibold">Actifs (15–59 ans)</span>
+                    <span class="font-mono text-label-sm text-light-tertiary tabular-nums">65,0 % → 64,4 % → 64,3 %</span>
+                  </div>
+                  <div class="flex justify-between items-baseline">
+                    <span class="font-body text-body-sm font-semibold">Seniors (60 ans et +)</span>
+                    <span class="font-mono text-label-sm text-light-secondary font-semibold tabular-nums">8,2 % → 11,6 % → 12,3 %</span>
+                  </div>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  Les 0–4 ans reculent de 9,4 % (2014) à 7,0 % (2026), tandis que la part des 60+ progresse de +49,8 % en relatif.
+                </p>
+              </div>
+
+              <div class="bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg rounded-md">
+                <span class="font-mono text-label-sm uppercase text-dark-secondary block mb-1">Indice de vieillissement</span>
+                <p class="font-headline text-headline-lg text-light-inverse-on-surface tabular-nums">30,6 → 52,4</p>
+                <p class="font-body text-body-sm text-light-inverse-on-surface/80 mt-1">
+                  Nombre de seniors (60+) pour 100 jeunes (0–14 ans) entre 2014 et 2026. Le ratio de dépendance passe de 46,6 % à 45,3 %.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: NUCLEARIZATION & URBAN/RURAL GAP (SAFFRON TERRACOTTA) -->
+      <section class="py-section-lg bg-light-secondary text-light-on-secondary border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-label-sm uppercase text-light-secondary-container">02 — Logement &amp; Nucléarisation</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-secondary">
+                Les ménages croissent deux fois plus vite que la population.
+              </h2>
+              <p class="font-body text-body-md text-light-on-secondary/90">
+                Entre 2014 et 2024, la région gagne +461 628 ménages (+29,6 % contre +12,1 % pour la population). À Casablanca même, les ménages progressent de +11,0 % alors que le nombre d&#39;habitants recule de −4,2 %.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 bg-light-inverse-surface text-light-inverse-on-surface p-gutter-xl rounded-md flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex justify-between font-mono text-label-sm">
+                  <span>POPULATION (INDICE 2014 = 100)</span>
+                  <span class="text-dark-tertiary font-semibold">112,1 (+12,1 %)</span>
+                </div>
+                <div class="w-full h-4 bg-dark-surface-container rounded-sm overflow-hidden">
+                  <div class="h-full bg-dark-tertiary" style="width:76%"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex justify-between font-mono text-label-sm">
+                  <span>MÉNAGES (INDICE 2014 = 100)</span>
+                  <span class="text-dark-secondary font-semibold">129,6 (+29,6 %)</span>
+                </div>
+                <div class="w-full h-4 bg-dark-surface-container rounded-sm overflow-hidden">
+                  <div class="h-full bg-dark-secondary" style="width:100%"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-outline-variant/30">
+                <div>
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Milieu urbain (2014 → 2026)</span>
+                  <p class="font-headline text-headline-md text-light-inverse-on-surface tabular-nums">4,20 → 3,48 pers.</p>
+                  <span class="font-mono text-label-sm text-dark-tertiary">−0,72 pers. / ménage</span>
+                </div>
+                <div>
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Milieu rural (2014 → 2026)</span>
+                  <p class="font-headline text-headline-md text-light-inverse-on-surface tabular-nums">5,20 → 4,12 pers.</p>
+                  <span class="font-mono text-label-sm text-dark-secondary">−1,08 pers. / ménage</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: 9 TERRITORIES MATRIX TABLE (WARM SAND) -->
+      <section class="py-section-lg bg-light-surface-container-high border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-light-outline-variant">
+            <div>
+              <span class="font-mono text-label-sm uppercase text-light-secondary">03 — Trajectoire des 9 territoires (2014–2026)</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-1">
+                Taille moyenne des ménages par territoire et milieu
+              </h2>
+            </div>
+            <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">Casablanca 3,50 vs Sidi Bennour 4,30 (2024)</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-mono text-label-sm uppercase text-light-on-surface-variant">
+                  <th class="py-3 px-4">Territoire</th>
+                  <th class="py-3 px-4">Profil</th>
+                  <th class="py-3 px-4 text-right">2014 (RGPH)</th>
+                  <th class="py-3 px-4 text-right">2024 (RGPH)</th>
+                  <th class="py-3 px-4 text-right">2026 (Proj.)</th>
+                  <th class="py-3 px-4 text-right">Urbain 2024</th>
+                  <th class="py-3 px-4 text-right">Rural 2024</th>
+                  <th class="py-3 px-4">Baisse 2014→2026</th>
+                </tr>
+              </thead>
+              <tbody id="menages-table-body" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- METHODOLOGIE & CHAPTER NAV -->
+      <section id="methodologie" class="py-section bg-light-tertiary-container border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl pb-gutter-lg border-b border-light-outline-variant">
+            <div>
+              <h3 class="font-mono text-label-sm uppercase text-light-primary mb-gutter-sm">Sources &amp; Méthode</h3>
+              <ul class="font-mono text-label-sm text-light-on-surface-variant space-y-1">
+                <li>• HCP — RGPH 2014 &amp; RGPH 2024 (ménages et structure par âge)</li>
+                <li>• HCP — Estimations intercensitaires 2015–2023 &amp; projections 2025–2026</li>
+                <li>• HCP — Annuaire statistique du Maroc (tableau 2-3)</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-mono text-label-sm uppercase text-light-primary mb-gutter-sm">Conclusion sociale</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                La baisse de la taille des ménages maintient une forte pression sur le logement et les équipements de proximité, tandis que le vieillissement rapide appelle une adaptation des soins et des retraites.
+              </p>
+            </div>
+          </div>
+          <div class="pt-gutter-lg flex flex-col sm:flex-row justify-between gap-gutter-md font-mono text-label-sm uppercase">
+            <a href="../demographie/index.html" class="text-light-primary hover:text-light-secondary transition-colors">← Chapitre précédent : 01 / Démographie</a>
+            <a href="../education/index.html" class="text-light-secondary hover:text-light-primary font-semibold transition-colors">Chapitre suivant : 03 / Éducation →</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-section">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant/30">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-sm font-headline text-headline-md font-bold tracking-tight uppercase"><img src="../../assets/images/entre-deux-mark.svg" class="w-9 h-9 shrink-0" alt="" aria-hidden="true">ENTRE-DEUX</span>
+            <span class="font-mono text-label-sm uppercase text-dark-secondary">Atlas territorial de Casablanca-Settat · 2014–2024</span>
+            <p class="font-body text-body-sm text-light-inverse-on-surface/80 max-w-sm">
+              Une région. Des rythmes inégaux. Enquête visuelle et cartographique sur les disparités territoriales.
+            </p>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-gutter-xs font-mono text-label-sm">
+            <span class="uppercase text-light-inverse-primary mb-1">Dimensions</span>
+            <a href="../demographie/index.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">01 Démographie &amp; Urbanisation</a>
+            <a href="../menages/index.html" class="text-dark-secondary font-semibold">02 Ménages &amp; âges →</a>
+            <a href="../education/index.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">03 Éducation</a>
+            <a href="../sante/index.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">04 Santé &amp; AMO</a>
+            <a href="../travail/index.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">05 Marché du travail</a>
+            <a href="../conditions/index.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">07 Conditions de vie</a><a href="../../methodologie.html" class="py-1.5 text-light-on-surface-variant">M&#233;thodologie &amp; sources</a><a href="../../transversal.html" class="py-1.5 text-light-on-surface-variant">Vue transversale</a>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-xs font-mono text-label-sm">
+            <span class="uppercase text-light-inverse-primary mb-1">Sources</span>
+            <span class="text-light-inverse-on-surface/80">HCP — RGPH 2014 &amp; 2024</span>
+            <span class="text-light-inverse-on-surface/80">HCP — Projections 2025–2026</span>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-col sm:flex-row justify-between gap-gutter-sm font-mono text-label-sm text-light-inverse-on-surface/60">
+          <span>ENTRE-DEUX · Atlas territorial de Casablanca-Settat</span>
+          <span>2014–2024</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const PYRAMID = {
+      "2014": {
+        src: "2014 · RGPH (Recensement)",
+        rows: [
+          {age:"75+ ans",h:1.0,f:1.2},{age:"70-74 ans",h:0.8,f:0.9},{age:"65-69 ans",h:1.0,f:1.0},{age:"60-64 ans",h:1.5,f:1.5},
+          {age:"55-59 ans",h:2.1,f:2.0},{age:"50-54 ans",h:2.6,f:2.6},{age:"45-49 ans",h:3.0,f:3.1},{age:"40-44 ans",h:3.4,f:3.5},
+          {age:"35-39 ans",h:3.7,f:3.9},{age:"30-34 ans",h:4.2,f:4.3},{age:"25-29 ans",h:4.4,f:4.5},{age:"20-24 ans",h:4.6,f:4.7},
+          {age:"15-19 ans",h:4.3,f:4.3},{age:"10-14 ans",h:4.4,f:4.2},{age:"5-9 ans",h:4.5,f:4.3},{age:"0-4 ans",h:4.8,f:4.6}
+        ]
+      },
+      "2024": {
+        src: "2024 · RGPH (Recensement)",
+        rows: [
+          {age:"75+ ans",h:1.2,f:1.4},{age:"70-74 ans",h:1.2,f:1.3},{age:"65-69 ans",h:1.7,f:1.7},{age:"60-64 ans",h:2.1,f:2.2},
+          {age:"55-59 ans",h:2.4,f:2.5},{age:"50-54 ans",h:2.9,f:3.0},{age:"45-49 ans",h:3.2,f:3.3},{age:"40-44 ans",h:3.8,f:3.8},
+          {age:"35-39 ans",h:3.8,f:3.8},{age:"30-34 ans",h:3.9,f:3.8},{age:"25-29 ans",h:3.7,f:3.6},{age:"20-24 ans",h:3.9,f:3.7},
+          {age:"15-19 ans",h:4.1,f:3.9},{age:"10-14 ans",h:4.5,f:4.3},{age:"5-9 ans",h:4.1,f:3.9},{age:"0-4 ans",h:3.7,f:3.5}
+        ]
+      },
+      "2026": {
+        src: "2026 · Projection démographique HCP",
+        rows: [
+          {age:"75+ ans",h:1.3,f:1.5},{age:"70-74 ans",h:1.4,f:1.4},{age:"65-69 ans",h:1.8,f:1.9},{age:"60-64 ans",h:2.2,f:2.3},
+          {age:"55-59 ans",h:2.5,f:2.6},{age:"50-54 ans",h:2.9,f:3.0},{age:"45-49 ans",h:3.3,f:3.4},{age:"40-44 ans",h:3.7,f:3.7},
+          {age:"35-39 ans",h:3.8,f:3.7},{age:"30-34 ans",h:3.8,f:3.7},{age:"25-29 ans",h:3.8,f:3.6},{age:"20-24 ans",h:3.9,f:3.7},
+          {age:"15-19 ans",h:4.2,f:4.0},{age:"10-14 ans",h:4.4,f:4.2},{age:"5-9 ans",h:4.0,f:3.8},{age:"0-4 ans",h:3.6,f:3.4}
+        ]
+      }
+    };
+
+    const TERRITORIES = [
+      { name: "Préf. de Casablanca", profile: "Métropole", y14: 4.10, y24: 3.50, y26: 3.38, u24: 3.50, r24: null },
+      { name: "Préf. de Mohammedia", profile: "Littoral urbain", y14: 4.30, y24: 3.70, y26: 3.58, u24: 3.63, r24: 3.94 },
+      { name: "Prov. de Nouaceur", profile: "Couronne croissance", y14: 4.30, y24: 3.70, y26: 3.58, u24: 3.76, r24: 3.64 },
+      { name: "Prov. de Médiouna", profile: "Couronne croissance", y14: 4.50, y24: 3.78, y26: 3.64, u24: 3.78, r24: 3.78 },
+      { name: "Prov. de Berrechid", profile: "Transition urbaine", y14: 4.60, y24: 3.98, y26: 3.86, u24: 3.75, r24: 4.38 },
+      { name: "Prov. de Benslimane", profile: "Transition urbaine", y14: 4.60, y24: 4.03, y26: 3.92, u24: 3.72, r24: 4.41 },
+      { name: "Prov. d'El Jadida", profile: "Pôle côtier", y14: 4.60, y24: 4.12, y26: 4.02, u24: 3.69, r24: 4.43 },
+      { name: "Prov. de Settat", profile: "Intérieur rural", y14: 5.00, y24: 4.22, y26: 4.06, u24: 3.77, r24: 4.50 },
+      { name: "Prov. de Sidi Bennour", profile: "Plaine rurale", y14: 5.10, y24: 4.30, y26: 4.14, u24: 3.90, r24: 4.40 }
+    ];
+
+    let pyrYear = "2024";
+    const fmt = (n, d=2) => n === null ? "n.d." : n.toFixed(d).replace(".", ",");
+
+    function renderPyramid() {
+      const data = PYRAMID[pyrYear];
+      document.getElementById("pyr-source").textContent = data.src;
+      const wrap = document.getElementById("pyramid-container");
+      const maxPct = 5.2;
+      wrap.innerHTML = data.rows.map(r => {
+        const wH = (r.h / maxPct) * 100;
+        const wF = (r.f / maxPct) * 100;
+        const isSenior = ["60-64 ans","65-69 ans","70-74 ans","75+ ans"].includes(r.age);
+        const hCol = isSenior ? "bg-light-tertiary" : "bg-light-primary";
+        const fCol = isSenior ? "bg-light-secondary" : "bg-light-secondary/80";
+        return `
+          <div class="grid grid-cols-11 items-center gap-2 py-0.5 text-xs">
+            <div class="col-span-4 flex items-center justify-end gap-1.5">
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${fmt(r.h,1)}</span>
+              <div class="w-full h-3.5 bg-light-surface-container rounded-sm flex justify-end overflow-hidden">
+                <div class="h-full ${hCol}" style="width:${wH}%"></div>
+              </div>
+            </div>
+            <div class="col-span-3 text-center font-mono text-label-sm ${isSenior ? 'text-light-secondary font-semibold' : 'text-light-primary'}">${r.age}</div>
+            <div class="col-span-4 flex items-center gap-1.5">
+              <div class="w-full h-3.5 bg-light-surface-container rounded-sm overflow-hidden">
+                <div class="h-full ${fCol}" style="width:${wF}%"></div>
+              </div>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">${fmt(r.f,1)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("menages-table-body");
+      tbody.innerHTML = TERRITORIES.map(t => {
+        const diff = t.y26 - t.y14;
+        const barW = Math.min(100, Math.abs(diff) / 1.0 * 100);
+        return `
+          <tr class="hover:bg-light-surface-container-low/60 transition-colors">
+            <td class="py-3 px-4 font-semibold text-light-primary">${t.name}</td>
+            <td class="py-3 px-4 font-mono text-label-sm text-light-on-surface-variant">${t.profile}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums">${fmt(t.y14)}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums font-semibold text-light-primary">${fmt(t.y24)}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums text-light-tertiary">${fmt(t.y26)}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums">${fmt(t.u24)}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums text-light-on-surface-variant">${fmt(t.r24)}</td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <div class="w-16 h-2 bg-light-surface-container rounded-sm overflow-hidden">
+                  <div class="h-full bg-light-secondary" style="width:${barW}%"></div>
+                </div>
+                <span class="font-mono text-label-sm text-light-secondary tabular-nums">${fmt(diff)}</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".pyr-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pyrYear = btn.dataset.yr;
+        document.querySelectorAll(".pyr-btn").forEach(b => {
+          const active = b.dataset.yr === pyrYear;
+          b.className = active
+            ? "pyr-btn px-gutter-md py-1.5 border border-light-primary bg-light-primary text-light-on-primary rounded-sm"
+            : "pyr-btn px-gutter-md py-1.5 border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant rounded-sm";
+        });
+        renderPyramid();
+      });
+    });
+
+    document.getElementById("mobile-menu-toggle").addEventListener("click", () => {
+      document.getElementById("mobile-nav-drawer").classList.toggle("hidden");
+    });
+
+    renderPyramid();
+    renderTable();
+  </script>
+
+
+<script src="../../assets/js/language.js"></script>
+</body></html>

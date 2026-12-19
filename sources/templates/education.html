@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENTRE-DEUX — 04 / Éducation · Casablanca-Settat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'atlantic-navy': '#0E2239',
+        'alabaster-cream': '#F6F4EF',
+        'saffron-terracotta': '#D45B2C',
+        'cedar-teal': '#1D6B68',
+        'limestone': '#E4DFD4',
+        'ink-charcoal': '#1B1C1D',
+        'light-primary': '#0E2239',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F3149',
+        'light-on-primary-container': '#EAF1FF',
+        'light-secondary': '#A63A0B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1A00',
+        'light-tertiary': '#1A6966',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3F0EE',
+        'light-on-tertiary-container': '#003735',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F4EF',
+        'light-on-background': '#1B1C1D',
+        'light-surface': '#F6F4EF',
+        'light-surface-dim': '#E4DFD4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE5',
+        'light-surface-container': '#E8E4DB',
+        'light-surface-container-high': '#DFDAD0',
+        'light-surface-container-highest': '#D5CFC3',
+        'light-on-surface': '#1B1C1D',
+        'light-surface-variant': '#E0E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#6E7178',
+        'light-outline-variant': '#C9C5BC',
+        'light-inverse-surface': '#0E2239',
+        'light-inverse-on-surface': '#F6F4EF',
+        'light-inverse-primary': '#9AACCA',
+        'dark-primary': '#B5C8E6',
+        'dark-on-primary': '#071C33',
+        'dark-primary-container': '#1F3149',
+        'dark-on-primary-container': '#D3E4FF',
+        'dark-secondary': '#FF9F7A',
+        'dark-on-secondary': '#4D1500',
+        'dark-secondary-container': '#822800',
+        'dark-on-secondary-container': '#FFDBCF',
+        'dark-tertiary': '#8CD3CF',
+        'dark-on-tertiary': '#003735',
+        'dark-tertiary-container': '#00504D',
+        'dark-on-tertiary-container': '#A8F0EB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E2239',
+        'dark-on-background': '#F6F4EF',
+        'dark-surface': '#0E2239',
+        'dark-surface-dim': '#071C33',
+        'dark-surface-bright': '#1F3149',
+        'dark-surface-container-lowest': '#071C33',
+        'dark-surface-container-low': '#152942',
+        'dark-surface-container': '#1F3149',
+        'dark-surface-container-high': '#2A3E59',
+        'dark-surface-container-highest': '#354861',
+        'dark-on-surface': '#F6F4EF',
+        'dark-surface-variant': '#354861',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9197',
+        'dark-outline-variant': '#354861',
+        'dark-inverse-surface': '#F6F4EF',
+        'dark-inverse-on-surface': '#1B1C1D',
+        'dark-inverse-primary': '#0E2239',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-stat': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,600;0,700;1,600&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .atlas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(23, 37, 43, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 37, 43, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary selection:text-light-on-secondary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- PERSISTENT TWO-TIER EDITORIAL HEADER (Identical shell to Accueil) -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-14 flex items-center justify-between gap-gutter-lg border-b border-light-outline-variant/60">
+        <a href="../accueil/Accueil.html" class="flex items-baseline gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg font-bold tracking-tight text-light-primary">ENTRE-DEUX</span>
+          <span data-design-text-token="label-sm" class="hidden sm:inline font-mono text-label-sm uppercase text-light-secondary">Une région. Des rythmes inégaux.</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-lg">
+          <span class="hidden md:inline font-mono text-label-sm text-light-on-surface-variant tabular-nums">CASABLANCA-SETTAT · 33.57°N 7.59°W</span>
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Ouvrir le menu des pages" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-1 border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-mono text-label-sm uppercase">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Navigation des pages du projet" class="hidden lg:block bg-light-surface-container-low">
+        <div class="max-w-[1280px] mx-auto px-page-margin h-11 flex items-center justify-between gap-gutter-md font-mono text-label-sm uppercase">
+          <div class="flex items-center gap-gutter-lg">
+            <a href="../accueil/Accueil.html" class="text-light-primary hover:text-light-secondary py-2">Accueil</a>
+            <a href="../demographie/Demographie.html" class="text-light-primary hover:text-light-secondary py-2">01 Démographie</a>
+            <a href="../menages/Menages.html" class="text-light-primary hover:text-light-secondary py-2">02 Ménages</a>
+            <a href="Education.html" aria-current="page" class="text-light-secondary font-semibold border-b-2 border-light-secondary py-2 inline-flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-secondary"></span>
+              <span>03 Éducation</span>
+            </a>
+            <a href="../sante/Sante.html" class="text-light-primary hover:text-light-secondary py-2">04 Santé</a>
+            <a href="../travail/Travail.html" class="text-light-primary hover:text-light-secondary py-2">05 Travail</a>
+            <a href="../conditions/ConditionsDeVie.html" class="text-light-primary hover:text-light-secondary py-2">06 Conditions de vie</a>
+          </div>
+          <a href="#sources-methodologie" class="text-light-primary hover:text-light-secondary py-2">Méthodologie</a>
+        </div>
+      </nav>
+
+      <div id="mobile-menu-drawer" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm font-mono text-label-sm uppercase">
+          <a href="../accueil/Accueil.html" class="text-light-primary py-1">← Retour à l&#39;accueil</a>
+          <a href="../demographie/Demographie.html" class="text-light-primary py-1">01 Démographie &amp; Urbanisation</a>
+          <a href="../menages/Menages.html" class="text-light-primary py-1">02 Ménages &amp; Âges</a>
+          <a href="Education.html" class="text-light-secondary font-semibold py-1">03 Éducation (actif)</a>
+          <a href="../sante/Sante.html" class="text-light-primary py-1">04 Santé &amp; AMO</a>
+          <a href="../travail/Travail.html" class="text-light-primary py-1">05 Marché du travail</a>
+          <a href="../conditions/ConditionsDeVie.html" class="text-light-primary py-1">06 Conditions de vie</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- OPENING EDITORIAL HEADER (DEEP INK NAVY) -->
+      <section class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline-variant/30 py-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-xl border-b border-light-outline-variant/30 font-mono text-label-sm uppercase text-light-inverse-primary">
+            <span class="text-dark-secondary">04 / ÉDUCATION</span>
+            <span>CASABLANCA-SETTAT · ENQUÊTE VISUELLE</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-9">
+              <h1 data-design-text-token="display-xl" class="font-headline text-display-xl-mobile md:text-display-xl text-light-inverse-on-surface text-balance">
+                L&#39;école ne dessine pas les mêmes horizons partout.
+              </h1>
+            </div>
+            <div class="lg:col-span-3">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface/80 text-pretty">
+                Alphabétisation, disparités territoriales, parcours scolaire et parité de genre dans la région.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 — LIRE ET ÉCRIRE (WARM PAPER) -->
+      <section class="py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+              <span class="font-mono text-label-sm uppercase text-light-secondary">01 — Lire et écrire</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                Huit habitants sur dix savent lire et écrire.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                À l&#39;échelle régionale, l&#39;alphabétisation des 10 ans et plus masque un écart de 12 points entre hommes et femmes.
+              </p>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">Source : HCP — Rapport régional ODD 2025</span>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+              <div class="border-b border-light-outline-variant pb-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+                <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">Taux d&#39;alphabétisation régional (10 ans et +)</span>
+                <span class="font-headline text-display-xl-mobile md:text-display-xl text-light-primary tabular-nums">80,4 %</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-label-sm uppercase text-light-primary">Hommes</span>
+                    <span class="font-headline text-headline-md text-light-primary tabular-nums">86,5 %</span>
+                  </div>
+                  <div class="w-full h-3 bg-light-surface-container-high">
+                    <div class="h-full bg-light-primary" style="width: 86.5%;"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-label-sm uppercase text-light-secondary">Femmes</span>
+                    <span class="font-headline text-headline-md text-light-secondary tabular-nums">74,5 %</span>
+                  </div>
+                  <div class="w-full h-3 bg-light-surface-container-high">
+                    <div class="h-full bg-light-secondary" style="width: 74.5%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — LA FRACTURE TERRITORIALE (BURNT ORANGE / TERRACOTTA BAND) -->
+      <section class="py-section-lg bg-light-secondary text-light-on-secondary">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-label-sm uppercase text-light-on-secondary/85">02 — La fracture territoriale</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-secondary">
+                22,5 points séparent la ville de la campagne.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-secondary/90">
+                L&#39;alphabétisation atteint 86,2 % en milieu urbain contre 63,7 % en milieu rural à l&#39;échelle de Casablanca-Settat.
+              </p>
+              <span class="font-mono text-label-sm text-light-on-secondary/80">Source : HCP — ODD 2025 (agrégats régionaux)</span>
+            </div>
+
+            <div class="lg:col-span-7 p-gutter-lg bg-light-inverse-surface text-light-inverse-on-surface">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg items-end">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary">Milieu urbain</span>
+                  <span class="font-headline text-display-lg-mobile md:text-display-lg text-light-inverse-on-surface tabular-nums">86,2 %</span>
+                </div>
+                <div class="flex flex-col items-start sm:items-center gap-gutter-xs border-y sm:border-y-0 sm:border-x border-light-outline-variant/30 py-gutter-md sm:py-0 sm:px-gutter-md">
+                  <span class="font-mono text-label-sm uppercase text-dark-secondary">Écart</span>
+                  <span class="font-headline text-headline-lg text-dark-secondary tabular-nums">22,5 pts</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs sm:text-right">
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary">Milieu rural</span>
+                  <span class="font-headline text-display-lg-mobile md:text-display-lg text-light-inverse-on-surface tabular-nums">63,7 %</span>
+                </div>
+              </div>
+              <div class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant/30">
+                <div class="relative h-2 bg-light-primary-container">
+                  <div class="absolute top-0 bottom-0 bg-dark-secondary" style="left: 63.7%; width: 22.5%;"></div>
+                </div>
+                <div class="flex justify-between font-mono text-label-sm text-light-inverse-primary mt-gutter-xs tabular-nums">
+                  <span>0 %</span>
+                  <span>63,7 % Rural</span>
+                  <span>86,2 % Urbain</span>
+                  <span>100 %</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 — NEUF TERRITOIRES, NEUF SITUATIONS (WARM PAPER) -->
+      <section class="py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+              <span class="font-mono text-label-sm uppercase text-light-secondary">03 — Neuf territoires, neuf situations</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                Du simple au double entre El Jadida et Sidi Bennour.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Taux d&#39;analphabétisme (10 ans et plus) relevés dans les neuf communes de référence du RGPH 2024.
+              </p>
+              <p class="font-mono text-label-sm text-light-on-surface-variant border-l-2 border-light-tertiary pl-gutter-md">
+                Note : données propres aux communes de référence (dont Tit Mellil pour Médiouna), et non des moyennes provinciales.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+              <div class="flex items-center justify-between pb-gutter-sm mb-gutter-md border-b border-light-outline-variant font-mono text-label-sm uppercase text-light-on-surface-variant">
+                <span>Classement des 9 communes de référence · RGPH 2024</span>
+                <span id="commune-hover-readout" class="text-light-secondary tabular-nums">El Jadida 10,6 % — Sidi Bennour 21,6 %</span>
+              </div>
+              <div id="ranking-plate" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 — ENTRER À L'ÉCOLE NE SUFFIT PAS (PALE SAND) -->
+      <section class="py-section-lg bg-light-surface-container-high border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+              <span class="font-mono text-label-sm uppercase text-light-primary">04 — Entrer à l&#39;école ne suffit pas</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                L&#39;érosion des parcours au fil des cycles.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Taux d&#39;achèvement en 2023–2024 du primaire au secondaire qualifiant. L&#39;écart rural s&#39;élargit à chaque palier.
+              </p>
+              <p class="font-mono text-label-sm text-light-on-surface-variant border-l-2 border-light-secondary pl-gutter-md">
+                Ces chiffres comparent le milieu rural à l&#39;agrégat régional global, et non directement à l&#39;urbain.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg">
+              <div class="flex items-center justify-between pb-gutter-sm mb-gutter-md border-b border-light-outline-variant font-mono text-label-sm uppercase">
+                <span class="text-light-on-surface-variant">Taux d&#39;achèvement (2023–24)</span>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="text-light-primary">— Ensemble région</span>
+                  <span class="text-light-secondary">— Milieu rural</span>
+                </div>
+              </div>
+
+              <svg viewBox="0 0 680 280" class="w-full h-auto" role="img" aria-label="Courbe de progression des taux d&#39;achèvement du primaire au secondaire qualifiant">
+                <g stroke="#EAE4D7" stroke-width="1">
+                  <line x1="60" y1="30" x2="620" y2="30"></line>
+                  <line x1="60" y1="90" x2="620" y2="90"></line>
+                  <line x1="60" y1="150" x2="620" y2="150"></line>
+                  <line x1="60" y1="210" x2="620" y2="210"></line>
+                </g>
+                <g fill="#3E4954" font-family="Source Code Pro, monospace" font-size="10">
+                  <text x="16" y="34">100%</text>
+                  <text x="22" y="94">75%</text>
+                  <text x="22" y="154">50%</text>
+                  <text x="22" y="214">25%</text>
+                </g>
+
+                <polyline points="140,43.6 340,93.8 540,142.4" fill="none" stroke="#0E2239" stroke-width="2.5"></polyline>
+                <polyline points="140,48.2 340,117.5 540,168.0" fill="none" stroke="#A63A0B" stroke-width="2.5" stroke-dasharray="6 4"></polyline>
+
+                <g font-family="Source Code Pro, monospace" font-size="11" font-weight="600">
+                  <circle cx="140" cy="43.6" r="5" fill="#0E2239"></circle>
+                  <text x="140" y="24" text-anchor="middle" fill="#0E2239">94,33 %</text>
+                  <circle cx="140" cy="48.2" r="5" fill="#A63A0B"></circle>
+                  <text x="140" y="70" text-anchor="middle" fill="#A63A0B">92,40 %</text>
+                  <text x="140" y="248" text-anchor="middle" fill="#0E2239">PRIMAIRE</text>
+
+                  <circle cx="340" cy="93.8" r="5" fill="#0E2239"></circle>
+                  <text x="340" y="80" text-anchor="middle" fill="#0E2239">73,42 %</text>
+                  <circle cx="340" cy="117.5" r="5" fill="#A63A0B"></circle>
+                  <text x="340" y="138" text-anchor="middle" fill="#A63A0B">63,56 %</text>
+                  <text x="340" y="248" text-anchor="middle" fill="#0E2239">COLLÈGE</text>
+
+                  <circle cx="540" cy="142.4" r="5" fill="#0E2239"></circle>
+                  <text x="540" y="128" text-anchor="middle" fill="#0E2239">53,16 %</text>
+                  <circle cx="540" cy="168.0" r="5" fill="#A63A0B"></circle>
+                  <text x="540" y="188" text-anchor="middle" fill="#A63A0B">42,50 %</text>
+                  <text x="540" y="248" text-anchor="middle" fill="#0E2239">QUALIFIANT</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 — LE DÉCROCHAGE & 06 — LA QUESTION DU GENRE (WARM PAPER) -->
+      <section class="py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+
+            <div class="border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm uppercase text-light-secondary">05 — Le décrochage · 2023</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+                  Une rupture nette dès l&#39;entrée au collège.
+                </h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Taux de décrochage scolaire régional selon le cycle d&#39;enseignement.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-md items-end pt-gutter-lg border-t border-light-outline-variant h-56">
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <span class="font-mono text-mono-stat text-light-primary tabular-nums">1,38 %</span>
+                  <div class="w-full bg-light-tertiary" style="height: 16%;"></div>
+                  <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">Primaire</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <span class="font-mono text-mono-stat text-light-secondary tabular-nums">7,74 %</span>
+                  <div class="w-full bg-light-secondary" style="height: 75%;"></div>
+                  <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">Collège</span>
+                </div>
+                <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+                  <span class="font-mono text-mono-stat text-light-secondary tabular-nums">8,74 %</span>
+                  <div class="w-full bg-light-primary" style="height: 86%;"></div>
+                  <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">Qualifiant</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-label-sm uppercase text-light-tertiary">06 — La question du genre · 2023–24</span>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">
+                  Indice de parité filles / garçons par cycle.
+                </h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Un indice égal à 1,00 signale l&#39;équilibre numérique ; inférieur à 1,00 une moindre présence féminine ; supérieur à 1,00 une surreprésentation féminine dans le cycle observé.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md pt-gutter-lg border-t border-light-outline-variant">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-24 font-mono text-label-sm uppercase text-light-on-surface-variant">Primaire</span>
+                  <div class="flex-1 h-4 bg-light-surface-container relative">
+                    <div class="absolute top-0 bottom-0 w-px bg-light-primary" style="left: 75%;"></div>
+                    <div class="h-full bg-light-tertiary" style="width: 69.75%;"></div>
+                  </div>
+                  <span class="w-12 text-right font-mono text-mono-stat text-light-primary tabular-nums">0,93</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-24 font-mono text-label-sm uppercase text-light-on-surface-variant">Collège</span>
+                  <div class="flex-1 h-4 bg-light-surface-container relative">
+                    <div class="absolute top-0 bottom-0 w-px bg-light-primary" style="left: 75%;"></div>
+                    <div class="h-full bg-light-tertiary" style="width: 69.75%;"></div>
+                  </div>
+                  <span class="w-12 text-right font-mono text-mono-stat text-light-primary tabular-nums">0,93</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span class="w-24 font-mono text-label-sm uppercase text-light-on-surface-variant">Qualifiant</span>
+                  <div class="flex-1 h-4 bg-light-surface-container relative">
+                    <div class="absolute top-0 bottom-0 w-px bg-light-primary" style="left: 75%;"></div>
+                    <div class="h-full bg-light-secondary" style="width: 83.25%;"></div>
+                  </div>
+                  <span class="w-12 text-right font-mono text-mono-stat text-light-secondary tabular-nums">1,11</span>
+                </div>
+                <div class="flex justify-end font-mono text-label-sm text-light-on-surface-variant">
+                  <span>Repère vertical : parité 1,00</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCES, METHODOLOGY & NAVIGATION (MUTED SAGE TINT) -->
+      <section id="sources-methodologie" class="py-section-lg bg-light-tertiary-container text-light-on-tertiary-container">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-primary/20">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <span class="font-mono text-label-sm uppercase text-light-secondary">Sources &amp; méthode</span>
+              <ul class="flex flex-col gap-gutter-xs font-mono text-label-sm text-light-primary">
+                <li>• HCP — RGPH 2024, fiches communales (9 communes de référence)</li>
+                <li>• HCP — Rapport régional ODD 2025 (ODD 4)</li>
+                <li>• HCP — Le Maroc en chiffres 2026, tableaux éducation</li>
+              </ul>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-tertiary-container">
+              <span class="font-mono text-label-sm uppercase text-light-primary">Précautions de lecture</span>
+              <p>Les neuf communes analysées sont des communes de référence et ne constituent pas des moyennes provinciales. Les taux d&#39;achèvement ruraux sont comparés à l&#39;ensemble régional, et l&#39;indice de parité mesure un ratio numérique sans établir de causalité unique.</p>
+            </div>
+          </div>
+
+          <div class="pt-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <a href="../accueil/Accueil.html" class="font-mono text-label-sm uppercase text-light-primary hover:text-light-secondary">
+              ← Revenir à l&#39;atlas Casablanca-Settat
+            </a>
+            <a href="../accueil/Accueil.html#dimensions" class="font-mono text-label-sm uppercase text-light-secondary hover:text-light-primary">
+              Découvrir les 6 autres dimensions →
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (Identical shell to Accueil) -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-section">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant/30">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-headline text-headline-md text-light-inverse-on-surface">ENTRE-DEUX</span>
+            <span class="font-mono text-label-sm uppercase text-dark-secondary">Atlas territorial de Casablanca-Settat · 2014—2024</span>
+            <p class="font-body text-body-sm text-light-inverse-on-surface/75 max-w-sm mt-gutter-xs">
+              Une région. Des rythmes inégaux. Enquête visuelle et cartographique sur les disparités territoriales.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-xs font-mono text-label-sm">
+            <span class="uppercase text-light-inverse-primary mb-gutter-xs">Dimensions</span>
+            <a href="../demographie/Demographie.html" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">01 Démographie &amp; Urbanisation</a>
+            <a href="../menages/Menages.html" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">02 Ménages &amp; Âges</a>
+            <a href="Education.html" class="text-dark-secondary hover:text-light-inverse-on-surface">03 Éducation →</a>
+            <a href="../sante/Sante.html" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">04 Santé &amp; AMO</a>
+            <a href="../travail/Travail.html" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">05 Marché du travail</a>
+            <a href="../conditions/ConditionsDeVie.html" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">06 Conditions de vie</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-xs font-mono text-label-sm">
+            <span class="uppercase text-light-inverse-primary mb-gutter-xs">Méthodologie &amp; Sources</span>
+            <span class="text-light-inverse-on-surface/75">HCP — RGPH 2014 &amp; 2024</span>
+            <span class="text-light-inverse-on-surface/75">HCP — Rapport ODD 2025</span>
+            <span class="text-light-inverse-on-surface/75">HCP — Le Maroc en chiffres 2026</span>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm font-mono text-label-sm text-light-inverse-primary">
+          <span>ENTRE-DEUX · Atlas territorial de Casablanca-Settat</span>
+          <span>2014—2024</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+          mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+          mobileDrawer.hidden = isOpen;
+        });
+      }
+
+      const communes = [
+        { name: 'El Jadida', rate: 10.6 },
+        { name: 'Mohammedia', rate: 11.1 },
+        { name: 'Casablanca', rate: 12.3 },
+        { name: 'Nouaceur', rate: 13.2 },
+        { name: 'Berrechid', rate: 14.7 },
+        { name: 'Benslimane', rate: 15.4 },
+        { name: 'Tit Mellil (Médiouna)', rate: 16.2 },
+        { name: 'Settat', rate: 16.7 },
+        { name: 'Sidi Bennour', rate: 21.6 }
+      ];
+
+      const plate = document.getElementById('ranking-plate');
+      const readout = document.getElementById('commune-hover-readout');
+      if (plate) {
+        communes.forEach(function (c, idx) {
+          const w = ((c.rate / 25) * 100).toFixed(1);
+          const isExtreme = c.name === 'El Jadida' || c.name === 'Sidi Bennour';
+          const barColor = isExtreme ? 'bg-light-secondary' : 'bg-light-primary';
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-gutter-md py-1 cursor-pointer group';
+          row.innerHTML =
+            '<span class="w-6 font-mono text-label-sm text-light-on-surface-variant tabular-nums">0' + (idx + 1) + '</span>' +
+            '<span class="w-44 font-mono text-label-sm text-light-primary truncate">' + c.name + '</span>' +
+            '<div class="flex-1 h-2.5 bg-light-surface-container">' +
+            '  <div class="h-full ' + barColor + ' group-hover:bg-light-secondary transition-colors" style="width:' + w + '%;"></div>' +
+            '</div>' +
+            '<span class="w-16 text-right font-mono text-mono-stat text-light-primary tabular-nums">' + c.rate.toFixed(1).replace('.', ',') + ' %</span>';
+          row.addEventListener('mouseenter', function () {
+            if (readout) readout.textContent = c.name + ' : ' + c.rate.toFixed(1).replace('.', ',') + ' % (commune de référence)';
+          });
+          plate.appendChild(row);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

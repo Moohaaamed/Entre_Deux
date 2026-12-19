@@ -1,0 +1,638 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENTRE-DEUX — 04 / Santé &amp; AMO (2014–2024)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'atlantic-navy': '#0E2239',
+        'alabaster-cream': '#F6F4EF',
+        'saffron-terracotta': '#D45B2C',
+        'cedar-teal': '#1D6B68',
+        'limestone': '#E4DFD4',
+        'ink-charcoal': '#1B1C1D',
+        'light-primary': '#0E2239',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F3149',
+        'light-on-primary-container': '#EAF1FF',
+        'light-secondary': '#A63A0B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1A00',
+        'light-tertiary': '#1A6966',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3F0EE',
+        'light-on-tertiary-container': '#003735',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F4EF',
+        'light-on-background': '#1B1C1D',
+        'light-surface': '#F6F4EF',
+        'light-surface-dim': '#E4DFD4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE5',
+        'light-surface-container': '#E8E4DB',
+        'light-surface-container-high': '#DFDAD0',
+        'light-surface-container-highest': '#D5CFC3',
+        'light-on-surface': '#1B1C1D',
+        'light-surface-variant': '#E0E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#6E7178',
+        'light-outline-variant': '#C9C5BC',
+        'light-inverse-surface': '#0E2239',
+        'light-inverse-on-surface': '#F6F4EF',
+        'light-inverse-primary': '#9AACCA',
+        'dark-primary': '#B5C8E6',
+        'dark-on-primary': '#071C33',
+        'dark-primary-container': '#1F3149',
+        'dark-on-primary-container': '#D3E4FF',
+        'dark-secondary': '#FF9F7A',
+        'dark-on-secondary': '#4D1500',
+        'dark-secondary-container': '#822800',
+        'dark-on-secondary-container': '#FFDBCF',
+        'dark-tertiary': '#8CD3CF',
+        'dark-on-tertiary': '#003735',
+        'dark-tertiary-container': '#00504D',
+        'dark-on-tertiary-container': '#A8F0EB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E2239',
+        'dark-on-background': '#F6F4EF',
+        'dark-surface': '#0E2239',
+        'dark-surface-dim': '#071C33',
+        'dark-surface-bright': '#1F3149',
+        'dark-surface-container-lowest': '#071C33',
+        'dark-surface-container-low': '#152942',
+        'dark-surface-container': '#1F3149',
+        'dark-surface-container-high': '#2A3E59',
+        'dark-surface-container-highest': '#354861',
+        'dark-on-surface': '#F6F4EF',
+        'dark-surface-variant': '#354861',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9197',
+        'dark-outline-variant': '#354861',
+        'dark-inverse-surface': '#F6F4EF',
+        'dark-inverse-on-surface': '#1B1C1D',
+        'dark-inverse-primary': '#0E2239',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-stat': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    html, body { font-family: 'Lato', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased selection:bg-light-secondary selection:text-light-on-secondary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+        <div class="h-14 flex items-center justify-between border-b border-light-outline-variant/60">
+          <div class="flex items-center gap-gutter-md">
+            <a href="../accueil/Accueil.html" class="font-headline text-title-lg font-bold tracking-tight text-light-primary uppercase">ENTRE-DEUX</a>
+            <span class="hidden md:inline-block font-mono text-label-sm uppercase text-light-secondary">Une région. Des rythmes inégaux.</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="hidden sm:inline-block font-mono text-label-sm text-light-on-surface-variant">CASABLANCA-SETTAT · 33.57°N 7.59°W</span>
+            <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 border border-light-outline-variant rounded-sm font-mono text-label-sm uppercase text-light-primary">Menu</button>
+          </div>
+        </div>
+        <nav aria-label="Navigation principale" class="hidden lg:flex items-center justify-between h-11 font-mono text-label-sm uppercase">
+          <div class="flex items-center gap-gutter-md overflow-x-auto">
+            <a href="../accueil/Accueil.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Accueil</a>
+            <a href="../demographie/Demographie.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">01 Démographie</a>
+            <a href="../menages/Menages.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">02 Ménages</a>
+            <a href="../education/Education.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">03 Éducation</a>
+            <a href="../sante/Sante.html" aria-current="page" class="whitespace-nowrap py-2.5 text-light-primary font-semibold border-b-2 border-light-secondary"><span class="text-light-secondary mr-1">●</span>04 Santé</a>
+            <a href="../travail/Travail.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">05 Travail</a>
+            <a href="../conditions/ConditionsDeVie.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">06 Conditions de vie</a>
+          </div>
+          <a href="#methodologie" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Méthodologie</a>
+        </nav>
+      </div>
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm font-mono text-label-sm uppercase">
+          <a href="../accueil/Accueil.html" class="py-1.5 text-light-on-surface-variant">Accueil</a>
+          <a href="../demographie/Demographie.html" class="py-1.5 text-light-on-surface-variant">01 / Démographie &amp; Urbanisation</a>
+          <a href="../menages/Menages.html" class="py-1.5 text-light-on-surface-variant">02 / Ménages &amp; Âges</a>
+          <a href="../education/Education.html" class="py-1.5 text-light-on-surface-variant">03 / Éducation</a>
+          <a href="../sante/Sante.html" class="py-1.5 text-light-primary font-semibold">04 / Santé &amp; AMO</a>
+          <a href="../travail/Travail.html" class="py-1.5 text-light-on-surface-variant">05 / Marché du travail</a>
+          <a href="../conditions/ConditionsDeVie.html" class="py-1.5 text-light-on-surface-variant">06 / Conditions de vie</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HERO -->
+      <section class="bg-light-inverse-surface text-light-inverse-on-surface py-section border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-lg mb-gutter-lg border-b border-light-outline-variant/30">
+            <span class="font-mono text-label-sm uppercase text-dark-secondary">04 / Santé &amp; Couverture médicale (AMO) · 2014–2024</span>
+            <span class="font-mono text-label-sm uppercase text-light-inverse-primary">Casablanca-Settat · Enquête visuelle</span>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+            <div class="lg:col-span-7">
+              <h1 data-design-text-token="display-xl" class="font-headline text-display-xl-mobile md:text-display-xl text-light-inverse-on-surface text-balance">
+                L&#39;offre de soins suit-elle l&#39;explosion démographique ?
+              </h1>
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <p class="font-body text-body-md text-light-inverse-on-surface/85">
+                Entre un secteur privé hyper-concentré à l&#39;ouest de Casablanca et un réseau public figé dans les périphéries en croissance, l&#39;accès aux soins reste à deux vitesses.
+              </p>
+              <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30">
+                <div>
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Hôpitaux pub.</span>
+                  <span class="font-headline text-headline-md text-light-inverse-on-surface tabular-nums">27 figés</span>
+                </div>
+                <div>
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Hab. / ESSP</span>
+                  <span class="font-headline text-headline-md text-dark-secondary tabular-nums">20 614</span>
+                </div>
+                <div>
+                  <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Couverture</span>
+                  <span class="font-headline text-headline-md text-dark-tertiary tabular-nums">67,4 %</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: BENCHMARK VS 20,9% POPULATION LINE (ALABASTER CREAM) -->
+      <section class="py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-label-sm uppercase text-light-secondary">01 — Le paradoxe régional</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                Géant du privé, déficit du réseau public et paramédical.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Casablanca-Settat abrite <strong>20,9 %</strong> de la population marocaine, mais concentre <strong>37,9 %</strong> des lits privés et <strong>30,0 %</strong> des médecins — contre seulement <strong>12,2 %</strong> des centres de santé primaires (ESSP) et <strong>14,7 %</strong> du personnel paramédical public.
+              </p>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm">
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md rounded-sm">
+                  <span class="font-mono text-label-sm uppercase text-light-on-surface-variant block">Paramédical pub.</span>
+                  <span class="font-headline text-headline-md text-light-secondary tabular-nums">7,67 / 10k</span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">Maroc : 10,87</span>
+                </div>
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md rounded-sm">
+                  <span class="font-mono text-label-sm uppercase text-light-on-surface-variant block">Pression ESSP</span>
+                  <span class="font-headline text-headline-md text-light-primary tabular-nums">20 614</span>
+                  <span class="font-mono text-label-sm text-light-on-surface-variant">Maroc : 12 016</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg rounded-md">
+              <div class="flex items-center justify-between mb-gutter-md pb-gutter-sm border-b border-light-outline-variant font-mono text-label-sm">
+                <span class="uppercase text-light-on-surface-variant">Part de Casablanca-Settat dans le Maroc (%)</span>
+                <span class="text-light-primary font-semibold">Repère population : 20,9 %</span>
+              </div>
+              <div id="benchmark-bars" class="relative flex flex-col gap-3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: 2D BUBBLE SCATTER PLOT — GROWTH VS MEDICAL DENSITY (SAFFRON TERRACOTTA) -->
+      <section class="py-section-lg bg-light-secondary text-light-on-secondary border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-light-secondary-container/30">
+            <div>
+              <span class="font-mono text-label-sm uppercase text-light-secondary-container">02 — Trois zones, trois réalités</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-secondary mt-1">
+                Croissance démographique vs Densité médicale (9 provinces)
+              </h2>
+            </div>
+            <span class="font-mono text-label-sm uppercase text-light-secondary-container">Cliquer sur une bulle pour inspecter</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-8 bg-light-surface-container-lowest text-light-on-surface p-gutter-lg rounded-md">
+              <div class="flex items-center justify-between mb-gutter-sm font-mono text-label-sm text-light-on-surface-variant">
+                <span>Y : Médecins / 10 000 hab. (Moy. Maroc : 8,64)</span>
+                <span>X : Croissance pop. 2014–2024 (%)</span>
+              </div>
+              <svg id="scatter-svg" viewBox="0 0 720 380" class="w-full h-auto"></svg>
+            </div>
+
+            <div class="lg:col-span-4 bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg rounded-md">
+              <div id="prov-inspector"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: INTRA-URBAN FRACTURE x19 IN CASABLANCA (WARM SAND) -->
+      <section class="py-section-lg bg-light-surface-container-high border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-light-outline-variant">
+            <div>
+              <span class="font-mono text-label-sm uppercase text-light-secondary">03 — Fracture intra-urbaine à Casablanca</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary mt-1">
+                Même au cœur de la métropole, l&#39;écart atteint ×19 entre Anfa et Ben M&#39;sick
+              </h2>
+            </div>
+            <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">8 délégations médicales · MSPS 2024</span>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-mono text-label-sm uppercase text-light-on-surface-variant">
+                  <th class="py-3 px-4">Délégation</th>
+                  <th class="py-3 px-4 text-right">Pop. 2024</th>
+                  <th class="py-3 px-4 text-right">Cliniques privées</th>
+                  <th class="py-3 px-4 text-right">Hab. / ESSP</th>
+                  <th class="py-3 px-4 text-right">Lits / 10k</th>
+                  <th class="py-3 px-4">Densité médicale (/ 10k hab.)</th>
+                </tr>
+              </thead>
+              <tbody id="casa-del-table" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: AMO EXPANSION 2012-2024 & RCS GAP (ALABASTER CREAM) -->
+      <section class="py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="font-mono text-label-sm uppercase text-light-tertiary">04 — Généralisation de l&#39;AMO (2012–2024)</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                Les bénéficiaires quadruplent (28,29 M), mais 32,6 % des habitants de la région restent sans couverture.
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Grâce à AMO-Tadamon (7,04 M d&#39;ayants droit) et AMO-TNS (1,88 M), les bénéficiaires passent de 6,50 M à 28,29 M au Maroc. Pourtant, Casablanca-Settat reste sous la moyenne nationale (67,4 % contre 69,8 %) et 12,1 % des ménages y subissent des dépenses catastrophiques.
+              </p>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm">
+                <div class="bg-light-surface-container-low p-gutter-md rounded-sm border border-light-outline-variant">
+                  <span class="font-mono text-label-sm uppercase text-light-on-surface-variant block">Cotisations 2024</span>
+                  <span class="font-headline text-headline-md text-light-primary tabular-nums">31,7 Mds DH</span>
+                </div>
+                <div class="bg-light-surface-container-low p-gutter-md rounded-sm border border-light-outline-variant">
+                  <span class="font-mono text-label-sm uppercase text-light-on-surface-variant block">Réserves AMO</span>
+                  <span class="font-headline text-headline-md text-light-tertiary tabular-nums">63,3 Mds DH</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg rounded-md">
+              <div class="flex items-center justify-between mb-gutter-md pb-gutter-sm border-b border-light-outline-variant font-mono text-label-sm">
+                <span class="uppercase text-light-on-surface-variant">Bénéficiaires AMO au Maroc (Millions, 2012–2024)</span>
+                <span class="text-light-tertiary font-semibold">×4,35 en 12 ans</span>
+              </div>
+              <svg id="amo-svg" viewBox="0 0 640 240" class="w-full h-auto"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METHODOLOGIE & CHAPTER NAV -->
+      <section id="methodologie" class="py-section bg-light-tertiary-container border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl pb-gutter-lg border-b border-light-outline-variant">
+            <div>
+              <h3 class="font-mono text-label-sm uppercase text-light-primary mb-gutter-sm">Sources &amp; Méthode</h3>
+              <ul class="font-mono text-label-sm text-light-on-surface-variant space-y-1">
+                <li>• MSPS — Santé en Chiffres 2024 (9 provinces &amp; 8 délégations de Casablanca)</li>
+                <li>• HCP — RGPH 2014 &amp; 2024, Rapport régional ODD 2025</li>
+                <li>• ACAPS / ANAM — Séries financières et démographiques AMO 2012–2024</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="font-mono text-label-sm uppercase text-light-primary mb-gutter-sm">Précautions de lecture</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Les densités médicales combinent secteurs public et privé : l&#39;offre privée étant fortement polarisée sur Casablanca-Anfa, la moyenne régionale masque les déficits des zones périurbaines et rurales.
+              </p>
+            </div>
+          </div>
+          <div class="pt-gutter-lg flex flex-col sm:flex-row justify-between gap-gutter-md font-mono text-label-sm uppercase">
+            <a href="../education/Education.html" class="text-light-primary hover:text-light-secondary transition-colors">← Chapitre précédent : 03 / Éducation</a>
+            <a href="../travail/Travail.html" class="text-light-secondary hover:text-light-primary font-semibold transition-colors">Chapitre suivant : 05 / Marché du travail →</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-section">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant/30">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-headline text-headline-md font-bold tracking-tight uppercase">ENTRE-DEUX</span>
+            <span class="font-mono text-label-sm uppercase text-dark-secondary">Atlas territorial de Casablanca-Settat · 2014–2024</span>
+            <p class="font-body text-body-sm text-light-inverse-on-surface/80 max-w-sm">
+              Une région. Des rythmes inégaux. Enquête visuelle et cartographique sur les disparités territoriales.
+            </p>
+          </div>
+          <div class="md:col-span-4 flex flex-col gap-gutter-xs font-mono text-label-sm">
+            <span class="uppercase text-light-inverse-primary mb-1">Dimensions</span>
+            <a href="../demographie/Demographie.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">01 Démographie &amp; Urbanisation</a>
+            <a href="../menages/Menages.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">02 Ménages &amp; Âges</a>
+            <a href="../education/Education.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">03 Éducation</a>
+            <a href="../sante/Sante.html" class="text-dark-secondary font-semibold">04 Santé &amp; AMO →</a>
+            <a href="../travail/Travail.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">05 Marché du travail</a>
+            <a href="../conditions/ConditionsDeVie.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">06 Conditions de vie</a>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-gutter-xs font-mono text-label-sm">
+            <span class="uppercase text-light-inverse-primary mb-1">Sources</span>
+            <span class="text-light-inverse-on-surface/80">MSPS — Santé en Chiffres 2024</span>
+            <span class="text-light-inverse-on-surface/80">ACAPS / ANAM — AMO 2012–2024</span>
+          </div>
+        </div>
+        <div class="pt-gutter-lg flex flex-col sm:flex-row justify-between gap-gutter-sm font-mono text-label-sm text-light-inverse-on-surface/60">
+          <span>ENTRE-DEUX · Atlas territorial de Casablanca-Settat</span>
+          <span>2014–2024</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const BENCH = [
+      { label: "Lits en cliniques privées", val: 37.9, detail: "7 216 / 19 038", high: true },
+      { label: "Cliniques privées", val: 31.3, detail: "142 / 453", high: true },
+      { label: "Médecins totaux (pub.+priv.)", val: 30.0, detail: "9 532 / 31 810", high: true },
+      { label: "Cas de tuberculose (2024)", val: 24.8, detail: "8 202 / 33 036", high: false },
+      { label: "Lits hospitaliers publics", val: 18.3, detail: "4 175 / 22 869", high: false },
+      { label: "Hôpitaux publics", val: 15.3, detail: "27 / 176", high: false },
+      { label: "Paramédicaux publics", val: 14.7, detail: "5 896 / 40 030", high: false },
+      { label: "Centres de santé (ESSP)", val: 12.2, detail: "373 / 3 065", high: false }
+    ];
+
+    const PROVINCES = [
+      { name: "Casablanca", zone: "Cœur Métropolitain", growth: -4.2, med10k: 22.50, essp: 30648, lits10k: 8.49, cliniques: 111, pop: 3218036, note: "Concentration massive du privé (111 cliniques, 76,3 % des lits privés régionaux) mais forte pression sur les ESSP." },
+      { name: "Mohammedia", zone: "Cœur Métropolitain", growth: 27.0, med10k: 8.05, essp: 20562, lits10k: 2.33, cliniques: 7, pop: 514057, note: "Sous la moyenne nationale (8,64 méd./10k) malgré son statut de préfecture urbaine." },
+      { name: "El Jadida", zone: "Provinces Rurales & Côtières", growth: 16.2, med10k: 5.45, essp: 15239, lits10k: 4.10, cliniques: 11, pop: 914367, note: "Pôle côtier structurant mais densité médicale inférieure de près de 40 % à la moyenne marocaine." },
+      { name: "Berrechid", zone: "Périphérie en Transition", growth: 32.2, med10k: 4.85, essp: 20021, lits10k: 2.18, cliniques: 4, pop: 640657, note: "Croissance rapide (+32,2 %) qui dépasse l'extension du réseau de soins primaires." },
+      { name: "Settat", zone: "Provinces Rurales & Côtières", growth: 6.8, med10k: 4.40, essp: 11886, lits10k: 4.58, cliniques: 4, pop: 677490, note: "Maillage ESSP plus dense en milieu rural, mais déficit marqué en médecins et spécialistes." },
+      { name: "Benslimane", zone: "Périphérie en Transition", growth: 19.9, med10k: 4.10, essp: 13976, lits10k: 2.86, cliniques: 2, pop: 279517, note: "Équipement hospitalier limité (2,86 lits publics/10k)." },
+      { name: "Nouaceur", zone: "Périphérie en Explosion", growth: 101.5, med10k: 3.92, essp: 35385, lits10k: 0.89, cliniques: 2, pop: 672324, note: "Situation critique : population doublée (+101,5 %), seulement 0,89 lit public/10k et 35 385 hab./ESSP." },
+      { name: "Médiouna", zone: "Périphérie en Explosion", growth: 100.2, med10k: 3.15, essp: 34579, lits10k: 1.16, cliniques: 0, pop: 345787, note: "0 clinique privée, population doublée (+100,2 %) et 34 579 habitants par ESSP." },
+      { name: "Sidi Bennour", zone: "Provinces Rurales & Côtières", growth: 4.9, med10k: 2.72, essp: 13963, lits10k: 1.69, cliniques: 1, pop: 474732, note: "Densité médicale la plus faible de la région (2,72/10k — 8,3× moins qu'à Casablanca)." }
+    ];
+
+    const CASA_DELS = [
+      { name: "Casablanca-Anfa", pop: 344165, cliniques: 69, essp: 24583, lits10k: 140.1, med10k: 116.8 },
+      { name: "Hay Hassani", pop: 551109, cliniques: 10, essp: 39365, lits10k: 10.2, med10k: 14.8 },
+      { name: "Aïn Chock", pop: 386209, cliniques: 11, essp: 29708, lits10k: 12.8, med10k: 14.2 },
+      { name: "Al Fida-Mers Sultan", pop: 244476, cliniques: 7, essp: 24448, lits10k: 18.4, med10k: 12.5 },
+      { name: "Aïn Sebaâ-Hay Mohammadi", pop: 371688, cliniques: 8, essp: 28591, lits10k: 11.4, med10k: 11.1 },
+      { name: "Moulay Rachid", pop: 385341, cliniques: 3, essp: 32112, lits10k: 5.8, med10k: 7.4 },
+      { name: "Sidi Bernoussi", pop: 576295, cliniques: 3, essp: 48025, lits10k: 4.9, med10k: 6.4 },
+      { name: "Ben M'sick", pop: 353178, cliniques: 0, essp: 50454, lits10k: 3.1, med10k: 6.2 }
+    ];
+
+    const AMO = [
+      { yr: 2012, m: 6.50 }, { yr: 2013, m: 7.51 }, { yr: 2014, m: 8.20 }, { yr: 2015, m: 8.85 },
+      { yr: 2016, m: 9.40 }, { yr: 2017, m: 10.10 }, { yr: 2018, m: 10.65 }, { yr: 2019, m: 11.20 },
+      { yr: 2020, m: 11.80 }, { yr: 2021, m: 12.40 }, { yr: 2022, m: 18.90 }, { yr: 2023, m: 24.60 }, { yr: 2024, m: 28.29 }
+    ];
+
+    let selectedProv = "Nouaceur";
+    const fmtInt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+
+    function renderBench() {
+      const wrap = document.getElementById("benchmark-bars");
+      const refLeft = (20.9 / 42) * 100;
+      wrap.innerHTML = `<div class="absolute top-0 bottom-0 border-l-2 border-dashed border-light-primary z-10 pointer-events-none" style="left:calc(35% + ${(refLeft * 0.55).toFixed(1)}%)"></div>` +
+        BENCH.map(b => {
+          const w = (b.val / 42) * 100;
+          const col = b.high ? "bg-light-tertiary" : "bg-light-secondary";
+          return `
+            <div class="grid grid-cols-12 items-center gap-2">
+              <span class="col-span-4 font-body text-body-sm text-light-primary truncate">${b.label}</span>
+              <div class="col-span-6 h-4 bg-light-surface-container rounded-sm overflow-hidden">
+                <div class="h-full ${col}" style="width:${w}%"></div>
+              </div>
+              <span class="col-span-2 text-right font-mono text-label-sm tabular-nums font-semibold ${b.high ? 'text-light-tertiary' : 'text-light-secondary'}">${b.val.toFixed(1).replace('.', ',')} %</span>
+            </div>
+          `;
+        }).join("");
+    }
+
+    function renderScatter() {
+      const svg = document.getElementById("scatter-svg");
+      const padL = 48, padR = 24, padT = 20, padB = 34;
+      const W = 720 - padL - padR, H = 380 - padT - padB;
+      const xOf = g => padL + ((g + 12) / 122) * W;
+      const yOf = m => padT + H - (m / 25) * H;
+      const zoneCol = z => z.includes("Explosion") ? "#A63A0B" : z.includes("Cœur") ? "#1A6966" : z.includes("Transition") ? "#0E2239" : "#6E7178";
+
+      let html = '';
+      // Grid & Maroc ref line
+      [0, 5, 10, 15, 20, 25].forEach(y => {
+        const py = yOf(y);
+        html += `<line x1="${padL}" y1="${py}" x2="${720-padR}" y2="${py}" stroke="#E4DFD4" stroke-width="1"/>`;
+        html += `<text x="${padL-8}" y="${py+4}" text-anchor="end" font-family="Source Code Pro" font-size="11" fill="#6E7178">${y}</text>`;
+      });
+      const yRef = yOf(8.64);
+      html += `<line x1="${padL}" y1="${yRef}" x2="${720-padR}" y2="${yRef}" stroke="#0E2239" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+      html += `<text x="${720-padR}" y="${yRef-6}" text-anchor="end" font-family="Source Code Pro" font-size="11" fill="#0E2239">Moy. Maroc (8,64)</text>`;
+
+      [0, 25, 50, 75, 100].forEach(x => {
+        const px = xOf(x);
+        html += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT+H}" stroke="#EFECE5" stroke-width="1"/>`;
+        html += `<text x="${px}" y="${padT+H+18}" text-anchor="middle" font-family="Source Code Pro" font-size="11" fill="#6E7178">+${x}%</text>`;
+      });
+
+      PROVINCES.forEach(p => {
+        const cx = xOf(p.growth), cy = yOf(p.med10k);
+        const r = Math.max(8, Math.sqrt(p.pop / 1000000) * 14);
+        const col = zoneCol(p.zone);
+        const isSel = p.name === selectedProv;
+        const lblX = p.name === "Casablanca" ? cx + r + 6 : (p.growth > 80 ? cx - r - 6 : cx + r + 6);
+        const anchor = p.growth > 80 ? "end" : "start";
+        html += `<g class="scatter-node cursor-pointer" data-name="${p.name}">
+          ${isSel ? `<circle cx="${cx}" cy="${cy}" r="${r+5}" fill="none" stroke="#0E2239" stroke-width="2" stroke-dasharray="3 2"/>` : ''}
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity="0.85" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="${lblX}" y="${cy+4}" text-anchor="${anchor}" font-family="Lato" font-size="12" font-weight="${isSel ? '700' : '400'}" fill="#0E2239">${p.name}</text>
+        </g>`;
+      });
+
+      svg.innerHTML = html;
+      svg.querySelectorAll(".scatter-node").forEach(g => {
+        g.addEventListener("click", () => {
+          selectedProv = g.dataset.name;
+          renderScatter();
+          renderProvInspector();
+        });
+      });
+    }
+
+    function renderProvInspector() {
+      const p = PROVINCES.find(x => x.name === selectedProv);
+      document.getElementById("prov-inspector").innerHTML = `
+        <span class="font-mono text-label-sm uppercase text-dark-secondary block mb-1">${p.zone}</span>
+        <h3 class="font-headline text-headline-lg text-light-inverse-on-surface mb-gutter-md">${p.name}</h3>
+        <div class="grid grid-cols-2 gap-gutter-sm mb-gutter-md">
+          <div class="bg-dark-surface-container p-gutter-sm rounded-sm">
+            <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Médecins / 10k</span>
+            <span class="font-headline text-headline-md text-dark-secondary tabular-nums">${p.med10k.toFixed(2).replace('.', ',')}</span>
+          </div>
+          <div class="bg-dark-surface-container p-gutter-sm rounded-sm">
+            <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Croissance 10 ans</span>
+            <span class="font-headline text-headline-md text-dark-tertiary tabular-nums">${p.growth > 0 ? '+' : ''}${p.growth.toFixed(1).replace('.', ',')} %</span>
+          </div>
+          <div class="bg-dark-surface-container p-gutter-sm rounded-sm">
+            <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Hab. / ESSP</span>
+            <span class="font-mono text-label-lg tabular-nums">${fmtInt(p.essp)}</span>
+          </div>
+          <div class="bg-dark-surface-container p-gutter-sm rounded-sm">
+            <span class="font-mono text-label-sm uppercase text-light-inverse-primary block">Lits pub. / 10k</span>
+            <span class="font-mono text-label-lg tabular-nums">${p.lits10k.toFixed(2).replace('.', ',')}</span>
+          </div>
+        </div>
+        <p class="font-body text-body-sm text-light-inverse-on-surface/85">${p.note}</p>
+      `;
+    }
+
+    function renderCasaDels() {
+      const tbody = document.getElementById("casa-del-table");
+      tbody.innerHTML = CASA_DELS.map(d => {
+        const w = Math.min(100, (d.med10k / 120) * 100);
+        const low = d.med10k < 8;
+        return `
+          <tr class="hover:bg-light-surface-container-low/60 transition-colors">
+            <td class="py-3 px-4 font-semibold text-light-primary">${d.name}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums">${fmtInt(d.pop)}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums ${d.cliniques === 0 ? 'text-light-secondary font-semibold' : ''}">${d.cliniques}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums">${fmtInt(d.essp)}</td>
+            <td class="py-3 px-4 text-right font-mono tabular-nums">${d.lits10k.toFixed(1).replace('.', ',')}</td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                <div class="w-28 h-2.5 bg-light-surface-container rounded-sm overflow-hidden">
+                  <div class="h-full ${low ? 'bg-light-secondary' : 'bg-light-tertiary'}" style="width:${Math.max(3, w)}%"></div>
+                </div>
+                <span class="font-mono text-label-sm tabular-nums ${low ? 'text-light-secondary font-semibold' : 'text-light-primary'}">${d.med10k.toFixed(1).replace('.', ',')}</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAmo() {
+      const svg = document.getElementById("amo-svg");
+      const padL = 42, padR = 20, padT = 20, padB = 30;
+      const W = 640 - padL - padR, H = 240 - padT - padB;
+      const xOf = i => padL + (i / (AMO.length - 1)) * W;
+      const yOf = m => padT + H - (m / 32) * H;
+      let html = '';
+      [0, 10, 20, 30].forEach(v => {
+        const y = yOf(v);
+        html += `<line x1="${padL}" y1="${y}" x2="${640-padR}" y2="${y}" stroke="#E4DFD4" stroke-width="1"/>`;
+        html += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-family="Source Code Pro" font-size="10" fill="#6E7178">${v}M</text>`;
+      });
+      const pts = AMO.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d.m).toFixed(1)}`).join(" L ");
+      const area = `M ${xOf(0)},${padT+H} L ${pts} L ${xOf(AMO.length-1)},${padT+H} Z`;
+      html += `<path d="${area}" fill="#1A6966" fill-opacity="0.15"/>`;
+      html += `<path d="M ${pts}" fill="none" stroke="#1A6966" stroke-width="2.5"/>`;
+      AMO.forEach((d, i) => {
+        const cx = xOf(i), cy = yOf(d.m);
+        html += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#1A6966"/>`;
+        if (i % 2 === 0 || i === AMO.length - 1) {
+          html += `<text x="${cx}" y="${padT+H+18}" text-anchor="middle" font-family="Source Code Pro" font-size="10" fill="#6E7178">${d.yr}</text>`;
+        }
+        if (i === 0 || i === AMO.length - 1 || d.yr === 2022) {
+          html += `<text x="${cx}" y="${cy-8}" text-anchor="middle" font-family="Source Code Pro" font-size="10" font-weight="600" fill="#0E2239">${d.m.toFixed(1).replace('.', ',')}M</text>`;
+        }
+      });
+      svg.innerHTML = html;
+    }
+
+    document.getElementById("mobile-menu-toggle").addEventListener("click", () => {
+      document.getElementById("mobile-nav-drawer").classList.toggle("hidden");
+    });
+
+    renderBench();
+    renderScatter();
+    renderProvInspector();
+    renderCasaDels();
+    renderAmo();
+  </script>
+
+
+</body></html>

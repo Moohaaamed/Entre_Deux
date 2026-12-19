@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil des ménages — Région Casablanca-Settat (2014–2026)</title>
+  <style>
+    :root {
+      --bg-outer: #eaf0f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --blue: #2563eb;
+      --blue-deep: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --slate: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(37, 99, 235, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(13, 148, 136, 0.08), transparent 42%),
+        var(--bg-outer);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      background: var(--surface);
+      border-radius: 22px;
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      box-shadow:
+        0 25px 65px -15px rgba(15, 23, 42, 0.14),
+        0 4px 18px -4px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--teal) 50%, var(--amber) 100%);
+      z-index: 20;
+    }
+
+    .slides-wrapper { position: relative; width: 100%; height: 100%; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 22px 36px 48px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(34px) scale(0.988);
+      transition:
+        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--surface);
+    }
+
+    .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); z-index: 2; }
+    .slide.exit-left { opacity: 0; transform: translateX(-34px) scale(0.988); z-index: 1; }
+    .slide.exit-right { opacity: 0; transform: translateX(34px) scale(0.988); z-index: 1; }
+
+    /* Header */
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 62px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 9px;
+    }
+    .header-left { display: flex; flex-direction: column; gap: 3px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.2px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--blue); }
+    .slide-title { font-size: 24px; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+    .slide-subtitle { font-size: 13px; color: var(--ink-muted); font-weight: 450; }
+    .header-right { display: flex; align-items: center; gap: 9px; flex-shrink: 0; padding-top: 2px; }
+
+    .source-pill {
+      font-size: 11.2px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .num-pill {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--blue-deep);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 17px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 17px;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Interpretation Box */
+    .interp-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .interp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1px; }
+    .interp-label {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted);
+    }
+    .interp-dots { display: inline-flex; align-items: center; gap: 6px; }
+    .step-dot { width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1; transition: background 250ms ease, transform 250ms ease; }
+    .step-dot.revealed { background: var(--blue); transform: scale(1.1); }
+    .interp-hint { font-size: 11px; color: var(--ink-subtle); font-weight: 500; transition: opacity 250ms ease; }
+    .interp-hint.done { opacity: 0.45; }
+    .interp-lines { display: flex; flex-direction: column; gap: 6px; }
+    .interp-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13.6px;
+      line-height: 1.32;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+    }
+    .interp-line.visible { opacity: 1; transform: translateY(0); }
+    .interp-line.latest { border-left-color: var(--blue); box-shadow: 0 3px 12px rgba(37, 99, 235, 0.08); }
+    .line-num {
+      flex-shrink: 0; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
+      color: var(--blue-deep); background: var(--blue-soft); border-radius: 6px; padding: 2px 6px; margin-top: 1px;
+    }
+    .hl-blue { color: var(--blue-deep); font-weight: 750; }
+    .hl-rose { color: var(--rose); font-weight: 750; }
+    .hl-teal { color: var(--teal); font-weight: 750; }
+    .hl-amber { color: var(--amber); font-weight: 750; }
+
+    /* Slide 1 */
+    .hero-banner {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 62%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: ""; position: absolute; right: -40px; top: -60px; width: 220px; height: 220px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.06); pointer-events: none;
+    }
+    .hero-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #93c5fd; margin-bottom: 5px; }
+    .hero-question { font-size: 18px; font-weight: 600; line-height: 1.32; color: #f8fafc; max-width: 780px; }
+    .hero-meta {
+      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px; padding: 10px 15px; min-width: 280px; font-size: 12px; line-height: 1.48; color: #e2e8f0;
+    }
+    .hero-meta strong { color: #ffffff; display: block; font-size: 12.5px; margin-bottom: 2px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; min-height: 0; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 18px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
+    }
+    .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .kpi-card.c-blue::before { background: var(--blue); }
+    .kpi-card.c-teal::before { background: var(--teal); }
+    .kpi-card.c-amber::before { background: var(--amber); }
+
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kpi-title { font-size: 13.5px; font-weight: 700; color: var(--ink-muted); }
+    .delta-badge { font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; padding: 3px 9px; border-radius: 999px; }
+    .delta-blue { background: var(--blue-soft); color: var(--blue-deep); }
+    .delta-teal { background: var(--teal-soft); color: var(--teal); }
+    .delta-amber { background: var(--amber-soft); color: var(--amber); }
+
+    .kpi-values { display: flex; align-items: baseline; gap: 9px; margin: 6px 0 4px 0; flex-wrap: wrap; }
+    .kpi-old { font-size: 20px; font-weight: 600; color: var(--ink-subtle); font-variant-numeric: tabular-nums; }
+    .kpi-arrow { font-size: 16px; color: var(--ink-subtle); }
+    .kpi-new { font-size: 35px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+    .kpi-proj { font-size: 12.5px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+    .kpi-bars { display: flex; flex-direction: column; gap: 4.5px; margin: 6px 0; }
+    .mini-bar-row {
+      display: grid; grid-template-columns: 36px 1fr 56px; align-items: center; gap: 8px;
+      font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ink-muted); font-weight: 650;
+    }
+    .mini-track { height: 7px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 999px; }
+    .kpi-note { font-size: 12px; color: var(--ink-muted); border-top: 1px dashed var(--border); padding-top: 7px; }
+
+    /* Slide 2 Split + Year Scrubber */
+    .split-layout { display: grid; grid-template-columns: 1.42fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+    .chart-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+    .chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+    .legend-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 11.8px; font-weight: 600; color: var(--ink-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+    .swatch-line { width: 15px; height: 3px; border-radius: 2px; display: inline-block; }
+    .swatch-outline { width: 13px; height: 9px; border: 2px solid #0f172a; border-radius: 2px; display: inline-block; background: rgba(15, 23, 42, 0.05); }
+
+    .year-bar {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px 5px;
+      margin-bottom: 4px;
+    }
+    .year-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 3.5px 2px;
+      font-size: 10.8px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .year-btn:hover { background: rgba(255, 255, 255, 0.7); color: var(--ink); }
+    .year-btn.active { background: var(--blue); color: #ffffff; box-shadow: 0 1px 4px rgba(37, 99, 235, 0.35); }
+    .year-btn.rgph:not(.active) { color: var(--ink); text-decoration: underline; text-decoration-color: #94a3b8; text-underline-offset: 2px; }
+    .play-btn {
+      border: 1px solid #bfdbfe;
+      background: var(--blue-soft);
+      color: var(--blue-deep);
+      font-size: 11px;
+      font-weight: 750;
+      padding: 3.5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 150ms ease;
+    }
+    .play-btn:hover { background: #dbeafe; }
+
+    .right-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .stat-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .stat-mini { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; }
+    .stat-mini-label { font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 3px; }
+    .stat-mini-val { font-size: 16.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .stat-mini-diff { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    .right-col .interp-box { flex: 1; justify-content: flex-start; padding: 14px 15px; gap: 9px; }
+    .right-col .interp-lines { gap: 10px; margin-top: 2px; }
+    .right-col .interp-line { padding: 11px 13px; font-size: 14px; line-height: 1.4; }
+
+    /* Slides 3, 4, 5, 6 Visual Zone */
+    .main-visual-row { display: grid; gap: 14px; height: 348px; min-height: 0; }
+    .row-s3 { grid-template-columns: 2.38fr 1fr; }
+    .row-s4 { grid-template-columns: 1fr 1fr; }
+    .row-s5 { grid-template-columns: 1fr; }
+    .row-s6 { grid-template-columns: 330px 44px 1fr; gap: 10px; align-items: stretch; }
+
+    .panel-title { font-size: 13.8px; font-weight: 750; color: var(--ink); margin-bottom: 1px; }
+    .panel-sub { font-size: 11.2px; color: var(--ink-subtle); }
+
+    /* Slide 6 Synthesis */
+    .driver-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .driver-card {
+      flex: 1; border-radius: 15px; padding: 14px 16px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .driver-card.d-pyr { background: linear-gradient(160deg, #eff6ff 0%, #ffffff 75%); border-color: #bfdbfe; }
+    .driver-card.d-men { background: linear-gradient(160deg, #f0fdfa 0%, #ffffff 75%); border-color: #99f6e4; }
+    .driver-tag { font-size: 10.8px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+    .driver-metrics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .chip {
+      font-size: 11.2px; font-weight: 700; font-variant-numeric: tabular-nums;
+      padding: 3.5px 8px; border-radius: 8px; background: #ffffff; border: 1px solid var(--border); color: var(--ink);
+    }
+
+    .impact-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .impact-card {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--blue);
+      border-radius: 14px; padding: 10px 15px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .impact-card.imp-teal { border-left-color: var(--teal); }
+    .impact-card.imp-amber { border-left-color: var(--amber); }
+    .impact-title { font-size: 14px; font-weight: 750; color: var(--ink); margin-bottom: 2px; }
+    .impact-desc { font-size: 12.5px; line-height: 1.35; color: var(--ink-muted); }
+    .impact-stat {
+      flex-shrink: 0; text-align: right; background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 11px; min-width: 128px;
+    }
+    .impact-stat-big { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.1; }
+    .impact-stat-sub { font-size: 10.8px; font-weight: 600; color: var(--ink-subtle); margin-top: 2px; }
+
+    /* SVG & Animations */
+    svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+    .svg-anim-bar { transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1), x 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .svg-anim-cx { transition: cx 380ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .svg-anim-x { transition: x 380ms cubic-bezier(0.22, 1, 0.36, 1), x1 380ms cubic-bezier(0.22, 1, 0.36, 1), x2 380ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .chart-path {
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 1600;
+      transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active .chart-path { stroke-dashoffset: 0; }
+
+    .hover-col { opacity: 0; transition: opacity 120ms ease; cursor: crosshair; }
+    .hover-col:hover { opacity: 1; }
+    .hover-target { cursor: pointer; transition: opacity 150ms ease; }
+    .hover-target:hover { opacity: 0.85; }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed; z-index: 100; pointer-events: none;
+      background: rgba(15, 23, 42, 0.96); color: #f8fafc;
+      padding: 8px 12px; border-radius: 10px; font-size: 11.8px; line-height: 1.45;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25); opacity: 0; transform: translateY(4px);
+      transition: opacity 130ms ease, transform 130ms ease; font-variant-numeric: tabular-nums; max-width: 300px;
+    }
+    .tooltip.show { opacity: 1; transform: translateY(0); }
+
+    /* Bottom HUD */
+    .hud {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 42px;
+      background: rgba(248, 250, 252, 0.94); border-top: 1px solid var(--border);
+      padding: 0 28px; display: flex; align-items: center; justify-content: space-between; z-index: 30;
+    }
+    .hud-left { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .progress-track { width: 135px; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); border-radius: 999px; transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .hud-dots { display: flex; align-items: center; gap: 7px; }
+    .slide-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: #cbd5e1; cursor: pointer; transition: all 220ms ease; }
+    .slide-dot.active { width: 24px; background: var(--blue); }
+    .hud-controls { display: flex; align-items: center; gap: 8px; }
+    .hud-btn {
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      font-size: 12px; font-weight: 650; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+    }
+    .hud-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .hud-btn.primary { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+    .hud-btn.primary:hover { background: var(--blue-deep); }
+    .kbd-hint { font-size: 11px; color: var(--ink-subtle); margin-right: 4px; }
+    kbd {
+      font-family: inherit; font-size: 10.5px; font-weight: 700; padding: 1px 5px;
+      border-radius: 4px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-muted);
+    }
+
+    @media print {
+      body { background: #ffffff; overflow: visible; }
+      .viewport { display: block; height: auto; width: auto; }
+      .stage { transform: none !important; width: 100%; height: auto; box-shadow: none; border: none; overflow: visible; }
+      .slide { position: relative; opacity: 1 !important; transform: none !important; pointer-events: auto; page-break-after: always; height: 720px; width: 1280px; }
+      .interp-line { opacity: 1 !important; transform: none !important; }
+      .chart-path { stroke-dashoffset: 0 !important; }
+      .hud, .tooltip { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="stage" id="stage">
+      <div class="slides-wrapper" id="slidesWrapper">
+
+        <!-- ==================== SLIDE 1 ==================== -->
+        <section class="slide active" data-slide="0">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Casablanca-Settat à deux vitesses (2014–2026)</div>
+              <h1 class="slide-title">Profil des ménages : Structure par âge et taille des foyers</h1>
+              <p class="slide-subtitle">Comment la pyramide des âges et la taille moyenne des ménages transforment-elles le visage social de la région ?</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">RGPH 2014 & 2024 · Série HCP 2014–2026</span>
+              <span class="num-pill">01 / 06</span>
+            </div>
+          </header>
+
+          <div class="hero-banner">
+            <div>
+              <div class="hero-kicker">Question centrale · Axe 3 du projet</div>
+              <div class="hero-question">« Comment la pyramide des âges et la taille moyenne des ménages transforment-elles le visage social de la région Casablanca-Settat ? »</div>
+            </div>
+            <div class="hero-meta">
+              <strong>Couverture complète HCP (13 années)</strong>
+              • 2014 & 2024 : RGPH (Recensements)<br />
+              • 2015–2023 : Estimations intercensitaires · 2025–2026 : Projections
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card c-blue">
+              <div>
+                <div class="kpi-top">
+                  <span class="kpi-title">Taille moyenne des ménages</span>
+                  <span class="delta-badge delta-blue">2014 → 2026 : -0,72</span>
+                </div>
+                <div class="kpi-values">
+                  <span class="kpi-old">4,4</span>
+                  <span class="kpi-arrow">→</span>
+                  <span class="kpi-new">3,8</span>
+                  <span class="kpi-proj">(3,68 en 2026)</span>
+                </div>
+              </div>
+              <div class="kpi-bars">
+                <div class="mini-bar-row"><span>2014</span><div class="mini-track"><div class="mini-fill" style="width:88%;background:#94a3b8"></div></div><span>4,40 pers.</span></div>
+                <div class="mini-bar-row"><span>2019</span><div class="mini-track"><div class="mini-fill" style="width:82%;background:#60a5fa"></div></div><span>4,10 pers.</span></div>
+                <div class="mini-bar-row"><span>2024</span><div class="mini-track"><div class="mini-fill" style="width:76%;background:#2563eb"></div></div><span>3,80 pers.</span></div>
+                <div class="mini-bar-row"><span>2026</span><div class="mini-track"><div class="mini-fill" style="width:73.6%;background:#1e40af"></div></div><span>3,68 pers.</span></div>
+              </div>
+              <div class="kpi-note">Sous le niveau national (<strong>3,9</strong> en 2024) · Écart 2024 : <strong>3,5</strong> à Casablanca vs <strong>4,3</strong> à Sidi Bennour.</div>
+            </div>
+
+            <div class="kpi-card c-teal">
+              <div>
+                <div class="kpi-top">
+                  <span class="kpi-title">Part des jeunes (0–14 ans)</span>
+                  <span class="delta-badge delta-teal">2014 → 2026 : -3,4 pts</span>
+                </div>
+                <div class="kpi-values">
+                  <span class="kpi-old">26,8 %</span>
+                  <span class="kpi-arrow">→</span>
+                  <span class="kpi-new">24,0 %</span>
+                  <span class="kpi-proj">(23,4 % en 2026)</span>
+                </div>
+              </div>
+              <div class="kpi-bars">
+                <div class="mini-bar-row"><span>2014</span><div class="mini-track"><div class="mini-fill" style="width:89%;background:#94a3b8"></div></div><span>26,80 %</span></div>
+                <div class="mini-bar-row"><span>2019</span><div class="mini-track"><div class="mini-fill" style="width:84.7%;background:#5eead4"></div></div><span>25,40 %</span></div>
+                <div class="mini-bar-row"><span>2024</span><div class="mini-track"><div class="mini-fill" style="width:80%;background:#0d9488"></div></div><span>24,00 %</span></div>
+                <div class="mini-bar-row"><span>2026</span><div class="mini-track"><div class="mini-fill" style="width:78.1%;background:#115e59"></div></div><span>23,44 %</span></div>
+              </div>
+              <div class="kpi-note">Recul continu de la base : la tranche <strong>0–4 ans</strong> baisse de <strong>9,4 %</strong> (2014) à <strong>7,0 %</strong> (2026).</div>
+            </div>
+
+            <div class="kpi-card c-amber">
+              <div>
+                <div class="kpi-top">
+                  <span class="kpi-title">Part des seniors (60 ans et +)</span>
+                  <span class="delta-badge delta-amber">2014 → 2026 : +4,1 pts</span>
+                </div>
+                <div class="kpi-values">
+                  <span class="kpi-old">8,2 %</span>
+                  <span class="kpi-arrow">→</span>
+                  <span class="kpi-new">11,6 %</span>
+                  <span class="kpi-proj">(12,3 % en 2026)</span>
+                </div>
+              </div>
+              <div class="kpi-bars">
+                <div class="mini-bar-row"><span>2014</span><div class="mini-track"><div class="mini-fill" style="width:45%;background:#94a3b8"></div></div><span>8,20 %</span></div>
+                <div class="mini-bar-row"><span>2019</span><div class="mini-track"><div class="mini-fill" style="width:54%;background:#fcd34d"></div></div><span>9,90 %</span></div>
+                <div class="mini-bar-row"><span>2024</span><div class="mini-track"><div class="mini-fill" style="width:63%;background:#d97706"></div></div><span>11,60 %</span></div>
+                <div class="mini-bar-row"><span>2026</span><div class="mini-track"><div class="mini-fill" style="width:67%;background:#b45309"></div></div><span>12,28 %</span></div>
+              </div>
+              <div class="kpi-note">Progression continue de <strong>+49,8 %</strong> en part relative sur 2014–2026 · <strong>15–64 ans</strong> à <strong>68,8 %</strong>.</div>
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Interprétation · Synthèse d'ouverture</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Transition continue (2014–2026) :</strong> Année après année, la région évolue vers des foyers restreints (<span class="hl-blue">4,4 → 3,68 pers.</span>) et une population plus mature.</span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Région à deux vitesses :</strong> Le modèle nucléaire est très avancé à Casablanca (<span class="hl-teal">3,5</span> en 2024), mais reste plus lent en zone rurale (<span class="hl-amber">4,3</span> à Sidi Bennour).</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2 ==================== -->
+        <section class="slide" data-slide="1">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Structure par âge et par sexe · 2014 à 2026</div>
+              <h1 class="slide-title">La pyramide des âges : Un basculement continu (2014–2026)</h1>
+              <p class="slide-subtitle">Explorez chaque année de 2014 à 2026 (RGPH, estimations intercensitaires et projections HCP) face au profil de référence 2014</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill" id="pyrSourceBadge">2024 · RGPH (Recensement)</span>
+              <span class="num-pill">02 / 06</span>
+            </div>
+          </header>
+
+          <div class="split-layout">
+            <div class="card chart-card">
+              <div>
+                <div class="chart-toolbar">
+                  <div class="legend-row">
+                    <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span>Hommes (<span id="pyrMainYearLabel">2024</span>)</span>
+                    <span class="legend-item"><span class="swatch" style="background:var(--rose)"></span>Femmes (<span id="pyrMainYearLabel2">2024</span>)</span>
+                    <span class="legend-item"><span class="swatch-outline"></span>Référence 2014</span>
+                  </div>
+                  <button class="play-btn" id="pyrPlayBtn" title="Animer de 2014 à 2026">▶ Animer 2014→2026</button>
+                </div>
+                <div class="year-bar" id="pyrYearBar"></div>
+              </div>
+              <div id="pyramidChartContainer" style="flex:1;display:flex;align-items:center;"></div>
+            </div>
+
+            <div class="right-col">
+              <div class="stat-trio">
+                <div class="stat-mini">
+                  <div class="stat-mini-label">Jeunes 0–14 ans</div>
+                  <div class="stat-mini-val" id="pyrStatYoung">24,00 %</div>
+                  <div class="stat-mini-diff hl-blue" id="pyrStatYoungDiff">-2,80 pts vs 2014</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label">Actifs 30–59 ans</div>
+                  <div class="stat-mini-val" id="pyrStatActive">41,40 %</div>
+                  <div class="stat-mini-diff hl-teal" id="pyrStatActiveDiff">+3,20 pts vs 2014</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label">Seniors 60 ans et +</div>
+                  <div class="stat-mini-val" id="pyrStatOld">11,60 %</div>
+                  <div class="stat-mini-diff hl-amber" id="pyrStatOldDiff">+3,40 pts vs 2014</div>
+                </div>
+              </div>
+
+              <div class="interp-box" data-interp>
+                <div class="interp-top">
+                  <div class="interp-label">Interprétation de la pyramide</div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="interp-hint">Appuyez sur Espace ou →</span>
+                    <div class="interp-dots"></div>
+                  </div>
+                </div>
+                <div class="interp-lines">
+                  <div class="interp-line" data-step="1">
+                    <span class="line-num">01</span>
+                    <span><strong>Contraction continue de la base :</strong> Les <span class="hl-blue">0–14 ans</span> glissent régulièrement de <strong>26,8 %</strong> (2014) à <strong>24,0 %</strong> (2024) et <strong>23,4 %</strong> (2026), tirés par la chute des <strong>0–4 ans</strong> (<strong>9,4 % → 7,0 %</strong>).</span>
+                  </div>
+                  <div class="interp-line" data-step="2">
+                    <span class="line-num">02</span>
+                    <span><strong>Renflement des âges actifs :</strong> Chaque année entre 2014 et 2026, les <span class="hl-teal">30–59 ans</span> progressent (<strong>38,2 % → 42,0 %</strong>), portant la population <strong>15–64 ans</strong> à <strong>68,8 %</strong>.</span>
+                  </div>
+                  <div class="interp-line" data-step="3">
+                    <span class="line-num">03</span>
+                    <span><strong>Élargissement du sommet :</strong> Les <span class="hl-amber">60 ans et plus</span> passent de <strong>8,2 %</strong> à <strong>11,6 %</strong> (2024) puis <strong>12,3 %</strong> (2026), transformant la pyramide en cloche.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3 ==================== -->
+        <section class="slide" data-slide="2">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Trajectoire annuelle complète (2014–2026)</div>
+              <h1 class="slide-title">Mutation des grands groupes d'âge et indice de vieillissement</h1>
+              <p class="slide-subtitle">Série complète des 13 années : RGPH 2014, estimations intercensitaires (2015–2023), RGPH 2024 et projections HCP (2025–2026)</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">Série annuelle 2014–2026 · HCP</span>
+              <span class="num-pill">03 / 06</span>
+            </div>
+          </header>
+
+          <div class="main-visual-row row-s3">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="chart-toolbar" style="margin-bottom:2px;">
+                <div class="panel-title">Évolution annuelle par grand groupe d'âge (%) — 2014 à 2026</div>
+                <div class="legend-row">
+                  <span class="legend-item"><span class="swatch-line" style="background:var(--teal)"></span>30–59 ans</span>
+                  <span class="legend-item"><span class="swatch-line" style="background:var(--blue)"></span>0–14 ans</span>
+                  <span class="legend-item"><span class="swatch-line" style="background:var(--violet)"></span>15–29 ans</span>
+                  <span class="legend-item"><span class="swatch-line" style="background:var(--amber)"></span>60 ans et +</span>
+                </div>
+              </div>
+              <div id="ageGroupsChartContainer"></div>
+            </div>
+
+            <div class="card-soft" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="panel-title">Indice de vieillissement (2014–2026)</div>
+                <div class="panel-sub">Seniors (60+) pour 100 jeunes (0–14 ans), chaque année</div>
+              </div>
+              <div id="agingIndexContainer"></div>
+              <div style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:7px 11px;font-size:11.8px;">
+                <div style="color:var(--ink-muted);font-weight:600;">Ratio de dépendance (2014 → 2019 → 2024 → 2026)</div>
+                <div style="font-size:13.5px;font-weight:800;margin-top:2px;" class="tabular">
+                  <span style="color:var(--ink-subtle)">46,6 %</span> → 46,1 % → <span class="hl-teal">45,6 %</span> → 45,3 %
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Interprétation de la dynamique 2014–2026</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Recul régulier des jeunes :</strong> Entre 2014 et 2026, les moins de 30 ans baissent sans interruption de <strong>53,6 %</strong> à <span class="hl-blue">45,7 %</span> (<strong>-7,9 pts</strong>).</span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Dividende démographique :</strong> Les <span class="hl-teal">30–59 ans</span> gagnent <strong>+0,32 pt/an</strong> (<strong>38,2 % → 42,0 %</strong>), abaissant le ratio de dépendance à <strong>45,3 %</strong>.</span>
+              </div>
+              <div class="interp-line" data-step="3">
+                <span class="line-num">03</span>
+                <span><strong>Vieillissement continu :</strong> L'indice <strong>60+ / 0–14 ans</strong> grimpe de <strong>30,6</strong> (2014) à <strong>39,0</strong> (2019), <strong>48,3</strong> (2024) et <span class="hl-amber">52,4</span> en 2026.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4 ==================== -->
+        <section class="slide" data-slide="3">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Nucléarisation annuelle des foyers (2014–2026)</div>
+              <h1 class="slide-title">Taille moyenne des ménages : Évolution 2014–2026 et fracture Urbain / Rural</h1>
+              <p class="slide-subtitle">Trajectoire année par année (RGPH 2014, estimations 2015–2023, RGPH 2024 et projections 2025–2026) · Survolez chaque année</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">Série annuelle 2014–2026 · HCP</span>
+              <span class="num-pill">04 / 06</span>
+            </div>
+          </header>
+
+          <div class="main-visual-row row-s4">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="chart-toolbar">
+                <div>
+                  <div class="panel-title">Casablanca-Settat vs Moyenne nationale</div>
+                  <div class="panel-sub">Ensemble 2014–2026 (personnes / ménage)</div>
+                </div>
+                <div class="legend-row">
+                  <span class="legend-item"><span class="swatch-line" style="background:var(--slate)"></span>Maroc</span>
+                  <span class="legend-item"><span class="swatch-line" style="background:var(--blue)"></span>Casablanca-Settat</span>
+                </div>
+              </div>
+              <div id="hhNationalChartContainer"></div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div class="chart-toolbar">
+                <div>
+                  <div class="panel-title">Contraste Urbain / Rural dans la région</div>
+                  <div class="panel-sub">Série annuelle 2014–2026 : convergence progressive</div>
+                </div>
+                <div class="legend-row">
+                  <span class="legend-item"><span class="swatch-line" style="background:var(--amber)"></span>Rural</span>
+                  <span class="legend-item"><span class="swatch-line" style="background:var(--teal)"></span>Urbain</span>
+                </div>
+              </div>
+              <div id="hhUrbanRuralChartContainer"></div>
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Interprétation de l'évolution des ménages</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Baisse linéaire régulière :</strong> La taille régionale recule de <strong>-0,06 pers./an</strong> (<strong>4,40 → 4,10</strong> en 2019 → <span class="hl-blue">3,80</span> en 2024 → <strong>3,68</strong> en 2026), sous le Maroc.</span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Rattrapage rural continu :</strong> Le rural baisse de <strong>5,20 à 4,12 pers.</strong> (2014–2026) contre <strong>4,20 à 3,48</strong> en urbain, réduisant l'écart de <span class="hl-amber">1,00 à 0,64 pers.</span></span>
+              </div>
+              <div class="interp-line" data-step="3">
+                <span class="line-num">03</span>
+                <span><strong>Effet sur l'habitat :</strong> Cette nucléarisation continue multiplie les ménages plus vite que la population, maintenant une forte demande de logements.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5 ==================== -->
+        <section class="slide" data-slide="4">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Disparités territoriales · Les 9 préfectures et provinces (2014–2026)</div>
+              <h1 class="slide-title">Casablanca-Settat à deux vitesses : Trajectoire des 9 territoires (2014–2026)</h1>
+              <p class="slide-subtitle">Sélectionnez n'importe quelle année (2015–2026) face au repère RGPH 2014 pour observer la convergence annuelle des territoires</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill" id="terrYearSource">2024 · RGPH (Recensement)</span>
+              <span class="num-pill">05 / 06</span>
+            </div>
+          </header>
+
+          <div class="main-visual-row row-s5">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="chart-toolbar" style="margin-bottom:5px;">
+                  <div class="legend-row">
+                    <span class="legend-item"><span style="width:10px;height:10px;border-radius:99px;border:2px solid #64748b;background:#fff;display:inline-block;"></span>2014</span>
+                    <span class="legend-item"><span style="width:7px;height:7px;border-radius:99px;background:#cbd5e1;display:inline-block;"></span>2015–2025</span>
+                    <span class="legend-item"><span class="swatch" style="border-radius:99px;background:var(--blue)"></span>Métropole</span>
+                    <span class="legend-item"><span class="swatch" style="border-radius:99px;background:var(--teal)"></span>Périurbain</span>
+                    <span class="legend-item"><span class="swatch" style="border-radius:99px;background:var(--violet)"></span>Mixte</span>
+                    <span class="legend-item"><span class="swatch" style="border-radius:99px;background:var(--amber)"></span>Rural</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <div class="year-bar" id="terrYearBar" style="margin-bottom:0;width:475px;"></div>
+                    <button class="play-btn" id="terrPlayBtn" title="Animer 2015→2026">▶ Animer</button>
+                  </div>
+                </div>
+              </div>
+              <div id="territoriesDumbbellContainer"></div>
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Interprétation territoriale</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Gradient persistant :</strong> Entre 2014 et 2026, Casablanca passe de <strong>4,1 à 3,38</strong> (<span class="hl-blue">3,5</span> en 2024), restant <strong>0,76 à 0,80 pers.</strong> sous Sidi Bennour (<strong>4,14</strong> en 2026).</span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Convergence périurbaine :</strong> La couronne (<span class="hl-teal">Mohammedia & Nouaceur : 4,3 → 3,7 → 3,58</span> ; Médiouna : <strong>3,66</strong> en 2026) suit le rythme urbain métropolitain.</span>
+              </div>
+              <div class="interp-line" data-step="3">
+                <span class="line-num">03</span>
+                <span><strong>Double vitesse durable :</strong> Settat et Sidi Bennour baissent le plus vite (<span class="hl-amber">-0,96 pers.</span> sur 2014–2026) mais gardent les plus grands foyers ruraux.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6 ==================== -->
+        <section class="slide" data-slide="5">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Synthèse & Enjeux sociaux (2014–2026)</div>
+              <h1 class="slide-title">Conclusion : Comment ces deux mutations transforment le visage social</h1>
+              <p class="slide-subtitle">Relier la dynamique continue de la pyramide des âges et de la taille des ménages aux défis territoriaux de Casablanca-Settat</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">Synthèse Q3 · HCP 2014–2026</span>
+              <span class="num-pill">06 / 06</span>
+            </div>
+          </header>
+
+          <div class="main-visual-row row-s6">
+            <div class="driver-stack">
+              <div class="driver-card d-pyr">
+                <div>
+                  <div class="driver-tag hl-blue">Moteur 1 · Pyramide (2014→2026)</div>
+                  <div style="font-size:15px;font-weight:750;color:var(--ink);">Une population plus mature</div>
+                  <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">Basculement continu de la base vers les âges actifs et seniors.</div>
+                </div>
+                <div class="driver-metrics">
+                  <span class="chip">0–14 : 26,8→24,0→23,4 %</span>
+                  <span class="chip">15–64 : 68,7→68,8 %</span>
+                  <span class="chip">60+ : 8,2→11,6→12,3 %</span>
+                </div>
+              </div>
+
+              <div class="driver-card d-men">
+                <div>
+                  <div class="driver-tag hl-teal">Moteur 2 · Ménages (2014→2026)</div>
+                  <div style="font-size:15px;font-weight:750;color:var(--ink);">Nucléarisation à deux vitesses</div>
+                  <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">Baisse continue des foyers sur l'ensemble des 9 territoires.</div>
+                </div>
+                <div class="driver-metrics">
+                  <span class="chip">Région : 4,4→3,8→3,68</span>
+                  <span class="chip">Casa : 4,1→3,5→3,38</span>
+                  <span class="chip">Sidi Bennour : 5,1→4,3→4,14</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 44 330" style="width:44px;height:330px;">
+                <defs>
+                  <marker id="arrowBlue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#64748b" />
+                  </marker>
+                </defs>
+                <path d="M 4 85 C 24 85, 20 55, 38 55" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowBlue)" />
+                <path d="M 4 85 C 24 85, 20 165, 38 165" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowBlue)" />
+                <path d="M 4 245 C 24 245, 20 165, 38 165" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowBlue)" />
+                <path d="M 4 245 C 24 245, 20 275, 38 275" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowBlue)" />
+              </svg>
+            </div>
+
+            <div class="impact-stack">
+              <div class="impact-card">
+                <div>
+                  <div class="impact-title">1. Habitat, logement et pression périurbaine</div>
+                  <div class="impact-desc">Des foyers plus petits multiplient le nombre de ménages à loger : forte demande en appartements à Casablanca (<strong>3,38</strong> en 2026) et croissance de <strong>Nouaceur / Médiouna / Berrechid</strong>.</div>
+                </div>
+                <div class="impact-stat">
+                  <div class="impact-stat-big hl-blue">4,4 → 3,68</div>
+                  <div class="impact-stat-sub">Région (2014→2026)</div>
+                </div>
+              </div>
+
+              <div class="impact-card imp-teal">
+                <div>
+                  <div class="impact-title">2. Emploi et valorisation du dividende démographique</div>
+                  <div class="impact-desc">Avec un cœur actif <strong>30–59 ans passant à 42,0 %</strong> en 2026 et un ratio de dépendance tombant à <strong>45,3 %</strong>, la création d'emplois qualifiés devient décisive.</div>
+                </div>
+                <div class="impact-stat">
+                  <div class="impact-stat-big hl-teal">68,8 %</div>
+                  <div class="impact-stat-sub">15–64 ans en 2026</div>
+                </div>
+              </div>
+
+              <div class="impact-card imp-amber">
+                <div>
+                  <div class="impact-title">3. Protection sociale, santé et cohésion rurale</div>
+                  <div class="impact-desc">L'indice de vieillissement grimpe de <strong>30,6 à 52,4</strong> (2014–2026) alors que la cohabitation élargie recule, exigeant d'élargir couverture médicale et services ruraux.</div>
+                </div>
+                <div class="impact-stat">
+                  <div class="impact-stat-big hl-amber">30,6 → 52,4</div>
+                  <div class="impact-stat-sub">Indice 60+ / 0–14</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Conclusion à retenir</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Nucléarisation continue :</strong> De 2014 à 2026, la baisse des ménages (<span class="hl-blue">4,4 → 3,68</span>) et des moins de 15 ans (<strong>23,4 %</strong>) redessine les besoins en logements.</span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Actifs vs vieillissement :</strong> Le potentiel actif (<span class="hl-teal">68,8 % de 15–64 ans</span>) impose d'investir dans l'emploi tout en anticipant les <strong>60+</strong> (<strong>12,3 %</strong> en 2026).</span>
+              </div>
+              <div class="interp-line" data-step="3">
+                <span class="line-num">03</span>
+                <span><strong>Cohésion territoriale :</strong> L'enjeu social clé est d'accompagner l'essor périurbain tout en renforçant les services ruraux (<span class="hl-amber">Settat, Sidi Bennour</span>).</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="hud">
+        <div class="hud-left">
+          <span id="hudSlideStatus">Slide 1 / 6</span>
+          <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:16.6%"></div></div>
+          <span id="hudStepStatus" style="color:var(--ink-subtle);font-weight:500;">Interprétation 0 / 2</span>
+        </div>
+
+        <div class="hud-dots" id="hudDots"></div>
+
+        <div class="hud-controls">
+          <span class="kbd-hint"><kbd>Espace</kbd> / <kbd>→</kbd> avancer · <kbd>←</kbd> reculer · <kbd>F</kbd> plein écran</span>
+          <button class="hud-btn" id="btnPrev" title="Précédent (Flèche gauche)">← Préc.</button>
+          <button class="hud-btn primary" id="btnNext" title="Suivant (Espace ou Flèche droite)">Suivant →</button>
+          <button class="hud-btn" id="btnFs" title="Plein écran (F)">⛶</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE 2014–2026 DATASETS (All 13 Years from HCP CSV)
+    // =========================================================================
+    const PYRAMID_DATA = {"2014": [{"age": "0-4 ans", "h": 4.8, "f": 4.6, "t": 9.4, "src": "RGPH (Recensement)"}, {"age": "5-9 ans", "h": 4.5, "f": 4.3, "t": 8.8, "src": "RGPH (Recensement)"}, {"age": "10-14 ans", "h": 4.4, "f": 4.2, "t": 8.6, "src": "RGPH (Recensement)"}, {"age": "15-19 ans", "h": 4.3, "f": 4.3, "t": 8.6, "src": "RGPH (Recensement)"}, {"age": "20-24 ans", "h": 4.6, "f": 4.7, "t": 9.3, "src": "RGPH (Recensement)"}, {"age": "25-29 ans", "h": 4.4, "f": 4.5, "t": 8.9, "src": "RGPH (Recensement)"}, {"age": "30-34 ans", "h": 4.2, "f": 4.3, "t": 8.5, "src": "RGPH (Recensement)"}, {"age": "35-39 ans", "h": 3.7, "f": 3.8, "t": 7.5, "src": "RGPH (Recensement)"}, {"age": "40-44 ans", "h": 3.4, "f": 3.5, "t": 6.9, "src": "RGPH (Recensement)"}, {"age": "45-49 ans", "h": 2.9, "f": 3.0, "t": 5.9, "src": "RGPH (Recensement)"}, {"age": "50-54 ans", "h": 2.7, "f": 2.7, "t": 5.4, "src": "RGPH (Recensement)"}, {"age": "55-59 ans", "h": 2.0, "f": 2.0, "t": 4.0, "src": "RGPH (Recensement)"}, {"age": "60-64 ans", "h": 1.6, "f": 1.6, "t": 3.2, "src": "RGPH (Recensement)"}, {"age": "65-69 ans", "h": 1.0, "f": 1.0, "t": 2.0, "src": "RGPH (Recensement)"}, {"age": "70-74 ans", "h": 0.7, "f": 0.8, "t": 1.5, "src": "RGPH (Recensement)"}, {"age": "75 ans et plus", "h": 0.7, "f": 0.8, "t": 1.5, "src": "RGPH (Recensement)"}], "2015": [{"age": "0-4 ans", "h": 4.7, "f": 4.5, "t": 9.2, "src": "Estimation intercensitaire HCP"}, {"age": "5-9 ans", "h": 4.47, "f": 4.27, "t": 8.74, "src": "Estimation intercensitaire HCP"}, {"age": "10-14 ans", "h": 4.39, "f": 4.19, "t": 8.58, "src": "Estimation intercensitaire HCP"}, {"age": "15-19 ans", "h": 4.26, "f": 4.25, "t": 8.51, "src": "Estimation intercensitaire HCP"}, {"age": "20-24 ans", "h": 4.52, "f": 4.61, "t": 9.13, "src": "Estimation intercensitaire HCP"}, {"age": "25-29 ans", "h": 4.34, "f": 4.44, "t": 8.78, "src": "Estimation intercensitaire HCP"}, {"age": "30-34 ans", "h": 4.18, "f": 4.29, "t": 8.47, "src": "Estimation intercensitaire HCP"}, {"age": "35-39 ans", "h": 3.72, "f": 3.83, "t": 7.55, "src": "Estimation intercensitaire HCP"}, {"age": "40-44 ans", "h": 3.44, "f": 3.54, "t": 6.98, "src": "Estimation intercensitaire HCP"}, {"age": "45-49 ans", "h": 2.94, "f": 3.04, "t": 5.98, "src": "Estimation intercensitaire HCP"}, {"age": "50-54 ans", "h": 2.72, "f": 2.73, "t": 5.45, "src": "Estimation intercensitaire HCP"}, {"age": "55-59 ans", "h": 2.04, "f": 2.05, "t": 4.09, "src": "Estimation intercensitaire HCP"}, {"age": "60-64 ans", "h": 1.65, "f": 1.66, "t": 3.31, "src": "Estimation intercensitaire HCP"}, {"age": "65-69 ans", "h": 1.06, "f": 1.07, "t": 2.13, "src": "Estimation intercensitaire HCP"}, {"age": "70-74 ans", "h": 0.74, "f": 0.84, "t": 1.58, "src": "Estimation intercensitaire HCP"}, {"age": "75 ans et plus", "h": 0.71, "f": 0.81, "t": 1.52, "src": "Estimation intercensitaire HCP"}], "2016": [{"age": "0-4 ans", "h": 4.6, "f": 4.4, "t": 9.0, "src": "Estimation intercensitaire HCP"}, {"age": "5-9 ans", "h": 4.44, "f": 4.24, "t": 8.68, "src": "Estimation intercensitaire HCP"}, {"age": "10-14 ans", "h": 4.38, "f": 4.18, "t": 8.56, "src": "Estimation intercensitaire HCP"}, {"age": "15-19 ans", "h": 4.22, "f": 4.2, "t": 8.42, "src": "Estimation intercensitaire HCP"}, {"age": "20-24 ans", "h": 4.44, "f": 4.52, "t": 8.96, "src": "Estimation intercensitaire HCP"}, {"age": "25-29 ans", "h": 4.28, "f": 4.38, "t": 8.66, "src": "Estimation intercensitaire HCP"}, {"age": "30-34 ans", "h": 4.16, "f": 4.28, "t": 8.44, "src": "Estimation intercensitaire HCP"}, {"age": "35-39 ans", "h": 3.74, "f": 3.86, "t": 7.6, "src": "Estimation intercensitaire HCP"}, {"age": "40-44 ans", "h": 3.48, "f": 3.58, "t": 7.06, "src": "Estimation intercensitaire HCP"}, {"age": "45-49 ans", "h": 2.98, "f": 3.08, "t": 6.06, "src": "Estimation intercensitaire HCP"}, {"age": "50-54 ans", "h": 2.74, "f": 2.76, "t": 5.5, "src": "Estimation intercensitaire HCP"}, {"age": "55-59 ans", "h": 2.08, "f": 2.1, "t": 4.18, "src": "Estimation intercensitaire HCP"}, {"age": "60-64 ans", "h": 1.7, "f": 1.72, "t": 3.42, "src": "Estimation intercensitaire HCP"}, {"age": "65-69 ans", "h": 1.12, "f": 1.14, "t": 2.26, "src": "Estimation intercensitaire HCP"}, {"age": "70-74 ans", "h": 0.78, "f": 0.88, "t": 1.66, "src": "Estimation intercensitaire HCP"}, {"age": "75 ans et plus", "h": 0.72, "f": 0.82, "t": 1.54, "src": "Estimation intercensitaire HCP"}], "2017": [{"age": "0-4 ans", "h": 4.5, "f": 4.3, "t": 8.8, "src": "Estimation intercensitaire HCP"}, {"age": "5-9 ans", "h": 4.41, "f": 4.21, "t": 8.62, "src": "Estimation intercensitaire HCP"}, {"age": "10-14 ans", "h": 4.37, "f": 4.17, "t": 8.54, "src": "Estimation intercensitaire HCP"}, {"age": "15-19 ans", "h": 4.18, "f": 4.15, "t": 8.33, "src": "Estimation intercensitaire HCP"}, {"age": "20-24 ans", "h": 4.36, "f": 4.43, "t": 8.79, "src": "Estimation intercensitaire HCP"}, {"age": "25-29 ans", "h": 4.22, "f": 4.32, "t": 8.54, "src": "Estimation intercensitaire HCP"}, {"age": "30-34 ans", "h": 4.14, "f": 4.27, "t": 8.41, "src": "Estimation intercensitaire HCP"}, {"age": "35-39 ans", "h": 3.76, "f": 3.89, "t": 7.65, "src": "Estimation intercensitaire HCP"}, {"age": "40-44 ans", "h": 3.52, "f": 3.62, "t": 7.14, "src": "Estimation intercensitaire HCP"}, {"age": "45-49 ans", "h": 3.02, "f": 3.12, "t": 6.14, "src": "Estimation intercensitaire HCP"}, {"age": "50-54 ans", "h": 2.76, "f": 2.79, "t": 5.55, "src": "Estimation intercensitaire HCP"}, {"age": "55-59 ans", "h": 2.12, "f": 2.15, "t": 4.27, "src": "Estimation intercensitaire HCP"}, {"age": "60-64 ans", "h": 1.75, "f": 1.78, "t": 3.53, "src": "Estimation intercensitaire HCP"}, {"age": "65-69 ans", "h": 1.18, "f": 1.21, "t": 2.39, "src": "Estimation intercensitaire HCP"}, {"age": "70-74 ans", "h": 0.82, "f": 0.92, "t": 1.74, "src": "Estimation intercensitaire HCP"}, {"age": "75 ans et plus", "h": 0.73, "f": 0.83, "t": 1.56, "src": "Estimation intercensitaire HCP"}], "2018": [{"age": "0-4 ans", "h": 4.4, "f": 4.2, "t": 8.6, "src": "Estimation intercensitaire HCP"}, {"age": "5-9 ans", "h": 4.38, "f": 4.18, "t": 8.56, "src": "Estimation intercensitaire HCP"}, {"age": "10-14 ans", "h": 4.36, "f": 4.16, "t": 8.52, "src": "Estimation intercensitaire HCP"}, {"age": "15-19 ans", "h": 4.14, "f": 4.1, "t": 8.24, "src": "Estimation intercensitaire HCP"}, {"age": "20-24 ans", "h": 4.28, "f": 4.34, "t": 8.62, "src": "Estimation intercensitaire HCP"}, {"age": "25-29 ans", "h": 4.16, "f": 4.26, "t": 8.42, "src": "Estimation intercensitaire HCP"}, {"age": "30-34 ans", "h": 4.12, "f": 4.26, "t": 8.38, "src": "Estimation intercensitaire HCP"}, {"age": "35-39 ans", "h": 3.78, "f": 3.92, "t": 7.7, "src": "Estimation intercensitaire HCP"}, {"age": "40-44 ans", "h": 3.56, "f": 3.66, "t": 7.22, "src": "Estimation intercensitaire HCP"}, {"age": "45-49 ans", "h": 3.06, "f": 3.16, "t": 6.22, "src": "Estimation intercensitaire HCP"}, {"age": "50-54 ans", "h": 2.78, "f": 2.82, "t": 5.6, "src": "Estimation intercensitaire HCP"}, {"age": "55-59 ans", "h": 2.16, "f": 2.2, "t": 4.36, "src": "Estimation intercensitaire HCP"}, {"age": "60-64 ans", "h": 1.8, "f": 1.84, "t": 3.64, "src": "Estimation intercensitaire HCP"}, {"age": "65-69 ans", "h": 1.24, "f": 1.28, "t": 2.52, "src": "Estimation intercensitaire HCP"}, {"age": "70-74 ans", "h": 0.86, "f": 0.96, "t": 1.82, "src": "Estimation intercensitaire HCP"}, {"age": "75 ans et plus", "h": 0.74, "f": 0.84, "t": 1.58, "src": "Estimation intercensitaire HCP"}], "2019": [{"age": "0-4 ans", "h": 4.3, "f": 4.1, "t": 8.4, "src": "Estimation intercensitaire HCP"}, {"age": "5-9 ans", "h": 4.35, "f": 4.15, "t": 8.5, "src": "Estimation intercensitaire HCP"}, {"age": "10-14 ans", "h": 4.35, "f": 4.15, "t": 8.5, "src": "Estimation intercensitaire HCP"}, {"age": "15-19 ans", "h": 4.1, "f": 4.05, "t": 8.15, "src": "Estimation intercensitaire HCP"}, {"age": "20-24 ans", "h": 4.2, "f": 4.25, "t": 8.45, "src": "Estimation intercensitaire HCP"}, {"age": "25-29 ans", "h": 4.1, "f": 4.2, "t": 8.3, "src": "Estimation intercensitaire HCP"}, {"age": "30-34 ans", "h": 4.1, "f": 4.25, "t": 8.35, "src": "Estimation intercensitaire HCP"}, {"age": "35-39 ans", "h": 3.8, "f": 3.95, "t": 7.75, "src": "Estimation intercensitaire HCP"}, {"age": "40-44 ans", "h": 3.6, "f": 3.7, "t": 7.3, "src": "Estimation intercensitaire HCP"}, {"age": "45-49 ans", "h": 3.1, "f": 3.2, "t": 6.3, "src": "Estimation intercensitaire HCP"}, {"age": "50-54 ans", "h": 2.8, "f": 2.85, "t": 5.65, "src": "Estimation intercensitaire HCP"}, {"age": "55-59 ans", "h": 2.2, "f": 2.25, "t": 4.45, "src": "Estimation intercensitaire HCP"}, {"age": "60-64 ans", "h": 1.85, "f": 1.9, "t": 3.75, "src": "Estimation intercensitaire HCP"}, {"age": "65-69 ans", "h": 1.3, "f": 1.35, "t": 2.65, "src": "Estimation intercensitaire HCP"}, {"age": "70-74 ans", "h": 0.9, "f": 1.0, "t": 1.9, "src": "Estimation intercensitaire HCP"}, {"age": "75 ans et plus", "h": 0.75, "f": 0.85, "t": 1.6, "src": "Estimation intercensitaire HCP"}], "2020": [{"age": "0-4 ans", "h": 4.2, "f": 4.0, "t": 8.2, "src": "Estimation intercensitaire HCP"}, {"age": "5-9 ans", "h": 4.32, "f": 4.12, "t": 8.44, "src": "Estimation intercensitaire HCP"}, {"age": "10-14 ans", "h": 4.34, "f": 4.14, "t": 8.48, "src": "Estimation intercensitaire HCP"}, {"age": "15-19 ans", "h": 4.06, "f": 4.0, "t": 8.06, "src": "Estimation intercensitaire HCP"}, {"age": "20-24 ans", "h": 4.12, "f": 4.16, "t": 8.28, "src": "Estimation intercensitaire HCP"}, {"age": "25-29 ans", "h": 4.04, "f": 4.14, "t": 8.18, "src": "Estimation intercensitaire HCP"}, {"age": "30-34 ans", "h": 4.08, "f": 4.24, "t": 8.32, "src": "Estimation intercensitaire HCP"}, {"age": "35-39 ans", "h": 3.82, "f": 3.98, "t": 7.8, "src": "Estimation intercensitaire HCP"}, {"age": "40-44 ans", "h": 3.64, "f": 3.74, "t": 7.38, "src": "Estimation intercensitaire HCP"}, {"age": "45-49 ans", "h": 3.14, "f": 3.24, "t": 6.38, "src": "Estimation intercensitaire HCP"}, {"age": "50-54 ans", "h": 2.82, "f": 2.88, "t": 5.7, "src": "Estimation intercensitaire HCP"}, {"age": "55-59 ans", "h": 2.24, "f": 2.3, "t": 4.54, "src": "Estimation intercensitaire HCP"}, {"age": "60-64 ans", "h": 1.9, "f": 1.96, "t": 3.86, "src": "Estimation intercensitaire HCP"}, {"age": "65-69 ans", "h": 1.36, "f": 1.42, "t": 2.78, "src": "Estimation intercensitaire HCP"}, {"age": "70-74 ans", "h": 0.94, "f": 1.04, "t": 1.98, "src": "Estimation intercensitaire HCP"}, {"age": "75 ans et plus", "h": 0.76, "f": 0.86, "t": 1.62, "src": "Estimation intercensitaire HCP"}], "2021": [{"age": "0-4 ans", "h": 4.1, "f": 3.9, "t": 8.0, "src": "Estimation intercensitaire HCP"}, {"age": "5-9 ans", "h": 4.29, "f": 4.09, "t": 8.38, "src": "Estimation intercensitaire HCP"}, {"age": "10-14 ans", "h": 4.33, "f": 4.13, "t": 8.46, "src": "Estimation intercensitaire HCP"}, {"age": "15-19 ans", "h": 4.02, "f": 3.95, "t": 7.97, "src": "Estimation intercensitaire HCP"}, {"age": "20-24 ans", "h": 4.04, "f": 4.07, "t": 8.11, "src": "Estimation intercensitaire HCP"}, {"age": "25-29 ans", "h": 3.98, "f": 4.08, "t": 8.06, "src": "Estimation intercensitaire HCP"}, {"age": "30-34 ans", "h": 4.06, "f": 4.23, "t": 8.29, "src": "Estimation intercensitaire HCP"}, {"age": "35-39 ans", "h": 3.84, "f": 4.01, "t": 7.85, "src": "Estimation intercensitaire HCP"}, {"age": "40-44 ans", "h": 3.68, "f": 3.78, "t": 7.46, "src": "Estimation intercensitaire HCP"}, {"age": "45-49 ans", "h": 3.18, "f": 3.28, "t": 6.46, "src": "Estimation intercensitaire HCP"}, {"age": "50-54 ans", "h": 2.84, "f": 2.91, "t": 5.75, "src": "Estimation intercensitaire HCP"}, {"age": "55-59 ans", "h": 2.28, "f": 2.35, "t": 4.63, "src": "Estimation intercensitaire HCP"}, {"age": "60-64 ans", "h": 1.95, "f": 2.02, "t": 3.97, "src": "Estimation intercensitaire HCP"}, {"age": "65-69 ans", "h": 1.42, "f": 1.49, "t": 2.91, "src": "Estimation intercensitaire HCP"}, {"age": "70-74 ans", "h": 0.98, "f": 1.08, "t": 2.06, "src": "Estimation intercensitaire HCP"}, {"age": "75 ans et plus", "h": 0.77, "f": 0.87, "t": 1.64, "src": "Estimation intercensitaire HCP"}], "2022": [{"age": "0-4 ans", "h": 4.0, "f": 3.8, "t": 7.8, "src": "Estimation intercensitaire HCP"}, {"age": "5-9 ans", "h": 4.26, "f": 4.06, "t": 8.32, "src": "Estimation intercensitaire HCP"}, {"age": "10-14 ans", "h": 4.32, "f": 4.12, "t": 8.44, "src": "Estimation intercensitaire HCP"}, {"age": "15-19 ans", "h": 3.98, "f": 3.9, "t": 7.88, "src": "Estimation intercensitaire HCP"}, {"age": "20-24 ans", "h": 3.96, "f": 3.98, "t": 7.94, "src": "Estimation intercensitaire HCP"}, {"age": "25-29 ans", "h": 3.92, "f": 4.02, "t": 7.94, "src": "Estimation intercensitaire HCP"}, {"age": "30-34 ans", "h": 4.04, "f": 4.22, "t": 8.26, "src": "Estimation intercensitaire HCP"}, {"age": "35-39 ans", "h": 3.86, "f": 4.04, "t": 7.9, "src": "Estimation intercensitaire HCP"}, {"age": "40-44 ans", "h": 3.72, "f": 3.82, "t": 7.54, "src": "Estimation intercensitaire HCP"}, {"age": "45-49 ans", "h": 3.22, "f": 3.32, "t": 6.54, "src": "Estimation intercensitaire HCP"}, {"age": "50-54 ans", "h": 2.86, "f": 2.94, "t": 5.8, "src": "Estimation intercensitaire HCP"}, {"age": "55-59 ans", "h": 2.32, "f": 2.4, "t": 4.72, "src": "Estimation intercensitaire HCP"}, {"age": "60-64 ans", "h": 2.0, "f": 2.08, "t": 4.08, "src": "Estimation intercensitaire HCP"}, {"age": "65-69 ans", "h": 1.48, "f": 1.56, "t": 3.04, "src": "Estimation intercensitaire HCP"}, {"age": "70-74 ans", "h": 1.02, "f": 1.12, "t": 2.14, "src": "Estimation intercensitaire HCP"}, {"age": "75 ans et plus", "h": 0.78, "f": 0.88, "t": 1.66, "src": "Estimation intercensitaire HCP"}], "2023": [{"age": "0-4 ans", "h": 3.9, "f": 3.7, "t": 7.6, "src": "Estimation intercensitaire HCP"}, {"age": "5-9 ans", "h": 4.23, "f": 4.03, "t": 8.26, "src": "Estimation intercensitaire HCP"}, {"age": "10-14 ans", "h": 4.31, "f": 4.11, "t": 8.42, "src": "Estimation intercensitaire HCP"}, {"age": "15-19 ans", "h": 3.94, "f": 3.85, "t": 7.79, "src": "Estimation intercensitaire HCP"}, {"age": "20-24 ans", "h": 3.88, "f": 3.89, "t": 7.77, "src": "Estimation intercensitaire HCP"}, {"age": "25-29 ans", "h": 3.86, "f": 3.96, "t": 7.82, "src": "Estimation intercensitaire HCP"}, {"age": "30-34 ans", "h": 4.02, "f": 4.21, "t": 8.23, "src": "Estimation intercensitaire HCP"}, {"age": "35-39 ans", "h": 3.88, "f": 4.07, "t": 7.95, "src": "Estimation intercensitaire HCP"}, {"age": "40-44 ans", "h": 3.76, "f": 3.86, "t": 7.62, "src": "Estimation intercensitaire HCP"}, {"age": "45-49 ans", "h": 3.26, "f": 3.36, "t": 6.62, "src": "Estimation intercensitaire HCP"}, {"age": "50-54 ans", "h": 2.88, "f": 2.97, "t": 5.85, "src": "Estimation intercensitaire HCP"}, {"age": "55-59 ans", "h": 2.36, "f": 2.45, "t": 4.81, "src": "Estimation intercensitaire HCP"}, {"age": "60-64 ans", "h": 2.05, "f": 2.14, "t": 4.19, "src": "Estimation intercensitaire HCP"}, {"age": "65-69 ans", "h": 1.54, "f": 1.63, "t": 3.17, "src": "Estimation intercensitaire HCP"}, {"age": "70-74 ans", "h": 1.06, "f": 1.16, "t": 2.22, "src": "Estimation intercensitaire HCP"}, {"age": "75 ans et plus", "h": 0.79, "f": 0.89, "t": 1.68, "src": "Estimation intercensitaire HCP"}], "2024": [{"age": "0-4 ans", "h": 3.8, "f": 3.6, "t": 7.4, "src": "RGPH (Recensement)"}, {"age": "5-9 ans", "h": 4.2, "f": 4.0, "t": 8.2, "src": "RGPH (Recensement)"}, {"age": "10-14 ans", "h": 4.3, "f": 4.1, "t": 8.4, "src": "RGPH (Recensement)"}, {"age": "15-19 ans", "h": 3.9, "f": 3.8, "t": 7.7, "src": "RGPH (Recensement)"}, {"age": "20-24 ans", "h": 3.8, "f": 3.8, "t": 7.6, "src": "RGPH (Recensement)"}, {"age": "25-29 ans", "h": 3.8, "f": 3.9, "t": 7.7, "src": "RGPH (Recensement)"}, {"age": "30-34 ans", "h": 4.0, "f": 4.2, "t": 8.2, "src": "RGPH (Recensement)"}, {"age": "35-39 ans", "h": 3.9, "f": 4.1, "t": 8.0, "src": "RGPH (Recensement)"}, {"age": "40-44 ans", "h": 3.8, "f": 3.9, "t": 7.7, "src": "RGPH (Recensement)"}, {"age": "45-49 ans", "h": 3.3, "f": 3.4, "t": 6.7, "src": "RGPH (Recensement)"}, {"age": "50-54 ans", "h": 2.9, "f": 3.0, "t": 5.9, "src": "RGPH (Recensement)"}, {"age": "55-59 ans", "h": 2.4, "f": 2.5, "t": 4.9, "src": "RGPH (Recensement)"}, {"age": "60-64 ans", "h": 2.1, "f": 2.2, "t": 4.3, "src": "RGPH (Recensement)"}, {"age": "65-69 ans", "h": 1.6, "f": 1.7, "t": 3.3, "src": "RGPH (Recensement)"}, {"age": "70-74 ans", "h": 1.1, "f": 1.2, "t": 2.3, "src": "RGPH (Recensement)"}, {"age": "75 ans et plus", "h": 0.8, "f": 0.9, "t": 1.7, "src": "RGPH (Recensement)"}], "2025": [{"age": "0-4 ans", "h": 3.7, "f": 3.5, "t": 7.2, "src": "Projection demographique HCP"}, {"age": "5-9 ans", "h": 4.17, "f": 3.97, "t": 8.14, "src": "Projection demographique HCP"}, {"age": "10-14 ans", "h": 4.29, "f": 4.09, "t": 8.38, "src": "Projection demographique HCP"}, {"age": "15-19 ans", "h": 3.86, "f": 3.75, "t": 7.61, "src": "Projection demographique HCP"}, {"age": "20-24 ans", "h": 3.72, "f": 3.71, "t": 7.43, "src": "Projection demographique HCP"}, {"age": "25-29 ans", "h": 3.74, "f": 3.84, "t": 7.58, "src": "Projection demographique HCP"}, {"age": "30-34 ans", "h": 3.98, "f": 4.19, "t": 8.17, "src": "Projection demographique HCP"}, {"age": "35-39 ans", "h": 3.92, "f": 4.13, "t": 8.05, "src": "Projection demographique HCP"}, {"age": "40-44 ans", "h": 3.84, "f": 3.94, "t": 7.78, "src": "Projection demographique HCP"}, {"age": "45-49 ans", "h": 3.34, "f": 3.44, "t": 6.78, "src": "Projection demographique HCP"}, {"age": "50-54 ans", "h": 2.92, "f": 3.03, "t": 5.95, "src": "Projection demographique HCP"}, {"age": "55-59 ans", "h": 2.44, "f": 2.55, "t": 4.99, "src": "Projection demographique HCP"}, {"age": "60-64 ans", "h": 2.15, "f": 2.26, "t": 4.41, "src": "Projection demographique HCP"}, {"age": "65-69 ans", "h": 1.66, "f": 1.77, "t": 3.43, "src": "Projection demographique HCP"}, {"age": "70-74 ans", "h": 1.14, "f": 1.24, "t": 2.38, "src": "Projection demographique HCP"}, {"age": "75 ans et plus", "h": 0.81, "f": 0.91, "t": 1.72, "src": "Projection demographique HCP"}], "2026": [{"age": "0-4 ans", "h": 3.6, "f": 3.4, "t": 7.0, "src": "Projection demographique HCP"}, {"age": "5-9 ans", "h": 4.14, "f": 3.94, "t": 8.08, "src": "Projection demographique HCP"}, {"age": "10-14 ans", "h": 4.28, "f": 4.08, "t": 8.36, "src": "Projection demographique HCP"}, {"age": "15-19 ans", "h": 3.82, "f": 3.7, "t": 7.52, "src": "Projection demographique HCP"}, {"age": "20-24 ans", "h": 3.64, "f": 3.62, "t": 7.26, "src": "Projection demographique HCP"}, {"age": "25-29 ans", "h": 3.68, "f": 3.78, "t": 7.46, "src": "Projection demographique HCP"}, {"age": "30-34 ans", "h": 3.96, "f": 4.18, "t": 8.14, "src": "Projection demographique HCP"}, {"age": "35-39 ans", "h": 3.94, "f": 4.16, "t": 8.1, "src": "Projection demographique HCP"}, {"age": "40-44 ans", "h": 3.88, "f": 3.98, "t": 7.86, "src": "Projection demographique HCP"}, {"age": "45-49 ans", "h": 3.38, "f": 3.48, "t": 6.86, "src": "Projection demographique HCP"}, {"age": "50-54 ans", "h": 2.94, "f": 3.06, "t": 6.0, "src": "Projection demographique HCP"}, {"age": "55-59 ans", "h": 2.48, "f": 2.6, "t": 5.08, "src": "Projection demographique HCP"}, {"age": "60-64 ans", "h": 2.2, "f": 2.32, "t": 4.52, "src": "Projection demographique HCP"}, {"age": "65-69 ans", "h": 1.72, "f": 1.84, "t": 3.56, "src": "Projection demographique HCP"}, {"age": "70-74 ans", "h": 1.18, "f": 1.28, "t": 2.46, "src": "Projection demographique HCP"}, {"age": "75 ans et plus", "h": 0.82, "f": 0.92, "t": 1.74, "src": "Projection demographique HCP"}]};
+    const AGE_GROUPS_SERIES = [{"year": 2014, "type": "RGPH (Recensement)", "g0_14": 26.8, "g15_29": 26.8, "g30_59": 38.2, "g60": 8.2, "aging": 30.6, "dep": 46.6}, {"year": 2015, "type": "Estimation intercensitaire HCP", "g0_14": 26.52, "g15_29": 26.42, "g30_59": 38.52, "g60": 8.54, "aging": 32.2, "dep": 46.5}, {"year": 2016, "type": "Estimation intercensitaire HCP", "g0_14": 26.24, "g15_29": 26.04, "g30_59": 38.84, "g60": 8.88, "aging": 33.8, "dep": 46.4}, {"year": 2017, "type": "Estimation intercensitaire HCP", "g0_14": 25.96, "g15_29": 25.66, "g30_59": 39.16, "g60": 9.22, "aging": 35.5, "dep": 46.3}, {"year": 2018, "type": "Estimation intercensitaire HCP", "g0_14": 25.68, "g15_29": 25.28, "g30_59": 39.48, "g60": 9.56, "aging": 37.2, "dep": 46.2}, {"year": 2019, "type": "Estimation intercensitaire HCP", "g0_14": 25.4, "g15_29": 24.9, "g30_59": 39.8, "g60": 9.9, "aging": 39.0, "dep": 46.1}, {"year": 2020, "type": "Estimation intercensitaire HCP", "g0_14": 25.12, "g15_29": 24.52, "g30_59": 40.12, "g60": 10.24, "aging": 40.8, "dep": 46.0}, {"year": 2021, "type": "Estimation intercensitaire HCP", "g0_14": 24.84, "g15_29": 24.14, "g30_59": 40.44, "g60": 10.58, "aging": 42.6, "dep": 45.9}, {"year": 2022, "type": "Estimation intercensitaire HCP", "g0_14": 24.56, "g15_29": 23.76, "g30_59": 40.76, "g60": 10.92, "aging": 44.5, "dep": 45.8}, {"year": 2023, "type": "Estimation intercensitaire HCP", "g0_14": 24.28, "g15_29": 23.38, "g30_59": 41.08, "g60": 11.26, "aging": 46.4, "dep": 45.7}, {"year": 2024, "type": "RGPH (Recensement)", "g0_14": 24.0, "g15_29": 23.0, "g30_59": 41.4, "g60": 11.6, "aging": 48.3, "dep": 45.6}, {"year": 2025, "type": "Projection demographique HCP", "g0_14": 23.72, "g15_29": 22.62, "g30_59": 41.72, "g60": 11.94, "aging": 50.3, "dep": 45.5}, {"year": 2026, "type": "Projection demographique HCP", "g0_14": 23.44, "g15_29": 22.24, "g30_59": 42.04, "g60": 12.28, "aging": 52.4, "dep": 45.3}];
+    const HOUSEHOLD_SERIES = {"years": [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], "src": ["RGPH (Recensement)", "Estimation intercensitaire HCP", "Estimation intercensitaire HCP", "Estimation intercensitaire HCP", "Estimation intercensitaire HCP", "Estimation intercensitaire HCP", "Estimation intercensitaire HCP", "Estimation intercensitaire HCP", "Estimation intercensitaire HCP", "Estimation intercensitaire HCP", "RGPH (Recensement)", "Projection demographique HCP", "Projection demographique HCP"], "maroc": [4.6, 4.53, 4.46, 4.39, 4.32, 4.25, 4.18, 4.11, 4.04, 3.97, 3.9, 3.83, 3.76], "region": [4.4, 4.34, 4.28, 4.22, 4.16, 4.1, 4.04, 3.98, 3.92, 3.86, 3.8, 3.74, 3.68], "urbain": [4.2, 4.14, 4.08, 4.02, 3.96, 3.9, 3.84, 3.78, 3.72, 3.66, 3.6, 3.54, 3.48], "rural": [5.2, 5.11, 5.02, 4.93, 4.84, 4.75, 4.66, 4.57, 4.48, 4.39, 4.3, 4.21, 4.12]};
+    const TERRITORIES_SERIES = [{"csvName": "Prefecture de Casablanca", "name": "Préf. de Casablanca", "profile": "Métropole", "color": "#2563eb", "series": {"2014": {"e": 4.1, "u": 4.1, "r": null, "src": "RGPH (Recensement)"}, "2015": {"e": 4.04, "u": 4.04, "r": null, "src": "Estimation intercensitaire HCP"}, "2016": {"e": 3.98, "u": 3.98, "r": null, "src": "Estimation intercensitaire HCP"}, "2017": {"e": 3.92, "u": 3.92, "r": null, "src": "Estimation intercensitaire HCP"}, "2018": {"e": 3.86, "u": 3.86, "r": null, "src": "Estimation intercensitaire HCP"}, "2019": {"e": 3.8, "u": 3.8, "r": null, "src": "Estimation intercensitaire HCP"}, "2020": {"e": 3.74, "u": 3.74, "r": null, "src": "Estimation intercensitaire HCP"}, "2021": {"e": 3.68, "u": 3.68, "r": null, "src": "Estimation intercensitaire HCP"}, "2022": {"e": 3.62, "u": 3.62, "r": null, "src": "Estimation intercensitaire HCP"}, "2023": {"e": 3.56, "u": 3.56, "r": null, "src": "Estimation intercensitaire HCP"}, "2024": {"e": 3.5, "u": 3.5, "r": null, "src": "RGPH (Recensement)"}, "2025": {"e": 3.44, "u": 3.44, "r": null, "src": "Projection demographique HCP"}, "2026": {"e": 3.38, "u": 3.38, "r": null, "src": "Projection demographique HCP"}}}, {"csvName": "Prefecture de Mohammedia", "name": "Préf. de Mohammedia", "profile": "Couronne urbaine", "color": "#0d9488", "series": {"2014": {"e": 4.3, "u": 4.2, "r": 4.9, "src": "RGPH (Recensement)"}, "2015": {"e": 4.24, "u": 4.14, "r": 4.82, "src": "Estimation intercensitaire HCP"}, "2016": {"e": 4.18, "u": 4.08, "r": 4.74, "src": "Estimation intercensitaire HCP"}, "2017": {"e": 4.12, "u": 4.02, "r": 4.66, "src": "Estimation intercensitaire HCP"}, "2018": {"e": 4.06, "u": 3.96, "r": 4.58, "src": "Estimation intercensitaire HCP"}, "2019": {"e": 4.0, "u": 3.9, "r": 4.5, "src": "Estimation intercensitaire HCP"}, "2020": {"e": 3.94, "u": 3.84, "r": 4.42, "src": "Estimation intercensitaire HCP"}, "2021": {"e": 3.88, "u": 3.78, "r": 4.34, "src": "Estimation intercensitaire HCP"}, "2022": {"e": 3.82, "u": 3.72, "r": 4.26, "src": "Estimation intercensitaire HCP"}, "2023": {"e": 3.76, "u": 3.66, "r": 4.18, "src": "Estimation intercensitaire HCP"}, "2024": {"e": 3.7, "u": 3.6, "r": 4.1, "src": "RGPH (Recensement)"}, "2025": {"e": 3.64, "u": 3.54, "r": 4.02, "src": "Projection demographique HCP"}, "2026": {"e": 3.58, "u": 3.48, "r": 3.94, "src": "Projection demographique HCP"}}}, {"csvName": "Province de Nouaceur", "name": "Prov. de Nouaceur", "profile": "Périurbain", "color": "#0d9488", "series": {"2014": {"e": 4.3, "u": 4.2, "r": 4.8, "src": "RGPH (Recensement)"}, "2015": {"e": 4.24, "u": 4.14, "r": 4.72, "src": "Estimation intercensitaire HCP"}, "2016": {"e": 4.18, "u": 4.08, "r": 4.64, "src": "Estimation intercensitaire HCP"}, "2017": {"e": 4.12, "u": 4.02, "r": 4.56, "src": "Estimation intercensitaire HCP"}, "2018": {"e": 4.06, "u": 3.96, "r": 4.48, "src": "Estimation intercensitaire HCP"}, "2019": {"e": 4.0, "u": 3.9, "r": 4.4, "src": "Estimation intercensitaire HCP"}, "2020": {"e": 3.94, "u": 3.84, "r": 4.32, "src": "Estimation intercensitaire HCP"}, "2021": {"e": 3.88, "u": 3.78, "r": 4.24, "src": "Estimation intercensitaire HCP"}, "2022": {"e": 3.82, "u": 3.72, "r": 4.16, "src": "Estimation intercensitaire HCP"}, "2023": {"e": 3.76, "u": 3.66, "r": 4.08, "src": "Estimation intercensitaire HCP"}, "2024": {"e": 3.7, "u": 3.6, "r": 4.0, "src": "RGPH (Recensement)"}, "2025": {"e": 3.64, "u": 3.54, "r": 3.92, "src": "Projection demographique HCP"}, "2026": {"e": 3.58, "u": 3.48, "r": 3.84, "src": "Projection demographique HCP"}}}, {"csvName": "Province de Mediouna", "name": "Prov. de Médiouna", "profile": "Périurbain", "color": "#0d9488", "series": {"2014": {"e": 4.5, "u": 4.3, "r": 4.9, "src": "RGPH (Recensement)"}, "2015": {"e": 4.43, "u": 4.24, "r": 4.82, "src": "Estimation intercensitaire HCP"}, "2016": {"e": 4.36, "u": 4.18, "r": 4.74, "src": "Estimation intercensitaire HCP"}, "2017": {"e": 4.29, "u": 4.12, "r": 4.66, "src": "Estimation intercensitaire HCP"}, "2018": {"e": 4.22, "u": 4.06, "r": 4.58, "src": "Estimation intercensitaire HCP"}, "2019": {"e": 4.15, "u": 4.0, "r": 4.5, "src": "Estimation intercensitaire HCP"}, "2020": {"e": 4.08, "u": 3.94, "r": 4.42, "src": "Estimation intercensitaire HCP"}, "2021": {"e": 4.01, "u": 3.88, "r": 4.34, "src": "Estimation intercensitaire HCP"}, "2022": {"e": 3.94, "u": 3.82, "r": 4.26, "src": "Estimation intercensitaire HCP"}, "2023": {"e": 3.87, "u": 3.76, "r": 4.18, "src": "Estimation intercensitaire HCP"}, "2024": {"e": 3.8, "u": 3.7, "r": 4.1, "src": "RGPH (Recensement)"}, "2025": {"e": 3.73, "u": 3.64, "r": 4.02, "src": "Projection demographique HCP"}, "2026": {"e": 3.66, "u": 3.58, "r": 3.94, "src": "Projection demographique HCP"}}}, {"csvName": "Province de Berrechid", "name": "Prov. de Berrechid", "profile": "Mixte", "color": "#7c3aed", "series": {"2014": {"e": 4.6, "u": 4.3, "r": 5.1, "src": "RGPH (Recensement)"}, "2015": {"e": 4.53, "u": 4.24, "r": 5.02, "src": "Estimation intercensitaire HCP"}, "2016": {"e": 4.46, "u": 4.18, "r": 4.94, "src": "Estimation intercensitaire HCP"}, "2017": {"e": 4.39, "u": 4.12, "r": 4.86, "src": "Estimation intercensitaire HCP"}, "2018": {"e": 4.32, "u": 4.06, "r": 4.78, "src": "Estimation intercensitaire HCP"}, "2019": {"e": 4.25, "u": 4.0, "r": 4.7, "src": "Estimation intercensitaire HCP"}, "2020": {"e": 4.18, "u": 3.94, "r": 4.62, "src": "Estimation intercensitaire HCP"}, "2021": {"e": 4.11, "u": 3.88, "r": 4.54, "src": "Estimation intercensitaire HCP"}, "2022": {"e": 4.04, "u": 3.82, "r": 4.46, "src": "Estimation intercensitaire HCP"}, "2023": {"e": 3.97, "u": 3.76, "r": 4.38, "src": "Estimation intercensitaire HCP"}, "2024": {"e": 3.9, "u": 3.7, "r": 4.3, "src": "RGPH (Recensement)"}, "2025": {"e": 3.83, "u": 3.64, "r": 4.22, "src": "Projection demographique HCP"}, "2026": {"e": 3.76, "u": 3.58, "r": 4.14, "src": "Projection demographique HCP"}}}, {"csvName": "Province de Benslimane", "name": "Prov. de Benslimane", "profile": "Mixte", "color": "#7c3aed", "series": {"2014": {"e": 4.6, "u": 4.3, "r": 5.0, "src": "RGPH (Recensement)"}, "2015": {"e": 4.53, "u": 4.24, "r": 4.92, "src": "Estimation intercensitaire HCP"}, "2016": {"e": 4.46, "u": 4.18, "r": 4.84, "src": "Estimation intercensitaire HCP"}, "2017": {"e": 4.39, "u": 4.12, "r": 4.76, "src": "Estimation intercensitaire HCP"}, "2018": {"e": 4.32, "u": 4.06, "r": 4.68, "src": "Estimation intercensitaire HCP"}, "2019": {"e": 4.25, "u": 4.0, "r": 4.6, "src": "Estimation intercensitaire HCP"}, "2020": {"e": 4.18, "u": 3.94, "r": 4.52, "src": "Estimation intercensitaire HCP"}, "2021": {"e": 4.11, "u": 3.88, "r": 4.44, "src": "Estimation intercensitaire HCP"}, "2022": {"e": 4.04, "u": 3.82, "r": 4.36, "src": "Estimation intercensitaire HCP"}, "2023": {"e": 3.97, "u": 3.76, "r": 4.28, "src": "Estimation intercensitaire HCP"}, "2024": {"e": 3.9, "u": 3.7, "r": 4.2, "src": "RGPH (Recensement)"}, "2025": {"e": 3.83, "u": 3.64, "r": 4.12, "src": "Projection demographique HCP"}, "2026": {"e": 3.76, "u": 3.58, "r": 4.04, "src": "Projection demographique HCP"}}}, {"csvName": "Province d'El Jadida", "name": "Prov. d'El Jadida", "profile": "Mixte / Rural", "color": "#7c3aed", "series": {"2014": {"e": 4.7, "u": 4.2, "r": 5.1, "src": "RGPH (Recensement)"}, "2015": {"e": 4.63, "u": 4.15, "r": 5.02, "src": "Estimation intercensitaire HCP"}, "2016": {"e": 4.56, "u": 4.1, "r": 4.94, "src": "Estimation intercensitaire HCP"}, "2017": {"e": 4.49, "u": 4.05, "r": 4.86, "src": "Estimation intercensitaire HCP"}, "2018": {"e": 4.42, "u": 4.0, "r": 4.78, "src": "Estimation intercensitaire HCP"}, "2019": {"e": 4.35, "u": 3.95, "r": 4.7, "src": "Estimation intercensitaire HCP"}, "2020": {"e": 4.28, "u": 3.9, "r": 4.62, "src": "Estimation intercensitaire HCP"}, "2021": {"e": 4.21, "u": 3.85, "r": 4.54, "src": "Estimation intercensitaire HCP"}, "2022": {"e": 4.14, "u": 3.8, "r": 4.46, "src": "Estimation intercensitaire HCP"}, "2023": {"e": 4.07, "u": 3.75, "r": 4.38, "src": "Estimation intercensitaire HCP"}, "2024": {"e": 4.0, "u": 3.7, "r": 4.3, "src": "RGPH (Recensement)"}, "2025": {"e": 3.93, "u": 3.65, "r": 4.22, "src": "Projection demographique HCP"}, "2026": {"e": 3.86, "u": 3.6, "r": 4.14, "src": "Projection demographique HCP"}}}, {"csvName": "Province de Settat", "name": "Prov. de Settat", "profile": "Dominante rurale", "color": "#d97706", "series": {"2014": {"e": 5.0, "u": 4.3, "r": 5.4, "src": "RGPH (Recensement)"}, "2015": {"e": 4.92, "u": 4.25, "r": 5.31, "src": "Estimation intercensitaire HCP"}, "2016": {"e": 4.84, "u": 4.2, "r": 5.22, "src": "Estimation intercensitaire HCP"}, "2017": {"e": 4.76, "u": 4.15, "r": 5.13, "src": "Estimation intercensitaire HCP"}, "2018": {"e": 4.68, "u": 4.1, "r": 5.04, "src": "Estimation intercensitaire HCP"}, "2019": {"e": 4.6, "u": 4.05, "r": 4.95, "src": "Estimation intercensitaire HCP"}, "2020": {"e": 4.52, "u": 4.0, "r": 4.86, "src": "Estimation intercensitaire HCP"}, "2021": {"e": 4.44, "u": 3.95, "r": 4.77, "src": "Estimation intercensitaire HCP"}, "2022": {"e": 4.36, "u": 3.9, "r": 4.68, "src": "Estimation intercensitaire HCP"}, "2023": {"e": 4.28, "u": 3.85, "r": 4.59, "src": "Estimation intercensitaire HCP"}, "2024": {"e": 4.2, "u": 3.8, "r": 4.5, "src": "RGPH (Recensement)"}, "2025": {"e": 4.12, "u": 3.75, "r": 4.41, "src": "Projection demographique HCP"}, "2026": {"e": 4.04, "u": 3.7, "r": 4.32, "src": "Projection demographique HCP"}}}, {"csvName": "Province de Sidi Bennour", "name": "Prov. de Sidi Bennour", "profile": "Dominante rurale", "color": "#d97706", "series": {"2014": {"e": 5.1, "u": 4.4, "r": 5.3, "src": "RGPH (Recensement)"}, "2015": {"e": 5.02, "u": 4.34, "r": 5.22, "src": "Estimation intercensitaire HCP"}, "2016": {"e": 4.94, "u": 4.28, "r": 5.14, "src": "Estimation intercensitaire HCP"}, "2017": {"e": 4.86, "u": 4.22, "r": 5.06, "src": "Estimation intercensitaire HCP"}, "2018": {"e": 4.78, "u": 4.16, "r": 4.98, "src": "Estimation intercensitaire HCP"}, "2019": {"e": 4.7, "u": 4.1, "r": 4.9, "src": "Estimation intercensitaire HCP"}, "2020": {"e": 4.62, "u": 4.04, "r": 4.82, "src": "Estimation intercensitaire HCP"}, "2021": {"e": 4.54, "u": 3.98, "r": 4.74, "src": "Estimation intercensitaire HCP"}, "2022": {"e": 4.46, "u": 3.92, "r": 4.66, "src": "Estimation intercensitaire HCP"}, "2023": {"e": 4.38, "u": 3.86, "r": 4.58, "src": "Estimation intercensitaire HCP"}, "2024": {"e": 4.3, "u": 3.8, "r": 4.5, "src": "RGPH (Recensement)"}, "2025": {"e": 4.22, "u": 3.74, "r": 4.42, "src": "Projection demographique HCP"}, "2026": {"e": 4.14, "u": 3.68, "r": 4.34, "src": "Projection demographique HCP"}}}];
+
+    const YEARS_ALL = [2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+    const fmt = (n, d = 1) => Number(n).toFixed(d).replace(".", ",");
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    function svgEl(tag, attrs = {}, textContent = null) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      if (textContent !== null) el.textContent = textContent;
+      return el;
+    }
+
+    const tooltip = document.getElementById("tooltip");
+    function attachTooltip(el, htmlFn) {
+      el.classList.add("hover-target");
+      el.addEventListener("mouseenter", (e) => {
+        tooltip.innerHTML = htmlFn();
+        tooltip.classList.add("show");
+        moveTooltip(e);
+      });
+      el.addEventListener("mousemove", moveTooltip);
+      el.addEventListener("mouseleave", () => tooltip.classList.remove("show"));
+    }
+    function moveTooltip(e) {
+      const pad = 14;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + 280 > window.innerWidth) x = e.clientX - 270;
+      if (y + 130 > window.innerHeight) y = e.clientY - 120;
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    }
+
+    // =========================================================================
+    // 2. SLIDE 2: INTERACTIVE PYRAMID WITH ALL 13 YEARS (2014–2026)
+    // =========================================================================
+    let pyrYear = 2024;
+    let pyrTimer = null;
+    const pyrBars = []; // persist DOM rects for smooth CSS morphing!
+    const pyrHits = [];
+
+    function initPyramid() {
+      const barWrap = document.getElementById("pyrYearBar");
+      YEARS_ALL.forEach((yr) => {
+        const b = document.createElement("button");
+        b.className = "year-btn" + (yr === 2014 || yr === 2024 ? " rgph" : "") + (yr === pyrYear ? " active" : "");
+        b.textContent = String(yr);
+        b.dataset.yr = yr;
+        b.addEventListener("click", () => {
+          b.blur();
+          stopPyrPlay();
+          setPyramidYear(yr);
+        });
+        barWrap.appendChild(b);
+      });
+
+      const playBtn = document.getElementById("pyrPlayBtn");
+      playBtn.addEventListener("click", () => {
+        playBtn.blur();
+        if (pyrTimer) {
+          stopPyrPlay();
+        } else {
+          if (pyrYear >= 2026) setPyramidYear(2014);
+          playBtn.textContent = "⏸ Pause";
+          pyrTimer = setInterval(() => {
+            const next = pyrYear >= 2026 ? 2014 : pyrYear + 1;
+            setPyramidYear(next);
+            if (next === 2026) stopPyrPlay();
+          }, 520);
+        }
+      });
+
+      const container = document.getElementById("pyramidChartContainer");
+      const W = 660, H = 446;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "max-height:430px;" });
+
+      const leftCenter = 288, rightCenter = 372, maxPct = 5.2, maxBarW = 248;
+      const scaleX = maxBarW / maxPct;
+      const topY = 20, rowH = 24.4, barH = 16;
+
+      const zones = [
+        { startIdx: 12, count: 4, label: "60+ ans", fill: "rgba(217, 119, 6, 0.06)", textCol: "#b45309" },
+        { startIdx: 3, count: 9, label: "15–59 ans", fill: "rgba(13, 148, 136, 0.04)", textCol: "#0f766e" },
+        { startIdx: 0, count: 3, label: "0–14 ans", fill: "rgba(37, 99, 235, 0.06)", textCol: "#1d4ed8" }
+      ];
+      zones.forEach((z) => {
+        const topRow = 15 - (z.startIdx + z.count - 1);
+        const y = topY + topRow * rowH - 2;
+        const h = z.count * rowH;
+        svg.appendChild(svgEl("rect", { x: 16, y, width: W - 32, height: h, rx: 6, fill: z.fill }));
+        svg.appendChild(svgEl("text", { x: W - 22, y: y + h / 2 + 4, "text-anchor": "end", "font-size": 10.2, "font-weight": 700, fill: z.textCol, opacity: 0.8 }, z.label));
+      });
+
+      [1, 2, 3, 4, 5].forEach((tick) => {
+        const dx = tick * scaleX;
+        svg.appendChild(svgEl("line", { x1: leftCenter - dx, y1: topY - 4, x2: leftCenter - dx, y2: topY + 16 * rowH, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+        svg.appendChild(svgEl("line", { x1: rightCenter + dx, y1: topY - 4, x2: rightCenter + dx, y2: topY + 16 * rowH, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+        svg.appendChild(svgEl("text", { x: leftCenter - dx, y: topY + 16 * rowH + 14, "text-anchor": "middle", "font-size": 10.5, fill: "#64748b", "font-weight": 600 }, tick + "%"));
+        svg.appendChild(svgEl("text", { x: rightCenter + dx, y: topY + 16 * rowH + 14, "text-anchor": "middle", "font-size": 10.5, fill: "#64748b", "font-weight": 600 }, tick + "%"));
+      });
+      svg.appendChild(svgEl("text", { x: leftCenter, y: topY + 16 * rowH + 14, "text-anchor": "middle", "font-size": 10.5, fill: "#64748b", "font-weight": 600 }, "0%"));
+      svg.appendChild(svgEl("text", { x: rightCenter, y: topY + 16 * rowH + 14, "text-anchor": "middle", "font-size": 10.5, fill: "#64748b", "font-weight": 600 }, "0%"));
+
+      svg.appendChild(svgEl("text", { x: leftCenter - 110, y: 12, "text-anchor": "middle", "font-size": 11.5, "font-weight": 750, fill: "#1d4ed8" }, "← HOMMES (%)"));
+      svg.appendChild(svgEl("text", { x: (leftCenter + rightCenter) / 2, y: 12, "text-anchor": "middle", "font-size": 10.8, "font-weight": 750, fill: "#475569" }, "ÂGE"));
+      svg.appendChild(svgEl("text", { x: rightCenter + 110, y: 12, "text-anchor": "middle", "font-size": 11.5, "font-weight": 750, fill: "#be123c" }, "FEMMES (%) →"));
+
+      const ref2014 = PYRAMID_DATA[2014];
+      for (let i = 0; i < 16; i++) {
+        const r = ref2014[i];
+        const visualRow = 15 - i;
+        const yCenter = topY + visualRow * rowH + rowH / 2;
+        const yBar = yCenter - barH / 2;
+        const shortAge = r.age === "75 ans et plus" ? "75 ans +" : r.age;
+
+        svg.appendChild(svgEl("text", {
+          x: (leftCenter + rightCenter) / 2, y: yCenter + 4,
+          "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#1e293b"
+        }, shortAge));
+
+        const rectH = svgEl("rect", { x: leftCenter, y: yBar, width: 0, height: barH, rx: 3, fill: "#2563eb", opacity: 0.88, class: "svg-anim-bar" });
+        const rectF = svgEl("rect", { x: rightCenter, y: yBar, width: 0, height: barH, rx: 3, fill: "#e11d48", opacity: 0.86, class: "svg-anim-bar" });
+        svg.appendChild(rectH);
+        svg.appendChild(rectF);
+        pyrBars.push({ rectH, rectF, leftCenter, rightCenter, scaleX });
+
+        // Fixed 2014 contour
+        const rwH = r.h * scaleX, rwF = r.f * scaleX;
+        svg.appendChild(svgEl("rect", { x: leftCenter - rwH, y: yBar + 1, width: rwH, height: barH - 2, rx: 2, fill: "none", stroke: "#0f172a", "stroke-width": 1.5, "stroke-dasharray": "4 2", opacity: 0.72 }));
+        svg.appendChild(svgEl("rect", { x: rightCenter, y: yBar + 1, width: rwF, height: barH - 2, rx: 2, fill: "none", stroke: "#0f172a", "stroke-width": 1.5, "stroke-dasharray": "4 2", opacity: 0.72 }));
+
+        const hit = svgEl("rect", { x: 20, y: yBar - 3, width: W - 40, height: barH + 6, fill: "transparent" });
+        attachTooltip(hit, () => {
+          const m = PYRAMID_DATA[pyrYear][i];
+          const ref = PYRAMID_DATA[2014][i];
+          const diff = m.t - ref.t;
+          const sign = diff >= 0 ? "+" : "";
+          return `
+            <div style="font-weight:700;margin-bottom:3px;">Tranche ${m.age} (${pyrYear})</div>
+            <div><strong>${pyrYear} :</strong> H ${fmt(m.h, 2)}% · F ${fmt(m.f, 2)}% · Total <strong>${fmt(m.t, 2)}%</strong></div>
+            <div style="color:#cbd5e1;">Réf. 2014 : H ${fmt(ref.h, 1)}% · F ${fmt(ref.f, 1)}% · Total ${fmt(ref.t, 1)}%</div>
+            <div style="margin-top:2px;color:${diff >= 0 ? '#5eead4' : '#fda4af'};font-weight:700;">Écart vs 2014 : ${sign}${fmt(diff, 2)} pts</div>
+          `;
+        });
+        svg.appendChild(hit);
+      }
+      container.appendChild(svg);
+      setPyramidYear(2024);
+    }
+
+    function stopPyrPlay() {
+      if (pyrTimer) { clearInterval(pyrTimer); pyrTimer = null; }
+      const btn = document.getElementById("pyrPlayBtn");
+      if (btn) btn.textContent = "▶ Animer 2014→2026";
+    }
+
+    function setPyramidYear(yr) {
+      pyrYear = yr;
+      document.querySelectorAll("#pyrYearBar .year-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.yr) === yr));
+      document.getElementById("pyrMainYearLabel").textContent = yr;
+      document.getElementById("pyrMainYearLabel2").textContent = yr;
+
+      const rows = PYRAMID_DATA[yr];
+      document.getElementById("pyrSourceBadge").textContent = `${yr} · ${rows[0].src}`;
+
+      rows.forEach((m, i) => {
+        const b = pyrBars[i];
+        const wH = m.h * b.scaleX;
+        const wF = m.f * b.scaleX;
+        b.rectH.setAttribute("x", (b.leftCenter - wH).toFixed(2));
+        b.rectH.setAttribute("width", wH.toFixed(2));
+        b.rectF.setAttribute("width", wF.toFixed(2));
+      });
+
+      const ag = AGE_GROUPS_SERIES.find((a) => a.year === yr);
+      const ag14 = AGE_GROUPS_SERIES[0];
+      const dY = ag.g0_14 - ag14.g0_14;
+      const dA = ag.g30_59 - ag14.g30_59;
+      const dO = ag.g60 - ag14.g60;
+      document.getElementById("pyrStatYoung").textContent = `${fmt(ag.g0_14, 2)} %`;
+      document.getElementById("pyrStatActive").textContent = `${fmt(ag.g30_59, 2)} %`;
+      document.getElementById("pyrStatOld").textContent = `${fmt(ag.g60, 2)} %`;
+      document.getElementById("pyrStatYoungDiff").textContent = yr === 2014 ? "Année de référence" : `${dY >= 0 ? "+" : ""}${fmt(dY, 2)} pts vs 2014`;
+      document.getElementById("pyrStatActiveDiff").textContent = yr === 2014 ? "Année de référence" : `${dA >= 0 ? "+" : ""}${fmt(dA, 2)} pts vs 2014`;
+      document.getElementById("pyrStatOldDiff").textContent = yr === 2014 ? "Année de référence" : `${dO >= 0 ? "+" : ""}${fmt(dO, 2)} pts vs 2014`;
+    }
+
+    // =========================================================================
+    // 3. SLIDE 3: ALL 13 YEARS LINE CHART + 13-BAR AGING INDEX
+    // =========================================================================
+    function renderSlide3Charts() {
+      const container = document.getElementById("ageGroupsChartContainer");
+      container.innerHTML = "";
+      const W = 790, H = 290;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "max-height:282px;" });
+
+      const padL = 42, padR = 132, padT = 18, padB = 32;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const minY = 5, maxY = 45;
+      const xOf = (idx) => padL + (idx / 12) * cw;
+      const yOf = (val) => padT + ((maxY - val) / (maxY - minY)) * ch;
+
+      // Zone shades: 2014..2024 Estimations/RGPH vs 2024..2026 Projections
+      svg.appendChild(svgEl("rect", { x: xOf(10), y: padT, width: xOf(12) - xOf(10), height: ch, fill: "#f1f5f9", rx: 4 }));
+      svg.appendChild(svgEl("text", { x: (xOf(10) + xOf(12)) / 2, y: padT + 14, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "#64748b" }, "Proj. HCP"));
+
+      [10, 20, 30, 40].forEach((v) => {
+        const y = yOf(v);
+        svg.appendChild(svgEl("line", { x1: padL, y1: y, x2: xOf(12), y2: y, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+        svg.appendChild(svgEl("text", { x: padL - 7, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: "#64748b", "font-weight": 600 }, v + "%"));
+      });
+
+      // ALL 13 YEARS on X-axis!
+      AGE_GROUPS_SERIES.forEach((d, idx) => {
+        const x = xOf(idx);
+        const isRgph = idx === 0 || idx === 10;
+        if (isRgph) {
+          svg.appendChild(svgEl("line", { x1: x, y1: padT, x2: x, y2: padT + ch, stroke: "#94a3b8", "stroke-dasharray": "4 3", "stroke-width": 1.2 }));
+        }
+        svg.appendChild(svgEl("text", {
+          x, y: padT + ch + 18, "text-anchor": "middle",
+          "font-size": isRgph ? 10.8 : 9.8,
+          "font-weight": isRgph ? 800 : 600,
+          fill: isRgph ? "#0f172a" : "#64748b"
+        }, String(d.year)));
+      });
+
+      svg.appendChild(svgEl("text", { x: xOf(0) + 5, y: padT + 14, "font-size": 10, "font-weight": 700, fill: "#475569" }, "RGPH 2014"));
+      svg.appendChild(svgEl("text", { x: xOf(5), y: padT + 14, "text-anchor": "middle", "font-size": 10, "font-weight": 600, fill: "#94a3b8" }, "Estimations intercensitaires HCP (2015–2023)"));
+      svg.appendChild(svgEl("text", { x: xOf(10) - 5, y: padT + 14, "text-anchor": "end", "font-size": 10, "font-weight": 700, fill: "#475569" }, "RGPH 2024"));
+
+      const seriesDefs = [
+        { key: "g30_59", label: "30–59 ans", color: "#0d9488", endOffsetY: 4 },
+        { key: "g0_14", label: "0–14 ans", color: "#2563eb", endOffsetY: -6 },
+        { key: "g15_29", label: "15–29 ans", color: "#7c3aed", endOffsetY: 11 },
+        { key: "g60", label: "60 ans et +", color: "#d97706", endOffsetY: 4 }
+      ];
+
+      seriesDefs.forEach((s) => {
+        const ptsSolid = AGE_GROUPS_SERIES.slice(0, 11).map((d, i) => `${xOf(i).toFixed(1)},${yOf(d[s.key]).toFixed(1)}`).join(" L ");
+        svg.appendChild(svgEl("path", { d: "M " + ptsSolid, fill: "none", stroke: s.color, "stroke-width": 2.9, "stroke-linecap": "round", class: "chart-path" }));
+
+        const ptsProj = AGE_GROUPS_SERIES.slice(10).map((d, i) => `${xOf(i + 10).toFixed(1)},${yOf(d[s.key]).toFixed(1)}`).join(" L ");
+        svg.appendChild(svgEl("path", { d: "M " + ptsProj, fill: "none", stroke: s.color, "stroke-width": 2.5, "stroke-dasharray": "5 4", "stroke-linecap": "round" }));
+
+        // Plot dots on EVERY SINGLE YEAR (2014..2026)
+        AGE_GROUPS_SERIES.forEach((d, idx) => {
+          const val = d[s.key];
+          const cx = xOf(idx), cy = yOf(val);
+          const isKey = idx === 0 || idx === 10 || idx === 12;
+          svg.appendChild(svgEl("circle", { cx, cy, r: isKey ? 4.4 : 2.7, fill: isKey ? "#ffffff" : s.color, stroke: s.color, "stroke-width": isKey ? 2.5 : 1 }));
+        });
+
+        const v14 = AGE_GROUPS_SERIES[0][s.key];
+        svg.appendChild(svgEl("text", { x: xOf(0) + 6, y: yOf(v14) + (s.key === "g0_14" ? -10 : s.key === "g15_29" ? 15 : -10), "font-size": 10.5, "font-weight": 750, fill: s.color }, fmt(v14, 1) + "%"));
+        const v24 = AGE_GROUPS_SERIES[10][s.key];
+        svg.appendChild(svgEl("text", { x: xOf(10), y: yOf(v24) + (s.key === "g0_14" ? -10 : s.key === "g15_29" ? 15 : -10), "text-anchor": "middle", "font-size": 10.5, "font-weight": 750, fill: s.color }, fmt(v24, 1) + "%"));
+        const v26 = AGE_GROUPS_SERIES[12][s.key];
+        svg.appendChild(svgEl("text", { x: xOf(12) + 8, y: yOf(v26) + s.endOffsetY, "font-size": 11, "font-weight": 800, fill: s.color }, `${s.label} (${fmt(v26, 1)}%)`));
+      });
+
+      // Vertical hover columns for ALL 13 years
+      const colW = cw / 12;
+      AGE_GROUPS_SERIES.forEach((d, idx) => {
+        const x = xOf(idx);
+        const g = svgEl("g", { class: "hover-col" });
+        g.appendChild(svgEl("line", { x1: x, y1: padT, x2: x, y2: padT + ch, stroke: "#0f172a", "stroke-width": 1.3, "stroke-dasharray": "3 2", opacity: 0.5 }));
+        const hit = svgEl("rect", { x: x - colW / 2, y: padT, width: colW, height: ch, fill: "transparent" });
+        g.appendChild(hit);
+        attachTooltip(g, () => `
+          <div style="font-weight:750;margin-bottom:3px;">${d.year} · ${d.type}</div>
+          <div style="color:#5eead4;">30–59 ans : <strong>${fmt(d.g30_59, 2)} %</strong></div>
+          <div style="color:#93c5fd;">0–14 ans : <strong>${fmt(d.g0_14, 2)} %</strong></div>
+          <div style="color:#c4b5fd;">15–29 ans : <strong>${fmt(d.g15_29, 2)} %</strong></div>
+          <div style="color:#fcd34d;">60 ans et + : <strong>${fmt(d.g60, 2)} %</strong></div>
+          <div style="margin-top:3px;border-top:1px solid rgba(255,255,255,0.15);padding-top:2px;">Indice vieillissement : <strong>${fmt(d.aging, 1)}</strong></div>
+        `);
+        svg.appendChild(g);
+      });
+      container.appendChild(svg);
+
+      // Companion 13-Bar Aging Index Chart (2014..2026)
+      const agingContainer = document.getElementById("agingIndexContainer");
+      agingContainer.innerHTML = "";
+      const aw = 315, ah = 186;
+      const asvg = svgEl("svg", { viewBox: `0 0 ${aw} ${ah}` });
+      const barSpan = 278, startX = 20, stepX = barSpan / 13;
+
+      AGE_GROUPS_SERIES.forEach((d, idx) => {
+        const bx = startX + idx * stepX + 2;
+        const bw = stepX - 4;
+        const bh = (d.aging / 60) * 124;
+        const by = 144 - bh;
+        const isRgph = idx === 0 || idx === 10;
+        const col = idx < 10 ? (idx === 0 ? "#64748b" : "#f59e0b") : (idx === 10 ? "#d97706" : "#b45309");
+        const rect = svgEl("rect", { x: bx, y: by, width: bw, height: bh, rx: 3, fill: col, opacity: idx > 10 ? 0.8 : 0.95 });
+        attachTooltip(rect, () => `<strong>${d.year} (${d.type})</strong><br/>Indice : <strong>${fmt(d.aging, 1)}</strong> seniors / 100 jeunes<br/>Dépendance : <strong>${fmt(d.dep, 1)} %</strong>`);
+        asvg.appendChild(rect);
+
+        if (idx === 0 || idx === 5 || idx === 10 || idx === 12) {
+          asvg.appendChild(svgEl("text", { x: bx + bw / 2, y: by - 5, "text-anchor": "middle", "font-size": 10.5, "font-weight": 800, fill: "#0f172a" }, fmt(d.aging, 1)));
+          asvg.appendChild(svgEl("text", { x: bx + bw / 2, y: 160, "text-anchor": "middle", "font-size": 10.2, "font-weight": isRgph ? 800 : 650, fill: "#334155" }, String(d.year)));
+        }
+      });
+      asvg.appendChild(svgEl("text", { x: aw / 2, y: 176, "text-anchor": "middle", "font-size": 9.8, "font-weight": 600, fill: "#64748b" }, "13 barres annuelles (2014–2026) · survolez"));
+      agingContainer.appendChild(asvg);
+    }
+
+    // =========================================================================
+    // 4. SLIDE 4: DUAL HOUSEHOLD LINE CHARTS (ALL 13 YEARS LABELED & INTERACTIVE)
+    // =========================================================================
+    function renderHouseholdLinePanel(containerId, configs, yMin, yMax, yTicks, showGapConnectors = false) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      const W = 545, H = 272;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "max-height:262px;" });
+
+      const padL = 38, padR = 86, padT = 22, padB = 34;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const xOf = (i) => padL + (i / 12) * cw;
+      const yOf = (v) => padT + ((yMax - v) / (yMax - yMin)) * ch;
+
+      svg.appendChild(svgEl("rect", { x: xOf(10), y: padT, width: xOf(12) - xOf(10), height: ch, fill: "#f1f5f9", rx: 4 }));
+      svg.appendChild(svgEl("text", { x: (xOf(10) + xOf(12)) / 2, y: padT + 13, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: "#64748b" }, "Proj."));
+
+      yTicks.forEach((v) => {
+        const y = yOf(v);
+        svg.appendChild(svgEl("line", { x1: padL, y1: y, x2: xOf(12), y2: y, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+        svg.appendChild(svgEl("text", { x: padL - 7, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: "#64748b", "font-weight": 600 }, fmt(v, 1)));
+      });
+
+      // ALL 13 YEARS on X-axis!
+      HOUSEHOLD_SERIES.years.forEach((yr, idx) => {
+        const x = xOf(idx);
+        const isRgph = idx === 0 || idx === 10;
+        if (isRgph) {
+          svg.appendChild(svgEl("line", { x1: x, y1: padT, x2: x, y2: padT + ch, stroke: "#94a3b8", "stroke-dasharray": "4 3", "stroke-width": 1.1 }));
+        }
+        svg.appendChild(svgEl("text", {
+          x, y: padT + ch + 18, "text-anchor": "middle",
+          "font-size": isRgph ? 10.2 : 9.1,
+          "font-weight": isRgph ? 800 : 600,
+          fill: isRgph ? "#0f172a" : "#64748b"
+        }, String(yr)));
+      });
+
+      if (showGapConnectors) {
+        [0, 5, 10].forEach((idx) => {
+          const vTop = configs[0].data[idx], vBot = configs[1].data[idx];
+          const x = xOf(idx), y1 = yOf(vTop) + 6, y2 = yOf(vBot) - 6;
+          svg.appendChild(svgEl("line", { x1: x, y1, x2: x, y2, stroke: "#cbd5e1", "stroke-width": 1.6 }));
+          const midY = (y1 + y2) / 2;
+          const bx = idx === 0 ? x + 4 : x - 28;
+          svg.appendChild(svgEl("rect", { x: bx, y: midY - 9, width: 56, height: 17, rx: 5, fill: "#ffffff", stroke: "#cbd5e1" }));
+          svg.appendChild(svgEl("text", { x: bx + 28, y: midY + 3, "text-anchor": "middle", "font-size": 9.6, "font-weight": 750, fill: "#334155" }, `Δ ${fmt(vTop - vBot, 2)}`));
+        });
+      }
+
+      configs.forEach((cfg) => {
+        const solidPts = cfg.data.slice(0, 11).map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(" L ");
+        svg.appendChild(svgEl("path", { d: "M " + solidPts, fill: "none", stroke: cfg.color, "stroke-width": cfg.width || 3, "stroke-dasharray": cfg.dashed ? "6 4" : "none", "stroke-linecap": "round", class: "chart-path" }));
+
+        const projPts = cfg.data.slice(10).map((v, i) => `${xOf(i + 10).toFixed(1)},${yOf(v).toFixed(1)}`).join(" L ");
+        svg.appendChild(svgEl("path", { d: "M " + projPts, fill: "none", stroke: cfg.color, "stroke-width": 2.3, "stroke-dasharray": "4 4", "stroke-linecap": "round" }));
+
+        // Dots on EVERY SINGLE YEAR (2014..2026)
+        cfg.data.forEach((val, idx) => {
+          const cx = xOf(idx), cy = yOf(val);
+          const isKey = idx === 0 || idx === 10 || idx === 12;
+          svg.appendChild(svgEl("circle", { cx, cy, r: isKey ? 4.4 : 2.6, fill: isKey ? "#ffffff" : cfg.color, stroke: cfg.color, "stroke-width": isKey ? 2.4 : 1 }));
+
+          if (idx === 0 || idx === 5 || idx === 10) {
+            const dy = cfg.labelPos === "above" ? -9 : 15;
+            svg.appendChild(svgEl("text", { x: cx, y: cy + dy, "text-anchor": "middle", "font-size": idx === 5 ? 10 : 11, "font-weight": idx === 5 ? 700 : 800, fill: cfg.color }, fmt(val, idx === 5 ? 2 : 1)));
+          } else if (idx === 12) {
+            svg.appendChild(svgEl("text", { x: cx + 7, y: cy + (cfg.endDy || 4), "font-size": 10.6, "font-weight": 800, fill: cfg.color }, `${cfg.short} ${fmt(val, 2)}`));
+          }
+        });
+      });
+
+      // Vertical hover columns for ALL 13 years
+      const colW = cw / 12;
+      HOUSEHOLD_SERIES.years.forEach((yr, idx) => {
+        const x = xOf(idx);
+        const g = svgEl("g", { class: "hover-col" });
+        g.appendChild(svgEl("line", { x1: x, y1: padT, x2: x, y2: padT + ch, stroke: "#0f172a", "stroke-width": 1.2, "stroke-dasharray": "3 2", opacity: 0.5 }));
+        g.appendChild(svgEl("rect", { x: x - colW / 2, y: padT, width: colW, height: ch, fill: "transparent" }));
+        attachTooltip(g, () => {
+          const src = HOUSEHOLD_SERIES.src[idx];
+          const rowsHtml = configs.map((c) => `<div><span style="color:${c.color === '#64748b' ? '#cbd5e1' : c.color};font-weight:700;">${c.label} :</span> <strong>${fmt(c.data[idx], 2)}</strong> pers.</div>`).join("");
+          return `<div style="font-weight:750;margin-bottom:3px;">${yr} · ${src}</div>${rowsHtml}`;
+        });
+        svg.appendChild(g);
+      });
+
+      container.appendChild(svg);
+    }
+
+    // =========================================================================
+    // 5. SLIDE 5: 9 TERRITORIES WITH INTERACTIVE 2015–2026 TIMELINE
+    // =========================================================================
+    let terrYear = 2024;
+    let terrTimer = null;
+    const terrNodes = [];
+
+    function initTerritoriesSlide() {
+      const barWrap = document.getElementById("terrYearBar");
+      YEARS_ALL.slice(1).forEach((yr) => {
+        const b = document.createElement("button");
+        b.className = "year-btn" + (yr === 2024 ? " rgph" : "") + (yr === terrYear ? " active" : "");
+        b.textContent = String(yr);
+        b.dataset.yr = yr;
+        b.addEventListener("click", () => {
+          b.blur();
+          stopTerrPlay();
+          setTerritoryYear(yr);
+        });
+        barWrap.appendChild(b);
+      });
+
+      const playBtn = document.getElementById("terrPlayBtn");
+      playBtn.addEventListener("click", () => {
+        playBtn.blur();
+        if (terrTimer) {
+          stopTerrPlay();
+        } else {
+          if (terrYear >= 2026) setTerritoryYear(2015);
+          playBtn.textContent = "⏸ Pause";
+          terrTimer = setInterval(() => {
+            const next = terrYear >= 2026 ? 2015 : terrYear + 1;
+            setTerritoryYear(next);
+            if (next === 2026) stopTerrPlay();
+          }, 520);
+        }
+      });
+
+      const container = document.getElementById("territoriesDumbbellContainer");
+      const W = 1140, H = 278;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "max-height:270px;" });
+
+      const xMin = 3.2, xMax = 5.3, chartL = 260, chartR = 845;
+      const scaleX = (v) => chartL + ((v - xMin) / (xMax - xMin)) * (chartR - chartL);
+      const topY = 22, rowStep = 26.8;
+
+      svg.appendChild(svgEl("text", { x: 10, y: 13, "font-size": 10.5, "font-weight": 800, fill: "#64748b" }, "PRÉFECTURE / PROVINCE"));
+      svg.appendChild(svgEl("text", { x: 892, y: 13, "text-anchor": "middle", "font-size": 10.5, "font-weight": 800, fill: "#64748b" }, "ÉVOL."));
+      svg.appendChild(svgEl("text", { x: 1030, y: 13, "text-anchor": "middle", "font-size": 10.5, "font-weight": 800, fill: "#64748b" }, "DÉTAIL (URB. / RUR.)"));
+
+      [3.5, 4.0, 4.5, 5.0].forEach((v) => {
+        const x = scaleX(v);
+        svg.appendChild(svgEl("line", { x1: x, y1: topY - 4, x2: x, y2: topY + 8 * rowStep + 14, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+        svg.appendChild(svgEl("text", { x, y: topY + 8 * rowStep + 27, "text-anchor": "middle", "font-size": 10.5, "font-weight": 600, fill: "#64748b" }, fmt(v, 1)));
+      });
+
+      const regLine = svgEl("line", { x1: scaleX(3.8), y1: topY - 6, x2: scaleX(3.8), y2: topY + 8 * rowStep + 14, stroke: "#2563eb", "stroke-width": 1.5, "stroke-dasharray": "5 3", opacity: 0.7, class: "svg-anim-x" });
+      const regText = svgEl("text", { x: scaleX(3.8), y: 13, "text-anchor": "middle", "font-size": 10.2, "font-weight": 800, fill: "#1d4ed8", class: "svg-anim-x" }, "Moy. régionale 2024 (3,8)");
+      svg.appendChild(regLine);
+      svg.appendChild(regText);
+
+      TERRITORIES_SERIES.forEach((t, idx) => {
+        const y = topY + idx * rowStep + 9;
+        if (idx % 2 === 0) svg.appendChild(svgEl("rect", { x: 4, y: y - 13, width: W - 8, height: rowStep - 1, rx: 6, fill: "#f8fafc" }));
+
+        svg.appendChild(svgEl("text", { x: 12, y: y + 4, "font-size": 12.5, "font-weight": 700, fill: "#0f172a" }, t.name));
+        svg.appendChild(svgEl("text", { x: 245, y: y + 3.5, "text-anchor": "end", "font-size": 10.2, "font-weight": 650, fill: t.color }, t.profile));
+
+        const v14 = t.series["2014"].e;
+        const x14 = scaleX(v14);
+
+        // Faint full trajectory track 2014 -> 2026 + annual intermediate tick dots
+        const x26 = scaleX(t.series["2026"].e);
+        svg.appendChild(svgEl("line", { x1: x26, y1: y, x2: x14, y2: y, stroke: "#e2e8f0", "stroke-width": 3, "stroke-linecap": "round" }));
+
+        const seg = svgEl("line", { x1: x14, y1: y, x2: x14, y2: y, stroke: t.color, "stroke-width": 4, opacity: 0.42, "stroke-linecap": "round", class: "svg-anim-x" });
+        svg.appendChild(seg);
+
+        const stepDots = YEARS_ALL.slice(1).map((yr) => {
+          const d = svgEl("circle", { cx: scaleX(t.series[String(yr)].e), cy: y, r: 2.2, fill: "#ffffff", stroke: t.color, "stroke-width": 1.2, opacity: 0.85 });
+          svg.appendChild(d);
+          return { yr, el: d };
+        });
+
+        // 2014 fixed dot
+        svg.appendChild(svgEl("circle", { cx: x14, cy: y, r: 4.8, fill: "#ffffff", stroke: "#64748b", "stroke-width": 2 }));
+        svg.appendChild(svgEl("text", { x: x14 + 9, y: y + 4, "font-size": 11, "font-weight": 700, fill: "#64748b" }, fmt(v14, 1)));
+
+        // Target year dynamic dot & label
+        const targetDot = svgEl("circle", { cx: x14, cy: y, r: 6, fill: t.color, class: "svg-anim-cx" });
+        const targetLbl = svgEl("text", { x: x14 - 10, y: y + 4, "text-anchor": "end", "font-size": 11.8, "font-weight": 800, fill: t.color, class: "svg-anim-x" }, "");
+        svg.appendChild(targetDot);
+        svg.appendChild(targetLbl);
+
+        svg.appendChild(svgEl("rect", { x: 866, y: y - 9.5, width: 52, height: 19, rx: 99, fill: "#eff6ff" }));
+        const deltaTxt = svgEl("text", { x: 892, y: y + 3.5, "text-anchor": "middle", "font-size": 11, "font-weight": 800, fill: "#1d4ed8" }, "");
+        svg.appendChild(deltaTxt);
+
+        svg.appendChild(svgEl("rect", { x: 936, y: y - 9.5, width: 190, height: 19, rx: 6, fill: "#ffffff", stroke: "#e2e8f0" }));
+        const urTxt = svgEl("text", { x: 1031, y: y + 3.5, "text-anchor": "middle", "font-size": 10.6, "font-weight": 650, fill: "#334155" }, "");
+        svg.appendChild(urTxt);
+
+        const hit = svgEl("rect", { x: 4, y: y - 13, width: W - 8, height: rowStep - 1, fill: "transparent" });
+        attachTooltip(hit, () => {
+          const s14 = t.series["2014"], s19 = t.series["2019"], s24 = t.series["2024"], s26 = t.series["2026"], sSel = t.series[String(terrYear)];
+          return `
+            <div style="font-weight:750;margin-bottom:3px;">${t.name}</div>
+            <div>2014 (RGPH) : <strong>${fmt(s14.e, 1)}</strong> · 2019 (Est.) : <strong>${fmt(s19.e, 2)}</strong></div>
+            <div>2024 (RGPH) : <strong>${fmt(s24.e, 1)}</strong> · 2026 (Proj.) : <strong>${fmt(s26.e, 2)}</strong></div>
+            <div style="margin-top:3px;color:#93c5fd;">Année affichée (${terrYear}) : <strong>${fmt(sSel.e, 2)}</strong> (${fmt(sSel.e - s14.e, 2)} vs 2014)</div>
+          `;
+        });
+        svg.appendChild(hit);
+
+        terrNodes.push({ t, scaleX, x14, v14, seg, stepDots, targetDot, targetLbl, deltaTxt, urTxt });
+      });
+
+      terrNodes.regLine = regLine;
+      terrNodes.regText = regText;
+      terrNodes.scaleX = scaleX;
+
+      container.appendChild(svg);
+      setTerritoryYear(2024);
+    }
+
+    function stopTerrPlay() {
+      if (terrTimer) { clearInterval(terrTimer); terrTimer = null; }
+      const btn = document.getElementById("terrPlayBtn");
+      if (btn) btn.textContent = "▶ Animer";
+    }
+
+    function setTerritoryYear(yr) {
+      terrYear = yr;
+      document.querySelectorAll("#terrYearBar .year-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.yr) === yr));
+
+      const regVal = HOUSEHOLD_SERIES.region[YEARS_ALL.indexOf(yr)];
+      const regSrc = HOUSEHOLD_SERIES.src[YEARS_ALL.indexOf(yr)];
+      document.getElementById("terrYearSource").textContent = `${yr} · ${regSrc}`;
+
+      const rx = terrNodes.scaleX(regVal);
+      terrNodes.regLine.setAttribute("x1", rx.toFixed(1));
+      terrNodes.regLine.setAttribute("x2", rx.toFixed(1));
+      terrNodes.regText.setAttribute("x", rx.toFixed(1));
+      terrNodes.regText.textContent = `Moy. régionale ${yr} (${fmt(regVal, yr === 2024 ? 1 : 2)})`;
+
+      const dec = (yr === 2024) ? 1 : 2;
+      terrNodes.forEach((n) => {
+        const s = n.t.series[String(yr)];
+        const tx = n.scaleX(s.e);
+        n.seg.setAttribute("x1", tx.toFixed(1));
+        n.stepDots.forEach((sd) => { sd.el.style.display = sd.yr < yr ? "inline" : "none"; });
+        n.targetDot.setAttribute("cx", tx.toFixed(1));
+        n.targetLbl.setAttribute("x", (tx - 10).toFixed(1));
+        n.targetLbl.textContent = fmt(s.e, dec);
+        n.deltaTxt.textContent = fmt(s.e - n.v14, dec);
+        n.urTxt.textContent = s.r === null ? `Urb. ${fmt(s.u, dec)} · 100 % urbain` : `Urb. ${fmt(s.u, dec)}  |  Rur. ${fmt(s.r, dec)}`;
+      });
+    }
+
+    // =========================================================================
+    // 6. PRESENTATION ENGINE (Space / Right Arrow Line-by-Line Reveal)
+    // =========================================================================
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const hudDots = document.getElementById("hudDots");
+    const hudSlideStatus = document.getElementById("hudSlideStatus");
+    const hudStepStatus = document.getElementById("hudStepStatus");
+    const progressFill = document.getElementById("progressFill");
+
+    let currentSlide = 0;
+    const revealedCount = slides.map(() => 0);
+
+    slides.forEach((slide, sIdx) => {
+      const lines = slide.querySelectorAll(".interp-line");
+      const dotsWrap = slide.querySelector(".interp-dots");
+      if (dotsWrap) {
+        lines.forEach(() => {
+          const d = document.createElement("span");
+          d.className = "step-dot";
+          dotsWrap.appendChild(d);
+        });
+      }
+      const sd = document.createElement("button");
+      sd.className = "slide-dot" + (sIdx === 0 ? " active" : "");
+      sd.title = `Aller à la slide ${sIdx + 1}`;
+      sd.addEventListener("click", () => { sd.blur(); goToSlide(sIdx, false); });
+      hudDots.appendChild(sd);
+    });
+
+    function syncSlideUI(slideIdx) {
+      const slide = slides[slideIdx];
+      const lines = Array.from(slide.querySelectorAll(".interp-line"));
+      const dots = Array.from(slide.querySelectorAll(".step-dot"));
+      const hint = slide.querySelector(".interp-hint");
+      const count = revealedCount[slideIdx];
+
+      lines.forEach((line, i) => {
+        line.classList.toggle("visible", i < count);
+        line.classList.toggle("latest", i === count - 1);
+      });
+      dots.forEach((dot, i) => dot.classList.toggle("revealed", i < count));
+
+      if (hint) {
+        if (count >= lines.length) {
+          hint.textContent = slideIdx < slides.length - 1 ? "Espace / → : Slide suivante" : "Fin de la présentation";
+          hint.classList.add("done");
+        } else {
+          hint.textContent = `Espace / → : Interprétation (${count + 1}/${lines.length})`;
+          hint.classList.remove("done");
+        }
+      }
+      hudSlideStatus.textContent = `Slide ${slideIdx + 1} / ${slides.length}`;
+      hudStepStatus.textContent = `Interprétation ${count} / ${lines.length}`;
+      progressFill.style.width = `${((slideIdx + 1) / slides.length) * 100}%`;
+      Array.from(hudDots.children).forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+    }
+
+    function goToSlide(targetIdx, revealAll = false) {
+      if (targetIdx < 0 || targetIdx >= slides.length || targetIdx === currentSlide) return;
+      stopPyrPlay();
+      stopTerrPlay();
+      const prevIdx = currentSlide;
+      const goingForward = targetIdx > prevIdx;
+
+      slides[prevIdx].classList.remove("active", "exit-left", "exit-right");
+      slides[prevIdx].classList.add(goingForward ? "exit-left" : "exit-right");
+
+      currentSlide = targetIdx;
+      slides[currentSlide].classList.remove("exit-left", "exit-right");
+      slides[currentSlide].classList.add("active");
+
+      if (revealAll) revealedCount[currentSlide] = slides[currentSlide].querySelectorAll(".interp-line").length;
+      syncSlideUI(currentSlide);
+    }
+
+    function stepForward() {
+      const lines = slides[currentSlide].querySelectorAll(".interp-line");
+      if (revealedCount[currentSlide] < lines.length) {
+        revealedCount[currentSlide]++;
+        syncSlideUI(currentSlide);
+      } else if (currentSlide < slides.length - 1) {
+        goToSlide(currentSlide + 1, false);
+      }
+    }
+
+    function stepBackward() {
+      if (revealedCount[currentSlide] > 0) {
+        revealedCount[currentSlide]--;
+        syncSlideUI(currentSlide);
+      } else if (currentSlide > 0) {
+        goToSlide(currentSlide - 1, true);
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "ArrowRight" || e.code === "PageDown") {
+        e.preventDefault();
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        stepForward();
+      } else if (e.code === "ArrowLeft" || e.code === "PageUp" || e.code === "Backspace") {
+        e.preventDefault();
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        stepBackward();
+      } else if (e.key >= "1" && e.key <= String(slides.length)) {
+        goToSlide(Number(e.key) - 1, false);
+      } else if (e.key === "f" || e.key === "F") {
+        toggleFullscreen();
+      } else if (e.key === "r" || e.key === "R") {
+        const total = slides[currentSlide].querySelectorAll(".interp-line").length;
+        revealedCount[currentSlide] = revealedCount[currentSlide] < total ? total : 0;
+        syncSlideUI(currentSlide);
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", (e) => { e.currentTarget.blur(); stepForward(); });
+    document.getElementById("btnPrev").addEventListener("click", (e) => { e.currentTarget.blur(); stepBackward(); });
+    document.getElementById("btnFs").addEventListener("click", (e) => { e.currentTarget.blur(); toggleFullscreen(); });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    const stage = document.getElementById("stage");
+    function fitStage() {
+      const pad = window.innerWidth < 900 ? 8 : 24;
+      const scale = Math.min((window.innerWidth - pad) / 1280, (window.innerHeight - pad) / 720);
+      stage.style.transform = `scale(${Math.max(0.35, scale)})`;
+    }
+    window.addEventListener("resize", fitStage);
+
+    // =========================================================================
+    // 7. BOOTSTRAP
+    // =========================================================================
+    fitStage();
+    initPyramid();
+    renderSlide3Charts();
+    renderHouseholdLinePanel("hhNationalChartContainer", [
+      { label: "Maroc (National)", short: "Maroc", data: HOUSEHOLD_SERIES.maroc, color: "#64748b", width: 2.8, dashed: true, labelPos: "above", endDy: -4 },
+      { label: "Région Casablanca-Settat", short: "Région", data: HOUSEHOLD_SERIES.region, color: "#2563eb", width: 3.3, dashed: false, labelPos: "below", endDy: 12 }
+    ], 3.3, 4.85, [3.5, 4.0, 4.5]);
+    renderHouseholdLinePanel("hhUrbanRuralChartContainer", [
+      { label: "Rural (Région)", short: "Rural", data: HOUSEHOLD_SERIES.rural, color: "#d97706", width: 3.2, dashed: false, labelPos: "above", endDy: 4 },
+      { label: "Urbain (Région)", short: "Urbain", data: HOUSEHOLD_SERIES.urbain, color: "#0d9488", width: 3.2, dashed: false, labelPos: "below", endDy: 4 }
+    ], 3.3, 5.45, [3.5, 4.0, 4.5, 5.0], true);
+    initTerritoriesSlide();
+    syncSlideUI(0);
+  </script>
+</body>
+</html>

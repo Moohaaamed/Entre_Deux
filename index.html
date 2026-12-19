@@ -1,0 +1,815 @@
+<!DOCTYPE html><html lang="fr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/images/entre-deux-mark.svg">
+  <title>ENTRE-DEUX — Atlas territorial de Casablanca-Settat (2014–2024)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'atlantic-navy': '#0E2239',
+        'alabaster-cream': '#F6F4EF',
+        'saffron-terracotta': '#D45B2C',
+        'cedar-teal': '#1D6B68',
+        'limestone': '#E4DFD4',
+        'ink-charcoal': '#1B1C1D',
+        'light-primary': '#0E2239',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F3149',
+        'light-on-primary-container': '#EAF1FF',
+        'light-secondary': '#A63A0B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCF',
+        'light-on-secondary-container': '#5C1A00',
+        'light-tertiary': '#1A6966',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3F0EE',
+        'light-on-tertiary-container': '#003735',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6F4EF',
+        'light-on-background': '#1B1C1D',
+        'light-surface': '#F6F4EF',
+        'light-surface-dim': '#E4DFD4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE5',
+        'light-surface-container': '#E8E4DB',
+        'light-surface-container-high': '#DFDAD0',
+        'light-surface-container-highest': '#D5CFC3',
+        'light-on-surface': '#1B1C1D',
+        'light-surface-variant': '#E0E2EA',
+        'light-on-surface-variant': '#44474D',
+        'light-outline': '#6E7178',
+        'light-outline-variant': '#C9C5BC',
+        'light-inverse-surface': '#0E2239',
+        'light-inverse-on-surface': '#F6F4EF',
+        'light-inverse-primary': '#9AACCA',
+        'dark-primary': '#B5C8E6',
+        'dark-on-primary': '#071C33',
+        'dark-primary-container': '#1F3149',
+        'dark-on-primary-container': '#D3E4FF',
+        'dark-secondary': '#FF9F7A',
+        'dark-on-secondary': '#4D1500',
+        'dark-secondary-container': '#822800',
+        'dark-on-secondary-container': '#FFDBCF',
+        'dark-tertiary': '#8CD3CF',
+        'dark-on-tertiary': '#003735',
+        'dark-tertiary-container': '#00504D',
+        'dark-on-tertiary-container': '#A8F0EB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0E2239',
+        'dark-on-background': '#F6F4EF',
+        'dark-surface': '#0E2239',
+        'dark-surface-dim': '#071C33',
+        'dark-surface-bright': '#1F3149',
+        'dark-surface-container-lowest': '#071C33',
+        'dark-surface-container-low': '#152942',
+        'dark-surface-container': '#1F3149',
+        'dark-surface-container-high': '#2A3E59',
+        'dark-surface-container-highest': '#354861',
+        'dark-on-surface': '#F6F4EF',
+        'dark-surface-variant': '#354861',
+        'dark-on-surface-variant': '#C4C6CE',
+        'dark-outline': '#8E9197',
+        'dark-outline-variant': '#354861',
+        'dark-inverse-surface': '#F6F4EF',
+        'dark-inverse-on-surface': '#1B1C1D',
+        'dark-inverse-primary': '#0E2239',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-stat': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .atlas-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(23, 37, 43, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 37, 43, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .territory-shape {
+      transition: fill 150ms ease-out, stroke 150ms ease-out, stroke-width 150ms ease-out, opacity 150ms ease-out;
+      cursor: pointer;
+    }
+    .territory-shape:hover {
+      opacity: 0.9;
+      stroke: #F1EDE3;
+      stroke-width: 2.5px;
+    }
+    .territory-shape.is-selected {
+      stroke: #F1EDE3 !important;
+      stroke-width: 3px !important;
+      filter: drop-shadow(0 4px 10px rgba(23, 37, 43, 0.25));
+    }
+    .territory-label { pointer-events: none; }
+  </style>
+  <style>
+    .axis-row { cursor: pointer; transition: background-color 160ms ease, outline-color 160ms ease; }
+    .axis-row:hover, .axis-row:focus-visible { background-color: #fff; outline: 2px solid #A63A0B; outline-offset: -2px; }
+    .axis-row:hover h3, .axis-row:focus-visible h3, .axis-row:hover .axis-cta, .axis-row:focus-visible .axis-cta { color: #A63A0B; }
+  </style>
+<link rel="stylesheet" href="assets/css/language.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary selection:text-light-on-secondary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- PERSISTENT TWO-TIER EDITORIAL HEADER (All pages visible) -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <!-- Top Brand Row -->
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin h-14 flex items-center justify-between gap-gutter-lg border-b border-light-outline-variant/60">
+        <a href="index.html" class="inline-flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <img src="assets/images/entre-deux-mark.svg" class="w-9 h-9 shrink-0" alt="" aria-hidden="true"><span data-design-text-token="title-lg" class="font-headline text-title-lg font-bold tracking-tight text-light-primary">ENTRE-DEUX</span>
+          <span data-design-text-token="label-sm" class="hidden sm:inline font-mono text-label-sm uppercase text-light-secondary">Une région. Des rythmes inégaux.</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-lg">
+          <span class="hidden md:inline font-mono text-label-sm text-light-on-surface-variant tabular-nums">CASABLANCA-SETTAT · 33.57°N 7.59°W</span>
+          <div class="language-switcher"><select class="language-select" aria-label="Langue" title="Langue"><option value="fr">FR</option><option value="en">EN</option><option value="ar">&#1593;&#1585;&#1576;&#1610;</option></select></div><button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Ouvrir le menu des pages" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-1 border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-mono text-label-sm uppercase">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Persistent Page & Dimension Navigation Strip (Desktop) -->
+      <nav aria-label="Navigation des pages du projet" class="hidden lg:block bg-light-surface-container-low">
+        <div class="max-w-[1280px] mx-auto px-page-margin h-11 flex items-center justify-between gap-gutter-md font-mono text-label-sm uppercase">
+          <div class="flex items-center gap-gutter-lg">
+            <a href="index.html" aria-current="page" class="text-light-secondary font-semibold border-b-2 border-light-secondary py-2">Accueil</a>
+            <a href="sections/demographie/" class="text-light-primary hover:text-light-secondary py-2">01 Démographie</a>
+            <a href="sections/urbanisation/" class="text-light-primary hover:text-light-secondary py-2">02 Urbanisation</a>
+            <a href="sections/menages/" class="text-light-primary hover:text-light-secondary py-2">03 Ménages</a>
+            <a href="sections/education/" class="text-light-primary hover:text-light-secondary py-2">04 &Eacute;ducation</a>
+            <a href="sections/sante/" class="text-light-primary hover:text-light-secondary py-2">05 Santé</a>
+            <a href="sections/travail/" class="text-light-primary hover:text-light-secondary py-2">06 Travail</a>
+            <a href="sections/conditions/" class="text-light-primary hover:text-light-secondary py-2">07 Conditions de vie</a>
+          </div>
+          <a href="methodologie.html" class="text-light-primary hover:text-light-secondary py-2">Méthodologie</a>
+          <a href="transversal.html" class="text-light-primary hover:text-light-secondary py-2">Vue transversale</a>
+        </div>
+      </nav>
+
+      <!-- Mobile Menu Drawer -->
+      <div id="mobile-menu-drawer" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm font-mono text-label-sm uppercase">
+          <a href="index.html" class="text-light-secondary font-semibold py-1">Accueil</a>
+          <a href="sections/demographie/" class="text-light-primary py-1">01 D&eacute;mographie</a>
+          <a href="sections/urbanisation/" class="text-light-primary py-1">02 Urbanisation</a>
+          <a href="sections/menages/" class="text-light-primary py-1">03 M&eacute;nages</a>
+          <a href="sections/education/" class="text-light-primary py-1">04 &Eacute;ducation</a>
+          <a href="sections/sante/" class="text-light-primary py-1">05 Sant&eacute;</a>
+          <a href="sections/travail/" class="text-light-primary py-1">06 March&eacute; du travail</a>
+          <a href="sections/conditions/" class="text-light-primary py-1">07 Conditions de vie</a>
+          <a href="methodologie.html" class="text-light-on-surface py-1 pt-gutter-sm border-t border-light-outline-variant">M&eacute;thodologie &amp; sources</a>
+          <a href="transversal.html" class="text-light-on-surface py-1">Vue transversale</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECTION 1 — OPENING HERO (DEEP INK NAVY FOR STRONG CONTRAST) -->
+      <section class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline-variant/30 pt-gutter-xl pb-section">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md mb-gutter-xl border-b border-light-outline-variant/30 font-mono text-label-sm uppercase text-light-inverse-primary">
+            <span>ENTRE-DEUX / ATLAS TERRITORIAL / 2014—2024</span>
+            <span class="text-dark-secondary">CASABLANCA-SETTAT · MAROC</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <h1 data-design-text-token="display-xl" class="font-headline text-display-xl-mobile md:text-display-xl text-light-inverse-on-surface text-balance">
+                Casablanca-Settat<br>à deux vitesses.
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-inverse-on-surface/85 max-w-prose text-pretty">
+                Une région. Des réalités qui ne se ressemblent pas.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="#carte-atlas" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md bg-dark-secondary text-dark-on-secondary font-mono text-label-sm uppercase font-semibold hover:bg-light-inverse-on-surface transition-colors">
+                  <span>Explorer la carte ↓</span>
+                </a>
+                <a href="#fil-conducteur" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-md border border-light-outline-variant/50 text-light-inverse-on-surface font-mono text-label-sm uppercase hover:border-dark-secondary transition-colors">
+                  <span>Suivre le fil conducteur</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <figure class="border border-light-outline-variant/30 bg-light-primary-container">
+                <img src="assets/images/casablanca-corniche.png" alt="Littoral atlantique de Casablanca avec la silhouette de la Mosquée Hassan II" class="w-full h-72 md:h-80 object-cover">
+                <figcaption class="px-gutter-md py-gutter-sm flex items-center justify-between font-mono text-label-sm text-light-inverse-primary">
+                  <span>Casablanca · Corniche atlantique</span>
+                  <span class="text-dark-secondary">33°36′N 7°38′O</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2 — EXPLICIT INTERACTIVE REGIONAL ATLAS MAP (WARM PAPER) -->
+      <section id="carte-atlas" class="atlas-grid-bg py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm uppercase text-light-secondary">Planche I · Géographie régionale</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                Neuf territoires, de la façade atlantique aux plaines de la Chaouia
+              </h2>
+            </div>
+            <button id="reset-region-btn" type="button" class="font-mono text-label-sm uppercase text-light-secondary hover:text-light-primary underline underline-offset-4">
+              Revenir à la région entière
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Google Maps-style Interactive Map Card -->
+            <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+              <div class="relative w-full h-[420px] md:h-[480px] overflow-hidden border border-light-outline-variant bg-light-surface-container">
+                <!-- Zoomable Map Canvas -->
+                <div id="gmap-canvas" class="relative w-full h-full transition-transform duration-surface-enter ease-surface-enter origin-center">
+                  <img src="assets/images/casablanca-settat-map.png" alt="Carte géographique de la région Casablanca-Settat sur la côte atlantique" class="w-full h-full object-cover select-none">
+
+                  <!-- 9 Interactive Territory Pins (placed at relative geographic positions) -->
+                  <button type="button" class="gmap-pin absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm shadow-sm border border-light-surface-bright hover:bg-light-secondary transition-colors" style="left: 77%; top: 14%;" data-id="Mohammedia" data-type="Préfecture littorale" data-act="Acte I · L&#39;aimant métropolitain" data-note="Façade portuaire et industrielle au nord-est de Casablanca, marquée par une forte continuité urbaine.">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>Mohammedia</span>
+                  </button>
+
+                  <button type="button" class="gmap-pin absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-mono text-label-sm font-semibold shadow-sm border border-light-surface-bright hover:bg-light-secondary transition-colors" style="left: 56%; top: 31%;" data-id="Casablanca" data-type="Préfecture métropolitaine" data-act="Acte I · L&#39;aimant métropolitain" data-note="Cœur démographique et économique de la région. Concentre les infrastructures majeures tout en abritant des contrastes internes.">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>Casablanca</span>
+                  </button>
+
+                  <button type="button" class="gmap-pin absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-label-sm shadow-sm border border-light-surface-bright hover:bg-light-secondary transition-colors" style="left: 84%; top: 36%;" data-id="Benslimane" data-type="Province littorale &amp; forestière" data-act="Acte II · La zone de friction" data-note="Trait d&#39;union entre le littoral de Bouznika-Mohammedia et les espaces ruraux intérieurs.">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>Benslimane</span>
+                  </button>
+
+                  <button type="button" class="gmap-pin absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-sm shadow-sm border border-light-surface-bright hover:bg-light-primary transition-colors" style="left: 65%; top: 44%;" data-id="Médiouna" data-type="Province périurbaine" data-act="Acte II · La zone de friction" data-note="Territoire charnière au sud-est de Casablanca (commune de référence : Tit Mellil).">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>Médiouna</span>
+                  </button>
+
+                  <button type="button" class="gmap-pin absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-sm shadow-sm border border-light-surface-bright hover:bg-light-primary transition-colors" style="left: 48%; top: 46%;" data-id="Nouaceur" data-type="Province périurbaine" data-act="Acte II · La zone de friction" data-note="Couronne sud-ouest en expansion rapide (habitat, zones logistiques et aéroportuaires).">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>Nouaceur</span>
+                  </button>
+
+                  <button type="button" class="gmap-pin absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-light-secondary text-light-on-secondary font-mono text-label-sm shadow-sm border border-light-surface-bright hover:bg-light-primary transition-colors" style="left: 58%; top: 61%;" data-id="Berrechid" data-type="Province de plaine" data-act="Acte II · La zone de friction" data-note="Carrefour industriel et agricole dans la plaine de la Chaouia, le long de l&#39;axe vers Settat.">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>Berrechid</span>
+                  </button>
+
+                  <button type="button" class="gmap-pin absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-label-sm shadow-sm border border-light-surface-bright hover:bg-light-secondary transition-colors" style="left: 54%; top: 82%;" data-id="Settat" data-type="Province intérieure" data-act="Acte III · L&#39;écart silencieux" data-note="Vaste province intérieure structurée autour de la ville de Settat et de nombreuses communes rurales.">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>Settat</span>
+                  </button>
+
+                  <button type="button" class="gmap-pin absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-label-sm shadow-sm border border-light-surface-bright hover:bg-light-secondary transition-colors" style="left: 32%; top: 53%;" data-id="El Jadida" data-type="Province littorale" data-act="Acte III · L&#39;écart silencieux" data-note="Pôle côtier majeur à l&#39;ouest de l&#39;Oum Er-Rbia (commune de référence : 10,6 % d&#39;analphabétisme).">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>El Jadida</span>
+                  </button>
+
+                  <button type="button" class="gmap-pin absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-label-sm shadow-sm border border-light-surface-bright hover:bg-light-secondary transition-colors" style="left: 25%; top: 78%;" data-id="Sidi Bennour" data-type="Province rurale &amp; agricole" data-act="Acte III · L&#39;écart silencieux" data-note="Territoire à dominante rurale au sud-ouest (commune de référence : 21,6 % d&#39;analphabétisme).">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span>
+                    <span>Sidi Bennour</span>
+                  </button>
+                </div>
+
+                <!-- Floating Google Maps-style Top Search Bar -->
+                <div class="absolute top-3 left-3 bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs flex items-center gap-gutter-sm shadow-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">map</span>
+                  <span class="font-mono text-label-sm text-light-primary">Casablanca-Settat, Maroc</span>
+                  <span class="hidden sm:inline font-mono text-label-sm text-light-on-surface-variant">· 9 unités</span>
+                </div>
+
+                <!-- Floating Google Maps-style Zoom Controls -->
+                <div class="absolute bottom-3 right-3 flex flex-col bg-light-surface-container-lowest border border-light-outline-variant shadow-sm">
+                  <button id="gmap-zoom-in" type="button" aria-label="Zoomer sur la carte" class="w-9 h-9 flex items-center justify-center text-light-primary hover:bg-light-surface-container-low border-b border-light-outline-variant">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+                  </button>
+                  <button id="gmap-zoom-out" type="button" aria-label="Dézoomer sur la carte" class="w-9 h-9 flex items-center justify-center text-light-primary hover:bg-light-surface-container-low border-b border-light-outline-variant">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">remove</span>
+                  </button>
+                  <button id="gmap-zoom-reset" type="button" aria-label="Recentrer la carte" class="w-9 h-9 flex items-center justify-center text-light-secondary hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">my_location</span>
+                  </button>
+                </div>
+
+                <!-- Floating Attribution -->
+                <div class="absolute bottom-3 left-3 bg-light-surface-container-lowest/90 px-gutter-sm py-0.5 border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant">
+                  Carte régionale illustrative · 33°N 7°W
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Territory Inspector -->
+            <aside class="lg:col-span-4 bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between border-b border-light-outline-variant/30 pb-gutter-sm">
+                  <span class="font-mono text-label-sm uppercase text-dark-secondary">Territoire actif</span>
+                  <span id="atlas-type" class="font-mono text-label-sm text-light-inverse-primary">Région entière</span>
+                </div>
+                <h3 id="atlas-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-inverse-on-surface">
+                  Casablanca-Settat
+                </h3>
+                <span id="atlas-act" class="font-mono text-label-sm uppercase text-dark-secondary">3 actes · 9 unités territoriales</span>
+                <p id="atlas-note" data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface/85 text-pretty">
+                  Cliquez sur n&#39;importe quel territoire de la carte pour lire son rôle dans la dynamique régionale à deux vitesses.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/30">
+                <span class="font-mono text-label-sm uppercase text-light-inverse-primary">Données validées disponibles</span>
+                <a href="#dimensions" class="inline-flex items-center justify-between py-gutter-sm px-gutter-md bg-light-primary-container text-light-inverse-on-surface hover:text-dark-secondary transition-colors font-mono text-label-sm">
+                  <span>04 / ÉDUCATION — VOIR LES ÉCARTS</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 — LE FIL CONDUCTEUR (EXCITING 3-ACT STORYTELLING BAND IN BURNT ORANGE / TERRACOTTA) -->
+      <section id="fil-conducteur" class="py-section-lg bg-light-secondary text-light-on-secondary">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-light-on-secondary/25">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm uppercase text-light-on-secondary/80">Le fil conducteur · Récit en 3 actes</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-secondary">
+                Comment la région se divise en trois rythmes
+              </h2>
+            </div>
+            <span class="font-mono text-label-sm uppercase text-light-on-secondary/85">Du littoral central à l&#39;arrière-pays</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+            <!-- Acte I -->
+            <article class="bg-light-inverse-surface text-light-inverse-on-surface p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-label-sm uppercase text-dark-secondary">Acte I · L&#39;aimant métropolitain</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-inverse-on-surface">Casablanca &amp; Mohammedia</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-inverse-on-surface/80">
+                  La façade métropolitaine concentre les infrastructures, les emplois et les taux d&#39;alphabétisation les plus élevés, tout en générant une pression foncière croissante.
+                </p>
+              </div>
+              <img src="assets/images/casablanca-corniche.png" alt="Littoral de Casablanca" class="w-full h-44 object-cover">
+            </article>
+
+            <!-- Acte II -->
+            <article class="bg-light-surface text-light-on-surface p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-label-sm uppercase text-light-secondary">Acte II · La zone de friction</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Nouaceur, Médiouna &amp; Berrechid</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Les couronnes périurbaines absorbent l&#39;étalement urbain et les nouvelles zones d&#39;activité, créant un entre-deux où l&#39;équipement public doit suivre la croissance.
+                </p>
+              </div>
+              <img src="assets/images/casablanca-periphery.png" alt="Extension périurbaine entre Casablanca et Nouaceur" class="w-full h-44 object-cover">
+            </article>
+
+            <!-- Acte III -->
+            <article class="bg-light-tertiary-container text-light-on-tertiary-container p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-mono text-label-sm uppercase text-light-tertiary">Acte III · L&#39;écart silencieux</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">El Jadida, Settat &amp; Sidi Bennour</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-tertiary-container">
+                  Entre pôles littoraux et vastes plaines rurales, les disparités d&#39;accès à l&#39;éducation et d&#39;achèvement scolaire au collège et au lycée deviennent visibles.
+                </p>
+              </div>
+              <img src="assets/images/el-jadida-settat.png" alt="Littoral d&#39;El Jadida et plaines de la région" class="w-full h-44 object-cover">
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 — CENTRAL EDITORIAL STATEMENT (PALE SAND) -->
+      <section class="py-section-lg bg-light-surface-container-high border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+            <div class="lg:col-span-2 font-mono text-label-sm uppercase text-light-primary">
+              Thèse centrale
+            </div>
+            <div class="lg:col-span-10">
+              <p data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+                « Le dynamisme d&#39;une région ne signifie pas que tous ses territoires avancent au même rythme. »
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5 — THE SEVEN DIMENSIONS (WARM PAPER) -->
+      <section id="dimensions" class="py-section-lg bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-sm uppercase text-light-secondary">Architecture de l&#39;enquête</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+                Sept dimensions pour lire le territoire
+              </h2>
+            </div>
+            <span class="font-mono text-label-sm text-light-on-surface-variant">01—07 · Édition progressive</span>
+          </div>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant border-b border-light-outline-variant">
+<article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center axis-row" data-axis-href="sections/demographie/" role="link" tabindex="0" aria-label="Ouvrir la partie D&eacute;mographie">
+              <div class="md:col-span-2 flex items-center gap-gutter-md">
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">01</span>
+                <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#0E2239" stroke-width="1.2"></circle><circle cx="24" cy="12" r="5" fill="none" stroke="#1A6966" stroke-width="1.2"></circle></svg>
+              </div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Démographie &amp; Urbanisation</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">La redistribution des habitants et l&#39;expansion périphérique.</p></div>
+              <div class="md:col-span-2 flex md:justify-end">
+                <span class="axis-cta">Explorer →</span>
+              </div>
+            </article><article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center axis-row" data-axis-href="sections/urbanisation/" role="link" tabindex="0" aria-label="Ouvrir la partie Urbanisation">
+              <div class="md:col-span-2 flex items-center gap-gutter-md">
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">02</span>
+                <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#0E2239" stroke-width="1.2"></circle><circle cx="24" cy="12" r="5" fill="none" stroke="#1A6966" stroke-width="1.2"></circle></svg>
+              </div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Démographie &amp; Urbanisation</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">La redistribution des habitants et l&#39;expansion périphérique.</p></div>
+              <div class="md:col-span-2 flex md:justify-end">
+                <span class="axis-cta">Explorer →</span>
+              </div>
+            </article><article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center axis-row" data-axis-href="sections/menages/" role="link" tabindex="0" aria-label="Ouvrir la partie M&eacute;nages">
+              <div class="md:col-span-2 flex items-center gap-gutter-md">
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">03</span>
+                <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><polygon points="6,20 18,4 30,20" fill="none" stroke="#0E2239" stroke-width="1.2"></polygon><line x1="12" y1="14" x2="24" y2="14" stroke="#1A6966" stroke-width="1.2"></line></svg>
+              </div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Ménages &amp; âges</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">La nucléarisation des foyers et le vieillissement démographique.</p></div>
+              <div class="md:col-span-2 flex md:justify-end">
+                <span class="axis-cta">Explorer →</span>
+              </div>
+            </article><article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center axis-row" data-axis-href="sections/education/" role="link" tabindex="0" aria-label="Ouvrir la partie &Eacute;ducation">
+              <div class="md:col-span-2 flex items-center gap-gutter-md">
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">04</span>
+                <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><line x1="4" y1="18" x2="32" y2="6" stroke="#A63A0B" stroke-width="1.5"></line><circle cx="10" cy="15.5" r="2.5" fill="#0E2239"></circle><circle cx="26" cy="8.5" r="2.5" fill="#A63A0B"></circle></svg>
+              </div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary font-semibold">Éducation</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">L&#39;accès au savoir et les inégalités scolaires.</p></div>
+              <div class="md:col-span-2 flex md:justify-end">
+                <span class="axis-cta">Explorer →</span>
+              </div>
+            </article><article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center axis-row" data-axis-href="sections/sante/" role="link" tabindex="0" aria-label="Ouvrir la partie Sant&eacute;">
+              <div class="md:col-span-2 flex items-center gap-gutter-md">
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">05</span>
+                <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><line x1="18" y1="4" x2="18" y2="20" stroke="#0E2239" stroke-width="1.2"></line><line x1="10" y1="12" x2="26" y2="12" stroke="#1A6966" stroke-width="1.2"></line></svg>
+              </div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Santé &amp; AMO</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">L&#39;accès aux soins, l&#39;offre privée et les disparités territoriales.</p></div>
+              <div class="md:col-span-2 flex md:justify-end">
+                <span class="axis-cta">Explorer →</span>
+              </div>
+            </article><article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center axis-row" data-axis-href="sections/travail/" role="link" tabindex="0" aria-label="Ouvrir la partie March&eacute; du travail">
+              <div class="md:col-span-2 flex items-center gap-gutter-md">
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">06</span>
+                <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><path d="M 4,18 L 12,10 L 20,14 L 32,6" fill="none" stroke="#0E2239" stroke-width="1.2"></path></svg>
+              </div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Marché du travail</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">L&#39;emploi, l&#39;activité féminine et les contrastes communaux.</p></div>
+              <div class="md:col-span-2 flex md:justify-end">
+                <span class="axis-cta">Explorer →</span>
+              </div>
+            </article><article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center axis-row" data-axis-href="sections/conditions/" role="link" tabindex="0" aria-label="Ouvrir la partie Conditions de vie">
+              <div class="md:col-span-2 flex items-center gap-gutter-md">
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">07</span>
+                <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><rect x="6" y="6" width="24" height="12" fill="none" stroke="#0E2239" stroke-width="1.2"></rect><line x1="6" y1="12" x2="30" y2="12" stroke="#1A6966" stroke-width="1.2"></line></svg>
+              </div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Conditions de vie</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pauvreté, habitat insalubre, assainissement et inégalités.</p></div>
+              <div class="md:col-span-2 flex md:justify-end">
+                <span class="axis-cta">Explorer →</span>
+              </div>
+            </article><article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center axis-row" data-route-href="transversal.html" role="link" tabindex="0" aria-label="Ouvrir la Vue transversale">
+              <div class="md:col-span-2 flex items-center gap-gutter-md">
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">&harr;</span>
+                <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><rect x="4" y="4" width="12" height="16" fill="none" stroke="#44474D" stroke-width="1.2" stroke-dasharray="2 2"></rect><rect x="18" y="9" width="14" height="11" fill="none" stroke="#44474D" stroke-width="1.2" stroke-dasharray="2 2"></rect></svg>
+              </div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-on-surface-variant">Vue transversale</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Volet en cours de finalisation par l&#39;équipe de recherche.</p></div>
+              <div class="md:col-span-2 flex md:justify-end">
+                <span class="font-mono text-label-sm uppercase text-light-on-surface-variant">En préparation</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6 — CE QUE LES CHIFFRES RÉVÈLENT (DEEP INK NAVY) -->
+      <section id="home-extraits" class="py-section-lg bg-light-inverse-surface text-light-inverse-on-surface">
+  <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg mb-gutter-xl border-b border-light-outline-variant/30">
+      <div class="flex flex-col gap-gutter-xs"><span id="excerpt-kicker" class="font-mono text-label-sm uppercase text-dark-secondary">Extrait &middot; 01 / D&eacute;mographie</span><h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-inverse-on-surface">Ce que les chiffres r&eacute;v&egrave;lent.</h2></div>
+      <a id="excerpt-link" href="sections/demographie/" class="font-mono text-label-sm uppercase text-dark-secondary hover:text-light-inverse-on-surface transition-colors">Ouvrir la rubrique D&eacute;mographie &rarr;</a>
+    </div>
+    <div id="home-excerpt-stage" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl transition-opacity duration-300" aria-live="polite" aria-atomic="true"></div>
+    <div class="mt-gutter-lg flex items-center justify-end gap-gutter-sm font-mono text-label-sm uppercase">
+      <span id="excerpt-count" class="text-light-inverse-primary tabular-nums" aria-hidden="true">01 / 06</span>
+      <button id="excerpt-prev" type="button" class="border border-light-outline-variant/60 px-gutter-sm py-1 text-light-inverse-on-surface hover:bg-light-primary-container" aria-label="Extrait pr&eacute;c&eacute;dent">&larr;</button>
+      <button id="excerpt-next" type="button" class="border border-light-outline-variant/60 px-gutter-sm py-1 text-light-inverse-on-surface hover:bg-light-primary-container" aria-label="Extrait suivant">&rarr;</button>
+    </div>
+  </div>
+</section>
+
+      <!-- SECTION 7 — CLOSING STATEMENT (MUTED SAGE TINT) -->
+      <section class="py-section-lg bg-light-tertiary-container text-light-on-tertiary-container border-b border-light-outline-variant">
+        <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+                « Une région ne se résume jamais à une moyenne. »
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-tertiary-container max-w-prose">
+                Explorez les sept dimensions pour confronter les dynamiques métropolitaines et rurales de Casablanca-Settat.
+              </p>
+              <div class="flex flex-wrap gap-gutter-md">
+                <a href="#dimensions" class="inline-flex items-center px-gutter-lg py-gutter-md bg-light-primary text-light-on-primary font-mono text-label-sm uppercase hover:bg-light-secondary transition-colors">
+                  Lire 04 / Éducation →
+                </a>
+                <a href="#dimensions" class="inline-flex items-center px-gutter-lg py-gutter-md border border-light-primary text-light-primary font-mono text-label-sm uppercase hover:bg-light-surface transition-colors">
+                  Voir les 7 dimensions
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-2 gap-gutter-md">
+              <img src="assets/images/casablanca-periphery.png" alt="Tramway et périphérie de Casablanca" class="w-full h-64 object-cover border border-light-primary/20">
+              <img src="assets/images/el-jadida-settat.png" alt="Remparts d&#39;El Jadida et plaines de Settat" class="w-full h-64 object-cover border border-light-primary/20">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="methodologie" class="bg-light-inverse-surface text-light-inverse-on-surface py-section">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-light-outline-variant/30">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-sm font-headline text-headline-md text-light-inverse-on-surface"><img src="assets/images/entre-deux-mark.svg" class="w-9 h-9 shrink-0" alt="" aria-hidden="true">ENTRE-DEUX</span>
+            <span class="font-mono text-label-sm uppercase text-dark-secondary">Atlas territorial de Casablanca-Settat · 2014—2024</span>
+            <p class="font-body text-body-sm text-light-inverse-on-surface/75 max-w-sm mt-gutter-xs">
+              Une région. Des rythmes inégaux. Enquête visuelle et cartographique sur les disparités territoriales.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col gap-gutter-xs font-mono text-label-sm">
+            <span class="uppercase text-light-inverse-primary mb-gutter-xs">Dimensions</span>
+            <a href="sections/demographie/" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">01 Démographie</a>
+            <a href="sections/urbanisation/" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">02 Urbanisation</a>
+            <a href="sections/menages/" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">03 Ménages</a>
+            <a href="sections/education/" class="text-dark-secondary hover:text-light-inverse-on-surface">04 Éducation →</a>
+            <a href="sections/sante/" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">05 Santé</a>
+            <a href="sections/travail/" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">06 Marché du travail</a>
+            <a href="sections/conditions/" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">07 Conditions de vie</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-xs font-mono text-label-sm">
+            <span class="uppercase text-light-inverse-primary mb-gutter-xs">Méthodologie &amp; Sources</span>
+            <span class="text-light-inverse-on-surface/75">HCP — RGPH 2014 &amp; 2024</span>
+            <span class="text-light-inverse-on-surface/75">HCP — Rapport ODD 2025</span>
+            <span class="text-light-inverse-on-surface/75">HCP — Le Maroc en chiffres 2026</span><a href="methodologie.html" class="text-dark-secondary hover:text-light-inverse-on-surface mt-gutter-sm">Ouvrir la m&#233;thodologie compl&#232;te &rarr;</a><a href="transversal.html" class="text-light-inverse-on-surface/75 hover:text-light-inverse-on-surface">Vue transversale &rarr;</a></div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm font-mono text-label-sm text-light-inverse-primary">
+          <span>ENTRE-DEUX · Atlas territorial de Casablanca-Settat</span>
+          <span>2014—2024</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          const isOpen = mobileBtn.getAttribute('aria-expanded') === 'true';
+          mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+          mobileDrawer.hidden = isOpen;
+        });
+      }
+
+      const pins = document.querySelectorAll('#carte-atlas .gmap-pin');
+      const gmapCanvas = document.getElementById('gmap-canvas');
+      const zoomInBtn = document.getElementById('gmap-zoom-in');
+      const zoomOutBtn = document.getElementById('gmap-zoom-out');
+      const zoomResetBtn = document.getElementById('gmap-zoom-reset');
+      const aName = document.getElementById('atlas-name');
+      const aType = document.getElementById('atlas-type');
+      const aAct = document.getElementById('atlas-act');
+      const aNote = document.getElementById('atlas-note');
+      const resetBtn = document.getElementById('reset-region-btn');
+
+      let currentZoom = 1;
+      function applyZoom(z) {
+        currentZoom = Math.min(1.4, Math.max(1, z));
+        if (gmapCanvas) {
+          gmapCanvas.style.transform = 'scale(' + currentZoom.toFixed(2) + ')';
+        }
+      }
+
+      if (zoomInBtn) {
+        zoomInBtn.addEventListener('click', function () {
+          applyZoom(currentZoom + 0.18);
+        });
+      }
+      if (zoomOutBtn) {
+        zoomOutBtn.addEventListener('click', function () {
+          applyZoom(currentZoom - 0.18);
+        });
+      }
+      if (zoomResetBtn) {
+        zoomResetBtn.addEventListener('click', function () {
+          applyZoom(1);
+        });
+      }
+
+      function clearPinSelection() {
+        pins.forEach(function (p) {
+          p.classList.remove('ring-2', 'ring-light-secondary', 'scale-105');
+        });
+      }
+
+      pins.forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          clearPinSelection();
+          pin.classList.add('ring-2', 'ring-light-secondary', 'scale-105');
+          if (aName) aName.textContent = pin.getAttribute('data-id') || '';
+          if (aType) aType.textContent = pin.getAttribute('data-type') || '';
+          if (aAct) aAct.textContent = pin.getAttribute('data-act') || '';
+          if (aNote) aNote.textContent = pin.getAttribute('data-note') || '';
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          clearPinSelection();
+          applyZoom(1);
+          if (aName) aName.textContent = 'Casablanca-Settat';
+          if (aType) aType.textContent = 'Région entière';
+          if (aAct) aAct.textContent = '3 actes · 9 unités territoriales';
+          if (aNote) aNote.textContent = 'Cliquez sur un repère de la carte pour lire son rôle dans la dynamique régionale à deux vitesses.';
+        });
+      }
+    })();
+  
+      const researchAxes = document.querySelectorAll('.axis-row[data-axis-href], .axis-row[data-route-href]');
+      researchAxes.forEach((row) => {
+        row.addEventListener('click', (event) => {
+          if (event.target.closest('a,button')) return;
+          window.location.href = row.dataset.axisHref || row.dataset.routeHref;
+        });
+        row.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            window.location.href = row.dataset.axisHref || row.dataset.routeHref;
+          }
+        });
+      });
+      const excerpts = [
+        {section:'01',title:'D\u00e9mographie',source:'HCP \u00b7 RGPH 2014\u20132024',href:'sections/demographie/',cards:[
+          ['+12,1 %','Croissance de la population','La r\u00e9gion gagne 827 228 habitants entre 2014 et 2024.'],
+          ['+827 228','Habitants suppl\u00e9mentaires','Population r\u00e9gionale recens\u00e9e sur la p\u00e9riode.'],
+          ['73,3 %','Population urbaine en 2024','Part de la population r\u00e9gionale vivant en milieu urbain.']]},
+        {section:'03',title:'M\u00e9nages & \u00e2ges',source:'HCP \u00b7 RGPH et estimations',href:'sections/menages/',cards:[
+          ['+29,6 %','M\u00e9nages recens\u00e9s','Hausse 2014\u20132024, plus rapide que celle de la population.'],
+          ['2 021 032','M\u00e9nages en 2024','Effectif recens\u00e9 dans Casablanca-Settat.'],
+          ['4,40 \u2192 3,80','Personnes par m\u00e9nage','\u00c9volution r\u00e9gionale entre 2014 et 2024.']]},
+        {section:'04',title:'\u00c9ducation',source:'HCP \u00b7 RGPH 2024 et donn\u00e9es scolaires 2023\u20132024',href:'sections/education/',cards:[
+          ['80,4 %','Alphab\u00e9tisation, 10 ans et plus','Valeur r\u00e9gionale au RGPH 2024.'],
+          ['22,5 pts','\u00c9cart urbain\u2013rural','86,2 % en milieu urbain contre 63,7 % en milieu rural.'],
+          ['60,3 %','Scolarisation des 15\u201317 ans','Indicateur r\u00e9gional, ann\u00e9e scolaire 2023\u20132024.']]},
+        {section:'05',title:'Sant\u00e9 & AMO',source:'MSPS \u00b7 Sant\u00e9 en chiffres 2024 et sources AMO',href:'sections/sante/',cards:[
+          ['20 614','Habitants par ESSP','Moyenne r\u00e9gionale rapport\u00e9e dans la source sant\u00e9.'],
+          ['32,6 %','Sans couverture m\u00e9dicale','Part de la population r\u00e9gionale dans la source.'],
+          ['12,1 %','D\u00e9penses de sant\u00e9 catastrophiques','M\u00e9nages d\u00e9passant le seuil d\u00e9fini par la source.']]},
+        {section:'06',title:'March\u00e9 du travail',source:'HCP \u00b7 RGPH 2024 et Enqu\u00eate Emploi',href:'sections/travail/',cards:[
+          ['18,8 %','Ch\u00f4mage au RGPH 2024','D\u00e9claration exhaustive au recensement.'],
+          ['15,0 %','Ch\u00f4mage en enqu\u00eate 2024','Enqu\u00eate par sondage : m\u00e9thode distincte du RGPH.'],
+          ['12,8 pts','\u00c9cart observ\u00e9 \u00e0 Settat','21,5 % au RGPH contre 8,7 % dans l\u2019Enqu\u00eate Emploi.']]},
+        {section:'07',title:'Conditions de vie',source:'HCP \u00b7 pauvret\u00e9 et consommation',href:'sections/conditions/',cards:[
+          ['\u22127,4 pts','Baisse de la pauvret\u00e9 multidimensionnelle rurale','17,3 % en 2014 contre 9,9 % en 2024.'],
+          ['4,3 %','Pauvret\u00e9 multidimensionnelle r\u00e9gionale','Valeur r\u00e9gionale en 2024.'],
+          ['39,6 \u2192 42,4','Indice de Gini','\u00c9volution des d\u00e9penses entre 2014 et 2022.']]}
+      ];
+      const excerptStage = document.getElementById('home-excerpt-stage');
+      const excerptKicker = document.getElementById('excerpt-kicker');
+      const excerptLink = document.getElementById('excerpt-link');
+      const excerptCount = document.getElementById('excerpt-count');
+      let excerptIndex = 0;
+      let excerptPauseUntil = 0;
+      function renderExcerpt(nextIndex, animate = true) {
+        excerptIndex = (nextIndex + excerpts.length) % excerpts.length;
+        const item = excerpts[excerptIndex];
+        if (!excerptStage) return;
+        excerptStage.classList.toggle('opacity-0', animate);
+        window.setTimeout(() => {
+          excerptKicker.textContent = `Extrait \u00b7 ${item.section} / ${item.title} \u00b7 ${item.source}`;
+          excerptLink.href = item.href;
+          excerptLink.textContent = `Ouvrir la rubrique ${item.title} \u2192`;
+          excerptCount.textContent = `${String(excerptIndex + 1).padStart(2,'0')} / ${String(excerpts.length).padStart(2,'0')}`;
+          excerptStage.innerHTML = item.cards.map(([value,label,detail]) => `
+            <article class="border-t border-light-outline-variant/40 pt-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-mono text-label-sm uppercase text-light-inverse-primary">${label}</span>
+              <p class="font-headline text-display-lg-mobile md:text-display-lg text-dark-secondary tabular-nums">${value}</p>
+              <p class="font-body text-body-md text-light-inverse-on-surface/85">${detail}</p>
+            </article>`).join('');
+          excerptStage.classList.remove('opacity-0');
+        }, animate ? 140 : 0);
+      }
+      document.getElementById('excerpt-prev')?.addEventListener('click', () => renderExcerpt(excerptIndex - 1, false));
+      document.getElementById('excerpt-next')?.addEventListener('click', () => renderExcerpt(excerptIndex + 1, false));
+      excerptStage?.addEventListener('mouseenter', () => { excerptPauseUntil = Date.now() + 6000; });
+      excerptStage?.addEventListener('focusin', () => { excerptPauseUntil = Date.now() + 6000; });
+      renderExcerpt(0, false);
+      window.setInterval(() => { if (Date.now() >= excerptPauseUntil && !document.hidden) renderExcerpt(excerptIndex + 1); }, 3000);
+</script>
+
+
+
+<script src="assets/js/language.js"></script>
+</body></html>

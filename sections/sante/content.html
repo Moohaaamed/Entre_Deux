@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santé &amp; AMO — Région Casablanca-Settat (2014–2024)</title>
+  <style>
+    :root {
+      --bg-outer: #eaf0f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --blue: #2563eb;
+      --blue-deep: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --slate: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(37, 99, 235, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(13, 148, 136, 0.08), transparent 42%),
+        var(--bg-outer);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .stage {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      background: var(--surface);
+      border-radius: 22px;
+      border: 1px solid rgba(203, 213, 225, 0.85);
+      box-shadow:
+        0 25px 65px -15px rgba(15, 23, 42, 0.14),
+        0 4px 18px -4px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      transform-origin: center center;
+    }
+
+    .stage::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blue) 0%, var(--teal) 50%, var(--rose) 100%);
+      z-index: 20;
+    }
+
+    .slides-wrapper { position: relative; width: 100%; height: 100%; }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 20px 36px 48px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(34px) scale(0.988);
+      transition:
+        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: var(--surface);
+    }
+
+    .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0) scale(1); z-index: 2; }
+    .slide.exit-left { opacity: 0; transform: translateX(-34px) scale(0.988); z-index: 1; }
+    .slide.exit-right { opacity: 0; transform: translateX(34px) scale(0.988); z-index: 1; }
+
+    /* Header */
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      flex-shrink: 0;
+    }
+    .header-left { display: flex; flex-direction: column; gap: 2px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-deep);
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--blue); }
+    .slide-title { font-size: 23px; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+    .slide-subtitle { font-size: 12.6px; color: var(--ink-muted); font-weight: 450; }
+    .header-right { display: flex; align-items: center; gap: 9px; flex-shrink: 0; padding-top: 2px; }
+
+    .source-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .num-pill {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--blue-deep);
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Interpretation Box */
+    .interp-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 9px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .interp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1px; }
+    .interp-label {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 10.8px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-muted);
+    }
+    .interp-dots { display: inline-flex; align-items: center; gap: 6px; }
+    .step-dot { width: 8px; height: 8px; border-radius: 999px; background: #cbd5e1; transition: background 250ms ease, transform 250ms ease; }
+    .step-dot.revealed { background: var(--blue); transform: scale(1.1); }
+    .interp-hint { font-size: 10.8px; color: var(--ink-subtle); font-weight: 500; transition: opacity 250ms ease; }
+    .interp-hint.done { opacity: 0.45; }
+    .interp-lines { display: flex; flex-direction: column; gap: 5px; }
+    .interp-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      border-radius: 10px;
+      padding: 6.5px 11px;
+      font-size: 13px;
+      line-height: 1.3;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+    }
+    .interp-line.visible { opacity: 1; transform: translateY(0); }
+    .interp-line.latest { border-left-color: var(--blue); box-shadow: 0 3px 12px rgba(37, 99, 235, 0.08); }
+    .line-num {
+      flex-shrink: 0; font-size: 10.8px; font-weight: 800; font-variant-numeric: tabular-nums;
+      color: var(--blue-deep); background: var(--blue-soft); border-radius: 6px; padding: 2px 6px; margin-top: 1px;
+    }
+    .hl-blue { color: var(--blue-deep); font-weight: 750; }
+    .hl-rose { color: var(--rose); font-weight: 750; }
+    .hl-teal { color: var(--teal); font-weight: 750; }
+    .hl-amber { color: var(--amber); font-weight: 750; }
+    .hl-violet { color: var(--violet); font-weight: 750; }
+
+    /* Slide 1 Hero & KPIs */
+    .hero-banner {
+      background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 58%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .hero-banner::after {
+      content: ""; position: absolute; right: -40px; top: -60px; width: 220px; height: 220px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.06); pointer-events: none;
+    }
+    .hero-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #93c5fd; margin-bottom: 5px; }
+    .hero-question { font-size: 17.5px; font-weight: 600; line-height: 1.32; color: #f8fafc; max-width: 790px; }
+    .hero-meta {
+      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px; padding: 9px 14px; min-width: 285px; font-size: 11.8px; line-height: 1.48; color: #e2e8f0;
+    }
+    .hero-meta strong { color: #ffffff; display: block; font-size: 12.2px; margin-bottom: 2px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; flex: 1; min-height: 0; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 17px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;
+    }
+    .kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .kpi-card.c-blue::before { background: var(--blue); }
+    .kpi-card.c-rose::before { background: var(--rose); }
+    .kpi-card.c-teal::before { background: var(--teal); }
+    .kpi-card.c-amber::before { background: var(--amber); }
+
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .kpi-title { font-size: 13.2px; font-weight: 700; color: var(--ink-muted); }
+    .delta-badge { font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .delta-blue { background: var(--blue-soft); color: var(--blue-deep); }
+    .delta-rose { background: var(--rose-soft); color: var(--rose); }
+    .delta-teal { background: var(--teal-soft); color: var(--teal); }
+    .delta-amber { background: var(--amber-soft); color: var(--amber); }
+
+    .kpi-values { display: flex; align-items: baseline; gap: 8px; margin: 5px 0 3px 0; flex-wrap: wrap; }
+    .kpi-old { font-size: 18px; font-weight: 600; color: var(--ink-subtle); font-variant-numeric: tabular-nums; }
+    .kpi-arrow { font-size: 15px; color: var(--ink-subtle); }
+    .kpi-new { font-size: 33px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+    .kpi-proj { font-size: 12px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+    .kpi-bars { display: flex; flex-direction: column; gap: 4.5px; margin: 6px 0; }
+    .mini-bar-row {
+      display: grid; grid-template-columns: 74px 1fr 64px; align-items: center; gap: 7px;
+      font-size: 10.8px; font-variant-numeric: tabular-nums; color: var(--ink-muted); font-weight: 650;
+    }
+    .mini-track { height: 7px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .mini-fill { height: 100%; border-radius: 999px; }
+    .kpi-note { font-size: 11.8px; color: var(--ink-muted); border-top: 1px dashed var(--border); padding-top: 6px; line-height: 1.32; }
+
+    /* Layouts & Toolbars */
+    .split-layout { display: grid; grid-template-columns: 1.42fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+    .chart-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+    .chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+    .legend-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11.4px; font-weight: 600; color: var(--ink-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .swatch-line { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+
+    .pill-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 150ms ease;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { background: rgba(255,255,255,0.75); color: var(--ink); }
+    .pill-btn.active { background: var(--blue); color: #ffffff; box-shadow: 0 1px 4px rgba(37,99,235,0.3); }
+
+    .right-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+    .stat-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex-shrink: 0; }
+    .stat-mini { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
+    .stat-mini-label { font-size: 10.6px; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
+    .stat-mini-val { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .stat-mini-diff { font-size: 10.6px; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
+
+    .right-col .interp-box { flex: 1; justify-content: flex-start; padding: 12px 14px; gap: 7px; }
+    .right-col .interp-lines { gap: 8px; margin-top: 2px; }
+    .right-col .interp-line { padding: 9px 12px; font-size: 13.2px; line-height: 1.35; }
+
+    .main-visual-row { display: grid; gap: 14px; height: 356px; min-height: 0; flex-shrink: 0; }
+    .row-s3 { grid-template-columns: 1.88fr 1fr; }
+    .row-s4 { grid-template-columns: 1.72fr 1fr; }
+    .row-s5 { grid-template-columns: 1fr; }
+    .row-s6 { grid-template-columns: 330px 44px 1fr; gap: 10px; align-items: stretch; }
+
+    .panel-title { font-size: 13.6px; font-weight: 750; color: var(--ink); margin-bottom: 1px; }
+    .panel-sub { font-size: 11px; color: var(--ink-subtle); }
+
+    /* Province Detail Card (Slide 3) */
+    .fiche-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 0;
+    }
+    .fiche-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 7px; }
+    .fiche-name { font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+    .zone-badge { font-size: 10.2px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .fiche-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 7px 0; }
+    .fiche-metric { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 6.5px 9px; }
+    .fiche-metric-lbl { font-size: 10px; font-weight: 700; color: var(--ink-subtle); text-transform: uppercase; letter-spacing: 0.04em; }
+    .fiche-metric-val { font-size: 15.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); margin-top: 1px; }
+    .fiche-metric-sub { font-size: 10.2px; color: var(--ink-muted); font-weight: 600; }
+    .alert-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .alert-chip { font-size: 10.2px; font-weight: 750; padding: 2.5px 7px; border-radius: 6px; }
+    .alert-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid #fecdd3; }
+    .alert-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .alert-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid #99f6e4; }
+
+    .split-bar-wrap { margin-top: 5px; }
+    .split-bar-lbl { display: flex; justify-content: space-between; font-size: 10.4px; font-weight: 700; color: var(--ink-muted); margin-bottom: 3px; }
+    .split-bar { height: 8px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; }
+
+    /* Duel Cards (Slide 4) */
+    .duel-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 9px; min-height: 0; }
+    .duel-card { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 10px 13px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .duel-card.west { background: linear-gradient(155deg, #f0fdfa 0%, #ffffff 78%); border-color: #99f6e4; }
+    .duel-card.east { background: linear-gradient(155deg, #fff1f2 0%, #ffffff 78%); border-color: #fecdd3; }
+    .duel-kicker { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; }
+    .duel-title { font-size: 14.5px; font-weight: 800; color: var(--ink); margin-top: 1px; }
+    .duel-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .duel-box { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 5px 7px; }
+    .duel-box-v { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .duel-box-l { font-size: 9.8px; color: var(--ink-subtle); font-weight: 650; }
+
+    /* Slide 6 Synthesis */
+    .driver-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 11px; }
+    .driver-card {
+      flex: 1; border-radius: 15px; padding: 13px 15px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .driver-card.d-pyr { background: linear-gradient(160deg, #fff1f2 0%, #ffffff 75%); border-color: #fecdd3; }
+    .driver-card.d-men { background: linear-gradient(160deg, #eff6ff 0%, #ffffff 75%); border-color: #bfdbfe; }
+    .driver-tag { font-size: 10.6px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+    .driver-metrics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .chip {
+      font-size: 10.8px; font-weight: 700; font-variant-numeric: tabular-nums;
+      padding: 3px 7.5px; border-radius: 8px; background: #ffffff; border: 1px solid var(--border); color: var(--ink);
+    }
+
+    .impact-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .impact-card {
+      flex: 1; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--rose);
+      border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 13px;
+    }
+    .impact-card.imp-amber { border-left-color: var(--amber); }
+    .impact-card.imp-blue { border-left-color: var(--blue); }
+    .impact-title { font-size: 13.8px; font-weight: 750; color: var(--ink); margin-bottom: 2px; }
+    .impact-desc { font-size: 12.2px; line-height: 1.34; color: var(--ink-muted); }
+    .impact-stat {
+      flex-shrink: 0; text-align: right; background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 10px; min-width: 134px;
+    }
+    .impact-stat-big { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.1; }
+    .impact-stat-sub { font-size: 10.5px; font-weight: 600; color: var(--ink-subtle); margin-top: 2px; }
+
+    /* SVG & Animations */
+    svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+    .chart-path {
+      stroke-dasharray: 1800;
+      stroke-dashoffset: 1800;
+      transition: stroke-dashoffset 850ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active .chart-path { stroke-dashoffset: 0; }
+    .hover-col { opacity: 0; transition: opacity 120ms ease; cursor: crosshair; }
+    .hover-col:hover { opacity: 1; }
+    .hover-target { cursor: pointer; transition: opacity 150ms ease, transform 150ms ease; }
+    .hover-target:hover { opacity: 0.86; }
+
+    /* Tooltip */
+    .tooltip {
+      position: fixed; z-index: 100; pointer-events: none;
+      background: rgba(15, 23, 42, 0.96); color: #f8fafc;
+      padding: 8px 12px; border-radius: 10px; font-size: 11.6px; line-height: 1.45;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25); opacity: 0; transform: translateY(4px);
+      transition: opacity 130ms ease, transform 130ms ease; font-variant-numeric: tabular-nums; max-width: 310px;
+    }
+    .tooltip.show { opacity: 1; transform: translateY(0); }
+
+    /* Bottom HUD */
+    .hud {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 42px;
+      background: rgba(248, 250, 252, 0.94); border-top: 1px solid var(--border);
+      padding: 0 28px; display: flex; align-items: center; justify-content: space-between; z-index: 30;
+    }
+    .hud-left { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .progress-track { width: 135px; height: 5px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); border-radius: 999px; transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .hud-dots { display: flex; align-items: center; gap: 7px; }
+    .slide-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: #cbd5e1; cursor: pointer; transition: all 220ms ease; }
+    .slide-dot.active { width: 24px; background: var(--blue); }
+    .hud-controls { display: flex; align-items: center; gap: 8px; }
+    .hud-btn {
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      font-size: 12px; font-weight: 650; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+    }
+    .hud-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .hud-btn.primary { background: var(--blue); color: #ffffff; border-color: var(--blue); }
+    .hud-btn.primary:hover { background: var(--blue-deep); }
+    .kbd-hint { font-size: 11px; color: var(--ink-subtle); margin-right: 4px; }
+    kbd {
+      font-family: inherit; font-size: 10.5px; font-weight: 700; padding: 1px 5px;
+      border-radius: 4px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-muted);
+    }
+
+    @media print {
+      body { background: #ffffff; overflow: visible; }
+      .viewport { display: block; height: auto; width: auto; }
+      .stage { transform: none !important; width: 100%; height: auto; box-shadow: none; border: none; overflow: visible; }
+      .slide { position: relative; opacity: 1 !important; transform: none !important; pointer-events: auto; page-break-after: always; height: 720px; width: 1280px; }
+      .interp-line { opacity: 1 !important; transform: none !important; }
+      .chart-path { stroke-dashoffset: 0 !important; }
+      .hud, .tooltip { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="stage" id="stage">
+      <div class="slides-wrapper" id="slidesWrapper">
+
+        <!-- ==================== SLIDE 1: OUVERTURE ==================== -->
+        <section class="slide active" data-slide="0">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Casablanca-Settat à deux vitesses (2014–2024)</div>
+              <h1 class="slide-title">Santé &amp; AMO : L'offre de soins suit-elle l'explosion démographique ?</h1>
+              <p class="slide-subtitle">Analyse croisée RGPH 2014–2024, infrastructures publiques/privées (MSPS) et généralisation de l'AMO (2012–2024)</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">HCP RGPH 2014–2024 · MSPS 2024 · ACAPS/ANAM</span>
+              <span class="num-pill">01 / 06</span>
+            </div>
+          </header>
+
+          <div class="hero-banner">
+            <div>
+              <div class="hero-kicker">Question centrale · Axe 5 du projet</div>
+              <div class="hero-question">« L'offre de soins (hôpitaux publics, centres de santé, densité médicale) et la couverture médicale (AMO) suivent-elles le rythme de la croissance démographique ? »</div>
+            </div>
+            <div class="hero-meta">
+              <strong>Données officielles consolidées</strong>
+              • 9 préfectures/provinces + 8 délégations de Casablanca<br />
+              • 27 hôpitaux publics · 373 ESSP · 142 cliniques privées<br />
+              • Série AMO 2012–2024 (bénéficiaires, ressources, réserves)
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card c-rose">
+              <div>
+                <div class="kpi-top">
+                  <span class="kpi-title">Population vs Hôpitaux publics</span>
+                  <span class="delta-badge delta-rose">27 hôpitaux figés</span>
+                </div>
+                <div class="kpi-values">
+                  <span class="kpi-old">6,86 M</span>
+                  <span class="kpi-arrow">→</span>
+                  <span class="kpi-new">7,69 M</span>
+                  <span class="kpi-proj">(+12,1 % en 10 ans)</span>
+                </div>
+              </div>
+              <div class="kpi-bars">
+                <div class="mini-bar-row"><span>Nouaceur</span><div class="mini-track"><div class="mini-fill" style="width:100%;background:#e11d48"></div></div><span>+101,5 %</span></div>
+                <div class="mini-bar-row"><span>Médiouna</span><div class="mini-track"><div class="mini-fill" style="width:98.7%;background:#e11d48"></div></div><span>+100,2 %</span></div>
+                <div class="mini-bar-row"><span>Berrechid</span><div class="mini-track"><div class="mini-fill" style="width:31.7%;background:#f59e0b"></div></div><span>+32,2 %</span></div>
+                <div class="mini-bar-row"><span>Casablanca</span><div class="mini-track"><div class="mini-fill" style="width:12%;background:#0d9488"></div></div><span>-4,2 %</span></div>
+              </div>
+              <div class="kpi-note">Parc hospitalier public <strong>inchangé à 27 hôpitaux</strong> de 2022 à 2025 pour <strong>+827 228 habitants</strong> depuis 2014.</div>
+            </div>
+
+            <div class="kpi-card c-amber">
+              <div>
+                <div class="kpi-top">
+                  <span class="kpi-title">Pression soins primaires (ESSP)</span>
+                  <span class="delta-badge delta-amber">×1,7 vs Maroc</span>
+                </div>
+                <div class="kpi-values">
+                  <span class="kpi-new">20 614</span>
+                  <span class="kpi-proj">hab. / ESSP (2024)</span>
+                </div>
+              </div>
+              <div class="kpi-bars">
+                <div class="mini-bar-row"><span>Nouaceur</span><div class="mini-track"><div class="mini-fill" style="width:100%;background:#e11d48"></div></div><span>32 015 hab.</span></div>
+                <div class="mini-bar-row"><span>Casablanca</span><div class="mini-track"><div class="mini-fill" style="width:95.7%;background:#2563eb"></div></div><span>30 648 hab.</span></div>
+                <div class="mini-bar-row"><span>Moy. RCS</span><div class="mini-track"><div class="mini-fill" style="width:64.4%;background:#d97706"></div></div><span>20 614 hab.</span></div>
+                <div class="mini-bar-row"><span>Moy. Maroc</span><div class="mini-track"><div class="mini-fill" style="width:37.5%;background:#64748b"></div></div><span>12 016 hab.</span></div>
+              </div>
+              <div class="kpi-note">La région abrite <strong>20,9 %</strong> des Marocains mais seulement <strong>12,2 %</strong> des ESSP (373 en 2024 ; 377 en 2025).</div>
+            </div>
+
+            <div class="kpi-card c-blue">
+              <div>
+                <div class="kpi-top">
+                  <span class="kpi-title">Couverture médicale (RCS)</span>
+                  <span class="delta-badge delta-blue">+18,8 pts (2017–24)</span>
+                </div>
+                <div class="kpi-values">
+                  <span class="kpi-old">48,6 %</span>
+                  <span class="kpi-arrow">→</span>
+                  <span class="kpi-new">67,4 %</span>
+                  <span class="kpi-proj">(Maroc : 69,8 %)</span>
+                </div>
+              </div>
+              <div class="kpi-bars">
+                <div class="mini-bar-row"><span>RCS 2017</span><div class="mini-track"><div class="mini-fill" style="width:48.6%;background:#94a3b8"></div></div><span>48,6 %</span></div>
+                <div class="mini-bar-row"><span>RCS 2021</span><div class="mini-track"><div class="mini-fill" style="width:60.9%;background:#60a5fa"></div></div><span>60,9 %</span></div>
+                <div class="mini-bar-row"><span>RCS 2024</span><div class="mini-track"><div class="mini-fill" style="width:67.4%;background:#2563eb"></div></div><span>67,4 %</span></div>
+                <div class="mini-bar-row"><span>Maroc 2024</span><div class="mini-track"><div class="mini-fill" style="width:69.8%;background:#0d9488"></div></div><span>69,8 %</span></div>
+              </div>
+              <div class="kpi-note">Malgré <strong>×4,35 bénéficiaires AMO</strong> au Maroc (2012–2024), <strong>32,6 %</strong> des habitants de la RCS restent non couverts.</div>
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Interprétation · Diagnostic d'ouverture</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Décrochage de l'offre publique :</strong> Face à une croissance rapide (<span class="hl-rose">+1,14 %/an</span> vs 0,85 % au Maroc) et au doublement de la périphérie, l'infrastructure publique (27 hôpitaux, 373 ESSP) n'a pas suivi le rythme.</span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Couverture en hausse mais inachevée :</strong> L'AMO progresse fortement (<span class="hl-blue">67,4 %</span> en 2024), mais la région reste en retrait du Maroc (<span class="hl-teal">69,8 %</span>) et exposée aux dépenses directes.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: PARADOXE RÉGIONAL ==================== -->
+        <section class="slide" data-slide="1">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Positionnement national · Benchmark 2024</div>
+              <h1 class="slide-title">Le paradoxe régional : Géant du privé, déficit du public et du paramédical</h1>
+              <p class="slide-subtitle">Comparez le poids de Casablanca-Settat dans le Maroc (repère démographique : 20,9 %) ou ses densités face à la moyenne nationale</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">MSPS Santé en Chiffres 2024 · HCP ODD 2025</span>
+              <span class="num-pill">02 / 06</span>
+            </div>
+          </header>
+
+          <div class="split-layout">
+            <div class="card chart-card">
+              <div>
+                <div class="chart-toolbar">
+                  <div>
+                    <div class="panel-title" id="bmkPanelTitle">Part de Casablanca-Settat dans le total national (%)</div>
+                    <div class="panel-sub" id="bmkPanelSub">Ligne pointillée = poids démographique régional (20,9 % de la population marocaine)</div>
+                  </div>
+                  <div class="pill-bar" id="bmkToggleBar">
+                    <button class="pill-btn active" data-mode="share">Poids dans le Maroc (%)</button>
+                    <button class="pill-btn" data-mode="ratio">Densités RCS vs Maroc</button>
+                  </div>
+                </div>
+                <div class="legend-row" id="bmkLegend" style="margin-top:4px;"></div>
+              </div>
+              <div id="benchmarkChartContainer" style="flex:1;display:flex;align-items:center;"></div>
+            </div>
+
+            <div class="right-col">
+              <div class="stat-trio">
+                <div class="stat-mini">
+                  <div class="stat-mini-label">Lits privés (RCS)</div>
+                  <div class="stat-mini-val hl-teal">37,9 %</div>
+                  <div class="stat-mini-diff" style="color:var(--ink-muted)">7 216 / 19 038 lits</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label">Densité médicale</div>
+                  <div class="stat-mini-val hl-blue">12,40</div>
+                  <div class="stat-mini-diff hl-teal">vs 8,64 / 10k Maroc</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label">Paramédical public</div>
+                  <div class="stat-mini-val hl-rose">7,67</div>
+                  <div class="stat-mini-diff hl-rose">vs 10,87 / 10k Maroc</div>
+                </div>
+              </div>
+
+              <div class="interp-box" data-interp>
+                <div class="interp-top">
+                  <div class="interp-label">Interprétation du paradoxe</div>
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="interp-hint">Appuyez sur Espace ou →</span>
+                    <div class="interp-dots"></div>
+                  </div>
+                </div>
+                <div class="interp-lines">
+                  <div class="interp-line" data-step="1">
+                    <span class="line-num">01</span>
+                    <span><strong>Hypertrophie du privé :</strong> Pour <strong>20,9 %</strong> de la population nationale, la région concentre <span class="hl-teal">37,9 %</span> des lits privés et <span class="hl-teal">35,9 %</span> des médecins privés du Royaume.</span>
+                  </div>
+                  <div class="interp-line" data-step="2">
+                    <span class="line-num">02</span>
+                    <span><strong>Sous-dotation du réseau public :</strong> Elle ne dispose que de <span class="hl-rose">12,2 %</span> des ESSP, <span class="hl-rose">15,3 %</span> des hôpitaux publics et <span class="hl-rose">14,7 %</span> des infirmiers/techniciens publics.</span>
+                  </div>
+                  <div class="interp-line" data-step="3">
+                    <span class="line-num">03</span>
+                    <span><strong>Pression épidémiologique :</strong> Cette tension s'accompagne d'une incidence tuberculose supérieure au Maroc (<span class="hl-amber">106,7</span> vs 89,7 / 100k) et de <strong>12,1 %</strong> de dépenses catastrophiques.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: 9 PROVINCES (BUBBLE QUADRANT) ==================== -->
+        <section class="slide" data-slide="2">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Disparités territoriales · Les 9 préfectures &amp; provinces (2014–2024)</div>
+              <h1 class="slide-title">Croissance démographique vs Offre de soins : Trois zones, trois réalités</h1>
+              <p class="slide-subtitle">Changez d'indicateur vertical et cliquez sur une bulle pour inspecter la fiche complète de chaque province</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">RGPH 2014 &amp; 2024 · Santé en Chiffres 2024</span>
+              <span class="num-pill">03 / 06</span>
+            </div>
+          </header>
+
+          <div class="main-visual-row row-s3">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;min-height:0;">
+              <div>
+                <div class="chart-toolbar" style="margin-bottom:3px;">
+                  <div class="pill-bar" id="provMetricBar">
+                    <button class="pill-btn active" data-metric="densite_medicale_pour_10k">Densité médicale (/10k)</button>
+                    <button class="pill-btn" data-metric="lits_publics_somatiques_pour_10k">Lits pub. somatiques (/10k)</button>
+                    <button class="pill-btn" data-metric="habitants_par_essp_2024">Hab. / ESSP</button>
+                    <button class="pill-btn" data-metric="incidence_tb_pour_100k_2024">Tuberculose (/100k)</button>
+                  </div>
+                  <div class="legend-row" style="gap:8px;font-size:10.6px;">
+                    <span class="legend-item"><span class="swatch" style="border-radius:99px;background:#0d9488"></span>Cœur Métro.</span>
+                    <span class="legend-item"><span class="swatch" style="border-radius:99px;background:#e11d48"></span>Périph. Explosion</span>
+                    <span class="legend-item"><span class="swatch" style="border-radius:99px;background:#7c3aed"></span>Transition</span>
+                    <span class="legend-item"><span class="swatch" style="border-radius:99px;background:#d97706"></span>Rural / Côtier</span>
+                  </div>
+                </div>
+              </div>
+              <div id="provinceBubbleContainer" style="flex:1;display:flex;align-items:center;"></div>
+            </div>
+
+            <div class="fiche-card" id="provinceFicheCard">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Interprétation territoriale (9 provinces)</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Explosion périphérique sous-équipée :</strong> <span class="hl-rose">Nouaceur (+101,5 %)</span> et <span class="hl-rose">Médiouna (+100,2 %)</span> ont doublé en 10 ans mais plafonnent à <strong>0,89</strong> et <strong>1,16</strong> lit public somatique / 10k (0 clinique privée à Médiouna).</span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Cœur métropolitain en repli mais hyper-doté :</strong> Casablanca perd <strong>141 782 habitants (-4,2 %)</strong> tout en concentrant <span class="hl-teal">22,5 médecins / 10k</span> et <strong>76,3 %</strong> des lits privés régionaux.</span>
+              </div>
+              <div class="interp-line" data-step="3">
+                <span class="line-num">03</span>
+                <span><strong>Désert médical au Sud rural :</strong> <span class="hl-amber">Sidi Bennour</span> (80 % rural, 11,7 % de pauvreté multidim.) tombe à <strong>2,72 médecins / 10k</strong> — soit un écart de <strong>×8,3</strong> avec Casablanca.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: ZOOM CASABLANCA (8 DÉLÉGATIONS) ==================== -->
+        <section class="slide" data-slide="3">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Fracture intra-urbaine · Les 8 préfectures d'arrondissements de Casablanca</div>
+              <h1 class="slide-title">Même au cœur de Casablanca, l'offre de soins reste à deux vitesses</h1>
+              <p class="slide-subtitle">Basculez entre médecins, lits hospitaliers (Public vs Privé) et pression ESSP · Survolez pour les indicateurs RGPH 2024</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">MSPS 2024 · Fiches Communales RGPH 2024</span>
+              <span class="num-pill">04 / 06</span>
+            </div>
+          </header>
+
+          <div class="main-visual-row row-s4">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;min-height:0;">
+              <div class="chart-toolbar" style="margin-bottom:2px;">
+                <div class="pill-bar" id="casaMetricBar">
+                  <button class="pill-btn active" data-mode="medecins">Médecins (Public vs Privé)</button>
+                  <button class="pill-btn" data-mode="lits">Lits (Public vs Privé)</button>
+                  <button class="pill-btn" data-mode="essp">Pression ESSP (hab./ESSP)</button>
+                </div>
+                <div class="legend-row" id="casaLegend">
+                  <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>Public</span>
+                  <span class="legend-item"><span class="swatch" style="background:#0d9488"></span>Privé</span>
+                </div>
+              </div>
+              <div id="casaChartContainer" style="flex:1;display:flex;align-items:center;"></div>
+            </div>
+
+            <div class="duel-stack">
+              <div class="duel-card west">
+                <div>
+                  <div class="duel-kicker hl-teal">Pôle Ouest · Centre historique &amp; CHU</div>
+                  <div class="duel-title">Casablanca-Anfa <span style="font-size:12px;font-weight:700;color:var(--ink-muted)">(344 165 hab. · -2,8 %/an)</span></div>
+                </div>
+                <div class="duel-nums">
+                  <div class="duel-box"><div class="duel-box-v hl-teal">116,8</div><div class="duel-box-l">médecins / 10k</div></div>
+                  <div class="duel-box"><div class="duel-box-v hl-blue">69</div><div class="duel-box-l">cliniques privées</div></div>
+                  <div class="duel-box"><div class="duel-box-v">100</div><div class="duel-box-l">cab. radiologie</div></div>
+                </div>
+                <div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Concentre <strong>48,6 %</strong> des cliniques privées et <strong>65,8 %</strong> des cabinets de radiologie de toute la région.</div>
+              </div>
+
+              <div class="duel-card east">
+                <div>
+                  <div class="duel-kicker hl-rose">Pôle Est populaire · Forte charge démographique</div>
+                  <div class="duel-title">Sidi Bernoussi &amp; Ben M'sick <span style="font-size:12px;font-weight:700;color:var(--ink-muted)">(913 614 hab.)</span></div>
+                </div>
+                <div class="duel-nums">
+                  <div class="duel-box"><div class="duel-box-v hl-rose">6,2</div><div class="duel-box-l">méd./10k (Bernoussi)</div></div>
+                  <div class="duel-box"><div class="duel-box-v hl-rose">0</div><div class="duel-box-l">clinique (Ben M'sick)</div></div>
+                  <div class="duel-box"><div class="duel-box-v hl-amber">50 454</div><div class="duel-box-l">hab./ESSP (Bernoussi)</div></div>
+                </div>
+                <div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">À <strong>Sidi Bernoussi</strong> (+1,2 %/an, 706k hab.), seulement <strong>4,3 lits / 10k</strong> ; à <strong>Ben M'sick</strong>, <strong>5,3 %</strong> de handicap et <strong>23,4 %</strong> de chômage.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Interprétation intra-urbaine (Casablanca)</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Hyper-concentration à l'Ouest :</strong> À elle seule, <span class="hl-teal">Casablanca-Anfa</span> (en déclin de -2,8 %/an) cumule <strong>4 021 médecins</strong> (CHU Ibn Rochd + 69 cliniques) et <strong>140,1 lits / 10k hab.</strong></span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Surcharge de l'Est en croissance :</strong> <span class="hl-rose">Sidi Bernoussi</span> (porté par Sidi Moumen à +1,9 %/an) affiche <strong>50 454 hab. par ESSP</strong> et un rapport de densité médicale <strong>19 fois inférieur</strong> à Anfa.</span>
+              </div>
+              <div class="interp-line" data-step="3">
+                <span class="line-num">03</span>
+                <span><strong>Vulnérabilité sociale non compensée :</strong> <span class="hl-amber">Ben M'sick</span> (0 clinique, 5,3 % de handicap) et <span class="hl-amber">Moulay Rachid</span> (2,7 % de pauvreté, 12,4 % d'habitat sommaire) dépendent quasi exclusivement de l'hôpital public.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: AMO & COUVERTURE (2012–2024) ==================== -->
+        <section class="slide" data-slide="4">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Protection sociale · Séries AMO 2012–2024 &amp; Couverture RCS</div>
+              <h1 class="slide-title">Couverture médicale (AMO) : Explosion nationale, retard persistant en RCS</h1>
+              <p class="slide-subtitle">Explorez les 3 vues (Bénéficiaires vs Couverture RCS · Ayants droit par régime · Solidité financière en Mds DH)</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">ACAPS / ANAM 2012–2024 · HCP ODD 2025</span>
+              <span class="num-pill">05 / 06</span>
+            </div>
+          </header>
+
+          <div class="main-visual-row row-s5">
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;min-height:0;">
+              <div class="chart-toolbar" style="margin-bottom:2px;">
+                <div class="pill-bar" id="amoViewBar">
+                  <button class="pill-btn active" data-view="dual">1. Essor AMO vs Couverture RCS</button>
+                  <button class="pill-btn" data-view="regimes">2. Ayants droit par régime</button>
+                  <button class="pill-btn" data-view="finance">3. Cotisations &amp; Réserves (Mds DH)</button>
+                </div>
+                <div class="legend-row" id="amoLegend"></div>
+              </div>
+              <div id="amoChartContainer" style="flex:1;display:flex;align-items:center;"></div>
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Interprétation de la dynamique AMO (2012–2024)</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Bascule historique en 2023–2024 :</strong> Les bénéficiaires AMO au Maroc quadruplent (<span class="hl-blue">6,50 M → 28,29 M</span>) grâce à l'intégration d'<strong>AMO-Tadamon</strong> (7,04 M d'ayants droit) et d'<strong>AMO-TNS</strong> (1,88 M).</span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Solidité financière en hausse :</strong> Les cotisations quadruplent (<span class="hl-teal">8,0 → 31,7 Mds DH</span>) et les réserves totales atteignent <strong>63,3 Mds DH</strong> en 2024 pour soutenir l'élargissement.</span>
+              </div>
+              <div class="interp-line" data-step="3">
+                <span class="line-num">03</span>
+                <span><strong>Un angle mort régional :</strong> À Casablanca-Settat, la couverture progresse (<strong>48,6 % → 67,4 %</strong>, dont 1,1 M+ sur AMO Tadamon), mais <span class="hl-rose">32,6 %</span> restent non couverts (poids de l'informel à 30,4 %) et <strong>12,1 %</strong> subissent des dépenses catastrophiques.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: SYNTHÈSE & CONCLUSION ==================== -->
+        <section class="slide" data-slide="5">
+          <header class="slide-header">
+            <div class="header-left">
+              <div class="eyebrow"><span class="eyebrow-dot"></span>Synthèse · Réponse à la problématique (Axe 5)</div>
+              <h1 class="slide-title">Conclusion : L'offre de soins et l'AMO suivent-elles la croissance ?</h1>
+              <p class="slide-subtitle">Bilan structuré reliant explosion démographique, disparités public/privé et généralisation de la protection sociale</p>
+            </div>
+            <div class="header-right">
+              <span class="source-pill">Synthèse Q5 · HCP &amp; MSPS 2014–2025</span>
+              <span class="num-pill">06 / 06</span>
+            </div>
+          </header>
+
+          <div class="main-visual-row row-s6">
+            <div class="driver-stack">
+              <div class="driver-card d-pyr">
+                <div>
+                  <div class="driver-tag hl-rose">Constat 1 · Pression Démographique</div>
+                  <div style="font-size:14.8px;font-weight:750;color:var(--ink);">Déplacement vers la périphérie</div>
+                  <div style="font-size:11.8px;color:var(--ink-muted);margin-top:2px;">+827k habitants en 10 ans, concentrés hors du centre historique.</div>
+                </div>
+                <div class="driver-metrics">
+                  <span class="chip">Nouaceur : +101,5 %</span>
+                  <span class="chip">Médiouna : +100,2 %</span>
+                  <span class="chip">Casa : -4,2 %</span>
+                </div>
+              </div>
+
+              <div class="driver-card d-men">
+                <div>
+                  <div class="driver-tag hl-blue">Constat 2 · Réforme AMO (2022–24)</div>
+                  <div style="font-size:14.8px;font-weight:750;color:var(--ink);">Demande solvable en forte hausse</div>
+                  <div style="font-size:11.8px;color:var(--ink-muted);margin-top:2px;">L'élargissement de l'AMO accroît mécaniquement le recours aux soins.</div>
+                </div>
+                <div class="driver-metrics">
+                  <span class="chip">AMO Maroc : 28,3 M</span>
+                  <span class="chip">RCS couverts : 67,4 %</span>
+                  <span class="chip">Réserves : 63,3 Mds DH</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 44 330" style="width:44px;height:330px;">
+                <defs>
+                  <marker id="arrowSlate" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#64748b" />
+                  </marker>
+                </defs>
+                <path d="M 4 85 C 24 85, 20 55, 38 55" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowSlate)" />
+                <path d="M 4 85 C 24 85, 20 165, 38 165" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowSlate)" />
+                <path d="M 4 245 C 24 245, 20 165, 38 165" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowSlate)" />
+                <path d="M 4 245 C 24 245, 20 275, 38 275" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrowSlate)" />
+              </svg>
+            </div>
+
+            <div class="impact-stack">
+              <div class="impact-card">
+                <div>
+                  <div class="impact-title">1. Offre publique &amp; périphérie : NON, elle décroche</div>
+                  <div class="impact-desc"><strong>27 hôpitaux publics figés</strong> (2022–2025), <strong>20 614 hab./ESSP</strong> et un déficit paramédical (<strong>7,67</strong> vs 10,87/10k). Les zones qui doublent (<strong>Nouaceur, Médiouna</strong>) tombent autour d'<strong>1 lit public somatique / 10k</strong>.</div>
+                </div>
+                <div class="impact-stat">
+                  <div class="impact-stat-big hl-rose">0,89 lit</div>
+                  <div class="impact-stat-sub">pub. som. / 10k (Nouaceur)</div>
+                </div>
+              </div>
+
+              <div class="impact-card imp-amber">
+                <div>
+                  <div class="impact-title">2. Offre privée : Hyper-concentrée, elle creuse la fracture</div>
+                  <div class="impact-desc">Le privé tire la densité régionale (<strong>37,9 %</strong> des lits privés du Maroc), mais <strong>Casablanca-Anfa</strong> capte 69 cliniques alors que <strong>Médiouna, Benslimane et Ben M'sick</strong> n'en comptent <strong>aucune</strong>.</div>
+                </div>
+                <div class="impact-stat">
+                  <div class="impact-stat-big hl-amber">×8,3 à ×19</div>
+                  <div class="impact-stat-sub">écarts densité médicale</div>
+                </div>
+              </div>
+
+              <div class="impact-card imp-blue">
+                <div>
+                  <div class="impact-title">3. Couverture AMO : OUI sur l'élan, mais encore incomplète</div>
+                  <div class="impact-desc">Progrès net (<strong>48,6 % → 67,4 %</strong>), mais la RCS reste sous la moyenne nationale (<strong>69,8 %</strong>) avec <strong>32,6 %</strong> hors couverture et <strong>12,1 %</strong> de ménages en dépenses de santé catastrophiques.</div>
+                </div>
+                <div class="impact-stat">
+                  <div class="impact-stat-big hl-blue">67,4 %</div>
+                  <div class="impact-stat-sub">vs 69,8 % Maroc (2024)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="interp-box" data-interp>
+            <div class="interp-top">
+              <div class="interp-label">Conclusion à retenir · Priorités territoriales</div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="interp-hint">Appuyez sur Espace ou →</span>
+                <div class="interp-dots"></div>
+              </div>
+            </div>
+            <div class="interp-lines">
+              <div class="interp-line" data-step="1">
+                <span class="line-num">01</span>
+                <span><strong>Rattraper la couronne périurbaine :</strong> Construire des capacités hospitalières somatiques et des ESSP à <span class="hl-rose">Nouaceur, Médiouna, Berrechid</span> et dans l'Est casablancais (<strong>Sidi Bernoussi</strong>).</span>
+              </div>
+              <div class="interp-line" data-step="2">
+                <span class="line-num">02</span>
+                <span><strong>Désenclaver le Sud &amp; renforcer le paramédical :</strong> Combler le déficit en infirmiers (<span class="hl-amber">7,67 vs 10,87/10k</span>) et les déserts médicaux de <strong>Sidi Bennour</strong> et <strong>Settat</strong>.</span>
+              </div>
+              <div class="interp-line" data-step="3">
+                <span class="line-num">03</span>
+                <span><strong>Aligner offre et solvabilisation AMO :</strong> Généraliser les <span class="hl-blue">32,6 % restants</span> (secteur informel) n'aura plein effet que si l'offre de soins publique de proximité suit la demande.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="hud">
+        <div class="hud-left">
+          <span id="hudSlideStatus">Slide 1 / 6</span>
+          <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:16.6%"></div></div>
+          <span id="hudStepStatus" style="color:var(--ink-subtle);font-weight:500;">Interprétation 0 / 2</span>
+        </div>
+
+        <div class="hud-dots" id="hudDots"></div>
+
+        <div class="hud-controls">
+          <span class="kbd-hint"><kbd>Espace</kbd> / <kbd>→</kbd> avancer · <kbd>←</kbd> reculer · <kbd>F</kbd> plein écran</span>
+          <button class="hud-btn" id="btnPrev" title="Précédent (Flèche gauche)">← Préc.</button>
+          <button class="hud-btn primary" id="btnNext" title="Suivant (Espace ou Flèche droite)">Suivant →</button>
+          <button class="hud-btn" id="btnFs" title="Plein écran (F)">⛶</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script src="../../data/sante.js"></script><script>
+    // =========================================================================
+    // 1. VERIFIED EMBEDDED DATASETS (Directly from our 4 cleaned CSVs)
+    // =========================================================================
+    
+    
+    
+    
+
+    
+
+    const fmt = (n, d = 1) => {
+      if (n === null || n === undefined || Number.isNaN(n)) return "—";
+      const parts = Number(n).toFixed(d).split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+      return parts.length > 1 ? parts.join(",") : parts[0];
+    };
+    const fmtInt = (n) => fmt(Math.round(n), 0);
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    function svgEl(tag, attrs = {}, textContent = null) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+      if (textContent !== null) el.textContent = textContent;
+      return el;
+    }
+
+    const tooltip = document.getElementById("tooltip");
+    function attachTooltip(el, htmlFn) {
+      el.classList.add("hover-target");
+      el.addEventListener("mouseenter", (e) => {
+        tooltip.innerHTML = htmlFn();
+        tooltip.classList.add("show");
+        moveTooltip(e);
+      });
+      el.addEventListener("mousemove", moveTooltip);
+      el.addEventListener("mouseleave", () => tooltip.classList.remove("show"));
+    }
+    function moveTooltip(e) {
+      const pad = 14;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + 300 > window.innerWidth) x = e.clientX - 300;
+      if (y + 150 > window.innerHeight) y = e.clientY - 140;
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    }
+
+    // =========================================================================
+    // 2. SLIDE 2: REGIONAL PARADOX BENCHMARK CHART
+    // =========================================================================
+    let bmkMode = "share";
+
+    function initBenchmarkSlide() {
+      document.querySelectorAll("#bmkToggleBar .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.blur();
+          bmkMode = btn.dataset.mode;
+          document.querySelectorAll("#bmkToggleBar .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderBenchmarkChart();
+        });
+      });
+      renderBenchmarkChart();
+    }
+
+    function renderBenchmarkChart() {
+      const container = document.getElementById("benchmarkChartContainer");
+      const legend = document.getElementById("bmkLegend");
+      const titleEl = document.getElementById("bmkPanelTitle");
+      const subEl = document.getElementById("bmkPanelSub");
+      container.innerHTML = "";
+
+      const W = 665, H = 420;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "max-height:412px;" });
+
+      if (bmkMode === "share") {
+        titleEl.textContent = "Part de Casablanca-Settat dans le total national (%, 2024)";
+        subEl.textContent = "Ligne pointillée = poids démographique régional (20,9 % de la population marocaine)";
+        legend.innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:#0d9488"></span>Sur-représenté (&gt; 20,9 % — Privé / Méd.)</span>
+          <span class="legend-item"><span class="swatch" style="background:#e11d48"></span>Sous-doté (&lt; 20,9 % — Réseau public)</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#0f172a"></span>Repère population (20,9 %)</span>
+        `;
+
+        const items = [
+          { label: "Lits en cliniques privées", val: 37.9, rcs: "7 216", mar: "19 038", type: "sur" },
+          { label: "Cliniques privées", val: 31.3, rcs: "142", mar: "453", type: "sur" },
+          { label: "Médecins totaux (pub.+priv.)", val: 30.0, rcs: "9 532", mar: "31 810", type: "sur" },
+          { label: "Cas de tuberculose (2024)", val: 24.8, rcs: "8 202", mar: "33 036", type: "warn" },
+          { label: "Population légale (RGPH 2024)", val: 20.9, rcs: "7,69 M", mar: "36,83 M", type: "ref" },
+          { label: "Lits hospitaliers publics", val: 18.3, rcs: "4 175", mar: "22 873", type: "sub" },
+          { label: "Hôpitaux publics", val: 15.3, rcs: "27", mar: "177", type: "sub" },
+          { label: "Infirmiers & tech. publics", val: 14.7, rcs: "5 898", mar: "40 046", type: "sub" },
+          { label: "Centres de santé (ESSP)", val: 12.2, rcs: "373", mar: "3 065", type: "sub" }
+        ];
+
+        const padL = 215, padR = 62, padT = 20, rowStep = 41;
+        const cw = W - padL - padR;
+        const maxV = 42;
+        const xOf = (v) => padL + (v / maxV) * cw;
+
+        [0, 10, 20, 30, 40].forEach((t) => {
+          const x = xOf(t);
+          svg.appendChild(svgEl("line", { x1: x, y1: padT - 4, x2: x, y2: padT + items.length * rowStep - 6, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+          svg.appendChild(svgEl("text", { x, y: padT + items.length * rowStep + 10, "text-anchor": "middle", "font-size": 10.5, fill: "#64748b", "font-weight": 600 }, t + " %"));
+        });
+
+        items.forEach((it, idx) => {
+          const y = padT + idx * rowStep + 14;
+          const bw = (it.val / maxV) * cw;
+          const col = it.type === "sur" ? "#0d9488" : it.type === "warn" ? "#d97706" : it.type === "ref" ? "#2563eb" : "#e11d48";
+          if (it.type === "ref") {
+            svg.appendChild(svgEl("rect", { x: 4, y: y - 16, width: W - 8, height: 34, rx: 8, fill: "#eff6ff" }));
+          }
+          svg.appendChild(svgEl("text", {
+            x: padL - 10, y: y + 4, "text-anchor": "end", "font-size": 12.2,
+            "font-weight": it.type === "ref" ? 800 : 650, fill: it.type === "ref" ? "#1d4ed8" : "#1e293b"
+          }, it.label));
+
+          svg.appendChild(svgEl("rect", { x: padL, y: y - 9, width: cw, height: 19, rx: 5, fill: "#f1f5f9" }));
+          const rect = svgEl("rect", { x: padL, y: y - 9, width: bw, height: 19, rx: 5, fill: col, opacity: 0.92 });
+          svg.appendChild(rect);
+
+          svg.appendChild(svgEl("text", { x: padL + bw + 8, y: y + 4.5, "font-size": 12.2, "font-weight": 800, fill: col }, fmt(it.val, 1) + " %"));
+
+          const hit = svgEl("rect", { x: 4, y: y - 15, width: W - 8, height: 32, fill: "transparent" });
+          attachTooltip(hit, () => {
+            const ecart = it.val - 20.9;
+            const sign = ecart >= 0 ? "+" : "";
+            return `
+              <div style="font-weight:750;margin-bottom:3px;">${it.label}</div>
+              <div>Casablanca-Settat : <strong>${it.rcs}</strong> · Maroc : <strong>${it.mar}</strong></div>
+              <div>Poids régional : <strong>${fmt(it.val, 1)} %</strong> (${sign}${fmt(ecart, 1)} pts vs poids pop.)</div>
+            `;
+          });
+          svg.appendChild(hit);
+        });
+
+        // Vertical reference line at 20.9%
+        const xRef = xOf(20.9);
+        svg.appendChild(svgEl("line", { x1: xRef, y1: padT - 10, x2: xRef, y2: padT + items.length * rowStep - 4, stroke: "#0f172a", "stroke-width": 2, "stroke-dasharray": "5 3" }));
+        svg.appendChild(svgEl("rect", { x: xRef - 56, y: 0, width: 112, height: 18, rx: 5, fill: "#0f172a" }));
+        svg.appendChild(svgEl("text", { x: xRef, y: 12.5, "text-anchor": "middle", "font-size": 10.2, "font-weight": 800, fill: "#ffffff" }, "Pop. RCS : 20,9 %"));
+
+      } else {
+        titleEl.textContent = "Indicateurs clés normalisés : Casablanca-Settat vs Maroc (2024)";
+        subEl.textContent = "Chaque barre est normalisée par rapport au maximum du couple (survolez pour le détail)";
+        legend.innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>Casablanca-Settat</span>
+          <span class="legend-item"><span class="swatch" style="background:#94a3b8"></span>Moyenne Maroc</span>
+        `;
+
+        const rows = [
+          { label: "Densité médicale (/10k hab.)", rcs: 12.40, mar: 8.64, u: "méd./10k", good: true },
+          { label: "Paramédical public (/10k hab.)", rcs: 7.67, mar: 10.87, u: "inf./10k", good: false },
+          { label: "Lits hospitaliers publics (/10k)", rcs: 5.43, mar: 6.21, u: "lits/10k", good: false },
+          { label: "Habitants par ESSP", rcs: 20614, mar: 12016, u: "hab./ESSP", good: false, isInt: true },
+          { label: "Couverture médicale (%)", rcs: 67.4, mar: 69.8, u: "%", good: false },
+          { label: "Dépenses santé >10 % budget (%)", rcs: 12.1, mar: 11.3, u: "%", good: false },
+          { label: "Incidence tuberculose (/100k)", rcs: 106.7, mar: 89.7, u: "cas/100k", good: false }
+        ];
+
+        const padL = 220, padR = 95, padT = 16, rowStep = 55;
+        const cw = W - padL - padR;
+
+        rows.forEach((r, idx) => {
+          const y = padT + idx * rowStep + 12;
+          const m = Math.max(r.rcs, r.mar) * 1.05;
+          const wRcs = (r.rcs / m) * cw;
+          const wMar = (r.mar / m) * cw;
+          const rcsCol = r.good ? "#0d9488" : "#e11d48";
+
+          svg.appendChild(svgEl("text", { x: padL - 10, y: y + 11, "text-anchor": "end", "font-size": 12, "font-weight": 700, fill: "#1e293b" }, r.label));
+
+          // RCS bar
+          svg.appendChild(svgEl("rect", { x: padL, y: y - 4, width: wRcs, height: 14, rx: 4, fill: rcsCol }));
+          svg.appendChild(svgEl("text", { x: padL + wRcs + 7, y: y + 7, "font-size": 11.4, "font-weight": 800, fill: rcsCol }, (r.isInt ? fmtInt(r.rcs) : fmt(r.rcs, r.rcs < 15 ? 2 : 1)) + " " + r.u));
+
+          // Maroc bar
+          svg.appendChild(svgEl("rect", { x: padL, y: y + 13, width: wMar, height: 12, rx: 4, fill: "#94a3b8" }));
+          svg.appendChild(svgEl("text", { x: padL + wMar + 7, y: y + 23, "font-size": 10.8, "font-weight": 700, fill: "#64748b" }, (r.isInt ? fmtInt(r.mar) : fmt(r.mar, r.mar < 15 ? 2 : 1)) + " (Maroc)"));
+
+          const hit = svgEl("rect", { x: 4, y: y - 8, width: W - 8, height: 42, fill: "transparent" });
+          attachTooltip(hit, () => `
+            <div style="font-weight:750;margin-bottom:3px;">${r.label}</div>
+            <div>Casablanca-Settat : <strong>${r.isInt ? fmtInt(r.rcs) : fmt(r.rcs, 2)} ${r.u}</strong></div>
+            <div>Maroc : <strong>${r.isInt ? fmtInt(r.mar) : fmt(r.mar, 2)} ${r.u}</strong></div>
+          `);
+          svg.appendChild(hit);
+        });
+      }
+
+      container.appendChild(svg);
+    }
+
+    // =========================================================================
+    // 3. SLIDE 3: 9 PROVINCES BUBBLE QUADRANT + CLICKABLE FICHE
+    // =========================================================================
+    let provMetric = "densite_medicale_pour_10k";
+    let selectedProv = "Nouaceur";
+
+    const PROV_METRIC_META = {
+      densite_medicale_pour_10k: {
+        label: "Densité médicale totale (médecins / 10 000 hab.)",
+        unit: "méd./10k", dec: 2, refMaroc: 8.64, refLabel: "Moy. Maroc (8,64)", maxY: 25, ticks: [0, 5, 10, 15, 20, 25]
+      },
+      lits_publics_somatiques_pour_10k: {
+        label: "Lits publics somatiques / 10 000 hab. (hors psy.)",
+        unit: "lits/10k", dec: 2, refMaroc: 6.21, refLabel: "Moy. Maroc (6,21)", maxY: 10, ticks: [0, 2, 4, 6, 8, 10]
+      },
+      habitants_par_essp_2024: {
+        label: "Pression sur les centres de santé (habitants / ESSP)",
+        unit: "hab./ESSP", dec: 0, refMaroc: 12016, refLabel: "Moy. Maroc (12 016)", maxY: 36000, ticks: [0, 10000, 20000, 30000]
+      },
+      incidence_tb_pour_100k_2024: {
+        label: "Incidence tuberculose 2024 (cas / 100 000 hab.)",
+        unit: "cas/100k", dec: 1, refMaroc: 89.7, refLabel: "Moy. Maroc (89,7)", maxY: 140, ticks: [40, 60, 80, 100, 120, 140], minY: 40
+      }
+    };
+
+    function initProvinceSlide() {
+      document.querySelectorAll("#provMetricBar .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.blur();
+          provMetric = btn.dataset.metric;
+          document.querySelectorAll("#provMetricBar .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderProvinceBubble();
+        });
+      });
+      renderProvinceBubble();
+      renderProvinceFiche(selectedProv);
+    }
+
+    function renderProvinceBubble() {
+      const container = document.getElementById("provinceBubbleContainer");
+      container.innerHTML = "";
+      const meta = PROV_METRIC_META[provMetric];
+
+      const W = 745, H = 292;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "max-height:286px;" });
+      const padL = 58, padR = 24, padT = 18, padB = 34;
+      const cw = W - padL - padR, ch = H - padT - padB;
+
+      const minX = -12, maxX = 115;
+      const minY = meta.minY || 0, maxY = meta.maxY;
+      const xOf = (v) => padL + ((v - minX) / (maxX - minX)) * cw;
+      const yOf = (v) => padT + ((maxY - v) / (maxY - minY)) * ch;
+
+      // Subtle danger zone highlight (high growth > 25%)
+      svg.appendChild(svgEl("rect", {
+        x: xOf(25), y: padT, width: xOf(maxX) - xOf(25), height: ch,
+        fill: "rgba(225, 29, 72, 0.04)", rx: 4
+      }));
+      svg.appendChild(svgEl("text", { x: xOf(70), y: padT + 13, "text-anchor": "middle", "font-size": 9.8, "font-weight": 750, fill: "#be123c", opacity: 0.75 }, "Zone d'explosion démographique (+25 % à +102 %)"));
+
+      // Grid Y
+      meta.ticks.forEach((t) => {
+        const y = yOf(t);
+        svg.appendChild(svgEl("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+        svg.appendChild(svgEl("text", { x: padL - 7, y: y + 3.5, "text-anchor": "end", "font-size": 10.2, fill: "#64748b", "font-weight": 600 }, meta.dec === 0 ? fmtInt(t) : fmt(t, 0)));
+      });
+
+      // Grid X
+      [0, 20, 40, 60, 80, 100].forEach((t) => {
+        const x = xOf(t);
+        svg.appendChild(svgEl("line", { x1: x, y1: padT, x2: x, y2: padT + ch, stroke: t === 0 ? "#cbd5e1" : "#e2e8f0", "stroke-dasharray": t === 0 ? "none" : "3 3" }));
+        svg.appendChild(svgEl("text", { x, y: padT + ch + 15, "text-anchor": "middle", "font-size": 10.2, fill: "#64748b", "font-weight": 600 }, (t > 0 ? "+" : "") + t + "%"));
+      });
+
+      // Axis labels
+      svg.appendChild(svgEl("text", { x: padL + cw / 2, y: H - 2, "text-anchor": "middle", "font-size": 10.5, "font-weight": 700, fill: "#475569" }, "Croissance démographique 2014–2024 (%) — RGPH HCP"));
+      svg.appendChild(svgEl("text", {
+        x: 13, y: padT + ch / 2, "text-anchor": "middle", "font-size": 10.2, "font-weight": 700, fill: "#475569",
+        transform: `rotate(-90 13 ${padT + ch / 2})`
+      }, meta.label));
+
+      // Reference lines: Maroc Y and Regional Growth X (+12.1%)
+      const yRef = yOf(meta.refMaroc);
+      svg.appendChild(svgEl("line", { x1: padL, y1: yRef, x2: W - padR, y2: yRef, stroke: "#2563eb", "stroke-width": 1.4, "stroke-dasharray": "5 3", opacity: 0.75 }));
+      svg.appendChild(svgEl("text", { x: W - padR - 4, y: yRef - 4, "text-anchor": "end", "font-size": 9.8, "font-weight": 750, fill: "#1d4ed8" }, meta.refLabel));
+
+      const xReg = xOf(12.1);
+      svg.appendChild(svgEl("line", { x1: xReg, y1: padT, x2: xReg, y2: padT + ch, stroke: "#64748b", "stroke-width": 1.2, "stroke-dasharray": "4 3", opacity: 0.65 }));
+      svg.appendChild(svgEl("text", { x: xReg + 4, y: padT + ch - 4, "font-size": 9.3, "font-weight": 700, fill: "#64748b" }, "RCS +12,1%"));
+
+      // Metric-aware label offsets so zero province names ever overlap across all 4 views
+      const offsetsByMetric = {
+        densite_medicale_pour_10k: {
+          "Casablanca":   { dx: 29, dy: 4, anchor: "start" },
+          "Mohammadia":   { dx: 14, dy: -8, anchor: "start" },
+          "El Jadida":    { dx: 16, dy: -9, anchor: "start" },
+          "Benslimane":   { dx: 0, dy: -14, anchor: "middle" },
+          "Berrechid":    { dx: 15, dy: 10, anchor: "start" },
+          "Settat":       { dx: -14, dy: -11, anchor: "end" },
+          "Nouaceur":     { dx: -15, dy: -12, anchor: "end" },
+          "Médiouna":     { dx: -14, dy: 16, anchor: "end" },
+          "Sidi Bennour": { dx: 13, dy: 13, anchor: "start" }
+        },
+        lits_publics_somatiques_pour_10k: {
+          "Casablanca":   { dx: 29, dy: 4, anchor: "start" },
+          "Settat":       { dx: -15, dy: -6, anchor: "end" },
+          "El Jadida":    { dx: 17, dy: 4, anchor: "start" },
+          "Mohammadia":   { dx: 14, dy: -4, anchor: "start" },
+          "Sidi Bennour": { dx: -13, dy: 12, anchor: "end" },
+          "Benslimane":   { dx: 11, dy: -9, anchor: "start" },
+          "Berrechid":    { dx: 15, dy: 12, anchor: "start" },
+          "Médiouna":     { dx: -13, dy: -13, anchor: "end" },
+          "Nouaceur":     { dx: -15, dy: 16, anchor: "end" }
+        },
+        habitants_par_essp_2024: {
+          "Casablanca":   { dx: 29, dy: 4, anchor: "start" },
+          "Nouaceur":     { dx: -16, dy: -6, anchor: "end" },
+          "Mohammadia":   { dx: 14, dy: -6, anchor: "start" },
+          "Médiouna":     { dx: -13, dy: 12, anchor: "end" },
+          "El Jadida":    { dx: 17, dy: 4, anchor: "start" },
+          "Berrechid":    { dx: 15, dy: 4, anchor: "start" },
+          "Sidi Bennour": { dx: 13, dy: 4, anchor: "start" },
+          "Benslimane":   { dx: 12, dy: 6, anchor: "start" },
+          "Settat":       { dx: 14, dy: 4, anchor: "start" }
+        },
+        incidence_tb_pour_100k_2024: {
+          "Casablanca":   { dx: 29, dy: 4, anchor: "start" },
+          "Mohammadia":   { dx: 14, dy: 4, anchor: "start" },
+          "Médiouna":     { dx: -13, dy: -10, anchor: "end" },
+          "Nouaceur":     { dx: -15, dy: 14, anchor: "end" },
+          "El Jadida":    { dx: -17, dy: -10, anchor: "end" },
+          "Berrechid":    { dx: 15, dy: 4, anchor: "start" },
+          "Settat":       { dx: -14, dy: -8, anchor: "end" },
+          "Benslimane":   { dx: 12, dy: 12, anchor: "start" },
+          "Sidi Bennour": { dx: 13, dy: 12, anchor: "start" }
+        }
+      };
+      const labelOffsets = offsetsByMetric[provMetric] || offsetsByMetric.densite_medicale_pour_10k;
+
+      // Draw largest bubbles first so smaller bubbles remain clickable
+      const sorted = [...PROVINCES].sort((a, b) => b.pop_2024 - a.pop_2024);
+      sorted.forEach((p) => {
+        const cx = xOf(p.croissance_pop_10ans_pct);
+        const cy = yOf(p[provMetric]);
+        const r = Math.max(8, Math.sqrt(p.pop_2024 / 1000000) * 14.5);
+        const col = ZONE_COLORS[p.zone_profil] || "#2563eb";
+        const isSel = p.province === selectedProv;
+
+        const g = svgEl("g", { class: "hover-target" });
+        if (isSel) {
+          g.appendChild(svgEl("circle", { cx, cy, r: r + 5, fill: "none", stroke: "#0f172a", "stroke-width": 2.2, "stroke-dasharray": "4 2" }));
+        }
+        g.appendChild(svgEl("circle", { cx, cy, r, fill: col, opacity: isSel ? 0.95 : 0.78, stroke: "#ffffff", "stroke-width": 2 }));
+
+        const off = labelOffsets[p.province] || { dx: 0, dy: -(r + 5), anchor: "middle" };
+        g.appendChild(svgEl("text", {
+          x: cx + off.dx, y: cy + off.dy,
+          "text-anchor": off.anchor, "font-size": isSel ? 11.4 : 10.6,
+          "font-weight": isSel ? 800 : 700, fill: "#0f172a"
+        }, p.province));
+
+        g.addEventListener("click", () => {
+          selectedProv = p.province;
+          renderProvinceBubble();
+          renderProvinceFiche(selectedProv);
+        });
+
+        attachTooltip(g, () => `
+          <div style="font-weight:750;margin-bottom:3px;">${p.province} · ${p.zone_profil}</div>
+          <div>Pop. 2024 : <strong>${fmtInt(p.pop_2024)}</strong> (${p.croissance_pop_10ans_pct >= 0 ? "+" : ""}${fmt(p.croissance_pop_10ans_pct, 1)} % en 10 ans)</div>
+          <div>Densité médicale : <strong>${fmt(p.densite_medicale_pour_10k, 2)}</strong> / 10k · Lits pub. som. : <strong>${fmt(p.lits_publics_somatiques_pour_10k, 2)}</strong> / 10k</div>
+          <div>Hab. / ESSP : <strong>${fmtInt(p.habitants_par_essp_2024)}</strong> · Cliniques privées : <strong>${p.cliniques_privees_2024}</strong></div>
+          <div style="color:#93c5fd;margin-top:2px;">Cliquez pour ouvrir la fiche à droite</div>
+        `);
+        svg.appendChild(g);
+      });
+
+      container.appendChild(svg);
+    }
+
+    function renderProvinceFiche(provName) {
+      const p = PROVINCES.find((x) => x.province === provName) || PROVINCES[0];
+      const col = ZONE_COLORS[p.zone_profil] || "#2563eb";
+      const box = document.getElementById("provinceFicheCard");
+
+      const alerts = [];
+      if (p.cliniques_privees_2024 === 0) alerts.push(`<span class="alert-chip alert-rose">0 clinique privée</span>`);
+      if (p.cabinets_radiologie_prives_2024 === 0) alerts.push(`<span class="alert-chip alert-amber">0 radiologie privée</span>`);
+      if (p.lits_publics_somatiques_pour_10k < 1.5) alerts.push(`<span class="alert-chip alert-rose">Tension lits publics (&lt;1,5/10k)</span>`);
+      if (p.province === "Casablanca") alerts.push(`<span class="alert-chip alert-teal">76,3 % des lits privés RCS</span>`);
+      if (alerts.length === 0) alerts.push(`<span class="alert-chip alert-teal">${p.cliniques_privees_2024} cliniques · ${p.cabinets_radiologie_prives_2024} cab. radio</span>`);
+
+      const gSign = p.croissance_pop_10ans_pct >= 0 ? "+" : "";
+      const vSign = p.variation_pop_2014_2024 >= 0 ? "+" : "";
+
+      box.innerHTML = `
+        <div>
+          <div class="fiche-header">
+            <div>
+              <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-subtle);">Fiche Province (cliquez une bulle)</div>
+              <div class="fiche-name">${p.province}</div>
+            </div>
+            <span class="zone-badge" style="background:${col}18;color:${col};border:1px solid ${col}44;">${p.zone_profil}</span>
+          </div>
+
+          <div class="fiche-grid">
+            <div class="fiche-metric">
+              <div class="fiche-metric-lbl">Population 2024</div>
+              <div class="fiche-metric-val">${fmtInt(p.pop_2024)}</div>
+              <div class="fiche-metric-sub" style="color:${p.croissance_pop_10ans_pct > 25 ? '#e11d48' : '#0f766e'}">${gSign}${fmt(p.croissance_pop_10ans_pct, 1)} % (${vSign}${fmtInt(p.variation_pop_2014_2024)})</div>
+            </div>
+            <div class="fiche-metric">
+              <div class="fiche-metric-lbl">Densité médicale</div>
+              <div class="fiche-metric-val">${fmt(p.densite_medicale_pour_10k, 2)} <span style="font-size:10.5px;font-weight:600;color:var(--ink-subtle)">/10k</span></div>
+              <div class="fiche-metric-sub">${fmtInt(p.medecins_publics_2024)} pub. + ${fmtInt(p.medecins_prives_2024)} priv.</div>
+            </div>
+            <div class="fiche-metric">
+              <div class="fiche-metric-lbl">Lits pub. somatiques</div>
+              <div class="fiche-metric-val">${fmt(p.lits_publics_somatiques_pour_10k, 2)} <span style="font-size:10.5px;font-weight:600;color:var(--ink-subtle)">/10k</span></div>
+              <div class="fiche-metric-sub">${fmtInt(p.lits_publics_somatiques_2024)} lits (${p.hopitaux_publics_2022_2025} hôp.)</div>
+            </div>
+            <div class="fiche-metric">
+              <div class="fiche-metric-lbl">Pression ESSP</div>
+              <div class="fiche-metric-val">${fmtInt(p.habitants_par_essp_2024)}</div>
+              <div class="fiche-metric-sub">${p.essp_2024} ESSP (${p.essp_rural_2024} rur.)</div>
+            </div>
+          </div>
+
+          <div class="split-bar-wrap">
+            <div class="split-bar-lbl">
+              <span>Part médecins : Public ${fmt(100 - p.part_medecins_prives_pct, 1)} %</span>
+              <span style="color:#0f766e">Privé ${fmt(p.part_medecins_prives_pct, 1)} %</span>
+            </div>
+            <div class="split-bar">
+              <div style="width:${100 - p.part_medecins_prives_pct}%;background:#2563eb;"></div>
+              <div style="width:${p.part_medecins_prives_pct}%;background:#0d9488;"></div>
+            </div>
+          </div>
+          <div class="alert-row">${alerts.join("")}</div>
+        </div>
+
+        <div style="background:#ffffff;border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:11px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:var(--ink-muted);font-weight:650;">Charge chronique ESSP :</span>
+          <span class="tabular" style="font-weight:800;color:var(--ink);">${fmtInt(p.diabetiques_pec_essp_2024)} diab. · ${fmtInt(p.hypertendus_pec_essp_2024)} HTA</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. SLIDE 4: INTRA-CASABLANCA 8 DELEGATIONS STACKED BARS
+    // =========================================================================
+    let casaMode = "medecins";
+
+    function initCasaSlide() {
+      document.querySelectorAll("#casaMetricBar .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.blur();
+          casaMode = btn.dataset.mode;
+          document.querySelectorAll("#casaMetricBar .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderCasaChart();
+        });
+      });
+      renderCasaChart();
+    }
+
+    function renderCasaChart() {
+      const container = document.getElementById("casaChartContainer");
+      const legend = document.getElementById("casaLegend");
+      container.innerHTML = "";
+
+      const W = 720, H = 290;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "max-height:282px;" });
+      const padL = 178, padR = 118, padT = 14, rowStep = 33;
+      const cw = W - padL - padR;
+
+      let rows = [];
+      let maxVal = 1;
+      if (casaMode === "medecins") {
+        legend.innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>Public</span>
+          <span class="legend-item"><span class="swatch" style="background:#0d9488"></span>Privé</span>
+        `;
+        rows = [...CASA_DELS].sort((a, b) => b.medecins_totaux_2024 - a.medecins_totaux_2024);
+        maxVal = 4200;
+      } else if (casaMode === "lits") {
+        legend.innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>Lits publics</span>
+          <span class="legend-item"><span class="swatch" style="background:#0d9488"></span>Lits privés</span>
+        `;
+        rows = [...CASA_DELS].sort((a, b) => b.lits_totaux_2024 - a.lits_totaux_2024);
+        maxVal = 5000;
+      } else {
+        legend.innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:#e11d48"></span>Surcharge (&gt;35k hab./ESSP)</span>
+          <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>Modéré</span>
+        `;
+        rows = [...CASA_DELS].sort((a, b) => b.habitants_par_essp_2024 - a.habitants_par_essp_2024);
+        maxVal = 55000;
+      }
+
+      rows.forEach((d, idx) => {
+        const y = padT + idx * rowStep + 14;
+        if (idx % 2 === 0) svg.appendChild(svgEl("rect", { x: 4, y: y - 14, width: W - 8, height: 30, rx: 6, fill: "#f8fafc" }));
+
+        svg.appendChild(svgEl("text", { x: padL - 10, y: y + 4, "text-anchor": "end", "font-size": 11.6, "font-weight": 700, fill: "#0f172a" }, d.delegation));
+
+        if (casaMode === "medecins") {
+          const wPub = (d.medecins_publics_2024 / maxVal) * cw;
+          const wPriv = (d.medecins_prives_2024 / maxVal) * cw;
+          svg.appendChild(svgEl("rect", { x: padL, y: y - 8, width: Math.max(2, wPub), height: 17, rx: 3, fill: "#2563eb" }));
+          svg.appendChild(svgEl("rect", { x: padL + wPub + 1, y: y - 8, width: Math.max(2, wPriv), height: 17, rx: 3, fill: "#0d9488" }));
+          svg.appendChild(svgEl("text", { x: padL + wPub + wPriv + 8, y: y + 4, "font-size": 11, "font-weight": 800, fill: "#0f172a" }, `${fmtInt(d.medecins_totaux_2024)} (${fmt(d.densite_medicale_pour_10k, 1)}/10k)`));
+        } else if (casaMode === "lits") {
+          const wPub = (d.lits_publics_2024 / maxVal) * cw;
+          const wPriv = (d.lits_prives_2024 / maxVal) * cw;
+          svg.appendChild(svgEl("rect", { x: padL, y: y - 8, width: Math.max(2, wPub), height: 17, rx: 3, fill: "#2563eb" }));
+          if (d.lits_prives_2024 > 0) {
+            svg.appendChild(svgEl("rect", { x: padL + wPub + 1, y: y - 8, width: Math.max(2, wPriv), height: 17, rx: 3, fill: "#0d9488" }));
+          }
+          svg.appendChild(svgEl("text", { x: padL + wPub + wPriv + 8, y: y + 4, "font-size": 11, "font-weight": 800, fill: "#0f172a" }, `${fmtInt(d.lits_totaux_2024)} (${fmt(d.lits_totaux_pour_10k, 1)}/10k)`));
+        } else {
+          const w = (d.habitants_par_essp_2024 / maxVal) * cw;
+          const col = d.habitants_par_essp_2024 > 35000 ? "#e11d48" : d.habitants_par_essp_2024 > 25000 ? "#d97706" : "#2563eb";
+          svg.appendChild(svgEl("rect", { x: padL, y: y - 8, width: w, height: 17, rx: 4, fill: col }));
+          svg.appendChild(svgEl("text", { x: padL + w + 8, y: y + 4, "font-size": 11, "font-weight": 800, fill: col }, `${fmtInt(d.habitants_par_essp_2024)} hab. (${d.essp_2024} ESSP)`));
+        }
+
+        const hit = svgEl("rect", { x: 4, y: y - 14, width: W - 8, height: 30, fill: "transparent" });
+        attachTooltip(hit, () => `
+          <div style="font-weight:750;margin-bottom:3px;">${d.delegation} (RGPH 2024)</div>
+          <div>Pop. : <strong>${fmtInt(d.pop_2024)}</strong> (${d.taux_accroissement_annuel_2014_2024_pct >= 0 ? "+" : ""}${fmt(d.taux_accroissement_annuel_2014_2024_pct, 1)} %/an)</div>
+          <div>Médecins : <strong>${fmtInt(d.medecins_publics_2024)}</strong> pub. + <strong>${fmtInt(d.medecins_prives_2024)}</strong> priv. (${fmt(d.densite_medicale_pour_10k, 1)} / 10k)</div>
+          <div>Cliniques privées : <strong>${d.cliniques_privees_2024}</strong> (${fmtInt(d.lits_prives_2024)} lits) · Radio : <strong>${d.cabinets_radiologie_prives_2024}</strong></div>
+          <div style="color:#fda4af;margin-top:2px;">Pauvreté : ${fmt(d.pauvrete_multidim_2024_pct, 1)} % · Handicap : ${fmt(d.prevalence_handicap_2024_pct, 1)} % · Chômage : ${fmt(d.taux_chomage_2024_pct, 1)} %</div>
+        `);
+        svg.appendChild(hit);
+      });
+
+      container.appendChild(svg);
+    }
+
+    // =========================================================================
+    // 5. SLIDE 5: AMO MULTI-VIEW TIMELINE (2012–2024)
+    // =========================================================================
+    let amoView = "dual";
+
+    function initAmoSlide() {
+      document.querySelectorAll("#amoViewBar .pill-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.blur();
+          amoView = btn.dataset.view;
+          document.querySelectorAll("#amoViewBar .pill-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderAmoChart();
+        });
+      });
+      renderAmoChart();
+    }
+
+    function renderAmoChart() {
+      const container = document.getElementById("amoChartContainer");
+      const legend = document.getElementById("amoLegend");
+      container.innerHTML = "";
+
+      const W = 1140, H = 292;
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, style: "max-height:284px;" });
+      const padL = 62, padR = 66, padT = 26, padB = 34;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const n = AMO_SERIES.length;
+      const xOf = (i) => padL + (i / (n - 1)) * cw;
+
+      // Highlight reform window 2022–2024
+      svg.appendChild(svgEl("rect", {
+        x: xOf(10) - 18, y: padT - 4, width: xOf(12) - xOf(10) + 36, height: ch + 4,
+        fill: "rgba(37, 99, 235, 0.06)", rx: 8
+      }));
+      svg.appendChild(svgEl("text", { x: xOf(11), y: padT + 10, "text-anchor": "middle", "font-size": 10, "font-weight": 800, fill: "#1d4ed8" }, "Chantier Royal : Généralisation AMO (2022–2024)"));
+
+      // X-axis years
+      AMO_SERIES.forEach((d, i) => {
+        const isKey = d.annee === 2012 || d.annee === 2017 || d.annee === 2022 || d.annee === 2024;
+        svg.appendChild(svgEl("text", {
+          x: xOf(i), y: padT + ch + 19, "text-anchor": "middle",
+          "font-size": isKey ? 11.2 : 10.2, "font-weight": isKey ? 800 : 600,
+          fill: isKey ? "#0f172a" : "#64748b"
+        }, String(d.annee)));
+      });
+
+      if (amoView === "dual") {
+        legend.innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:#93c5fd"></span>Bénéficiaires AMO Maroc (M)</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#e11d48"></span>Couverture médicale RCS (%)</span>
+          <span class="legend-item"><span class="swatch" style="border-radius:99px;background:#0d9488"></span>Maroc 2024 (69,8 %)</span>
+        `;
+
+        const maxBen = 32;
+        const yLeft = (v) => padT + ((maxBen - v) / maxBen) * ch;
+        const yRight = (v) => padT + ((80 - v) / (80 - 35)) * ch;
+
+        [0, 10, 20, 30].forEach((t) => {
+          const y = yLeft(t);
+          svg.appendChild(svgEl("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+          svg.appendChild(svgEl("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 10.5, "font-weight": 650, fill: "#2563eb" }, t + " M"));
+        });
+        [40, 50, 60, 70, 80].forEach((t) => {
+          const y = yRight(t);
+          svg.appendChild(svgEl("text", { x: W - padR + 8, y: y + 4, "font-size": 10.5, "font-weight": 650, fill: "#e11d48" }, t + " %"));
+        });
+
+        // Bars for beneficiaries
+        const barW = 34;
+        AMO_SERIES.forEach((d, i) => {
+          const bx = xOf(i) - barW / 2;
+          const by = yLeft(d.amo_beneficiaires_millions);
+          const bh = padT + ch - by;
+          const col = d.annee >= 2023 ? "#2563eb" : "#93c5fd";
+          svg.appendChild(svgEl("rect", { x: bx, y: by, width: barW, height: bh, rx: 5, fill: col, opacity: 0.85 }));
+          if (d.annee === 2012 || d.annee === 2022 || d.annee === 2023 || d.annee === 2024) {
+            svg.appendChild(svgEl("text", { x: xOf(i), y: by - 5, "text-anchor": "middle", "font-size": 10.5, "font-weight": 800, fill: "#1e3a8a" }, fmt(d.amo_beneficiaires_millions, 1) + "M"));
+          }
+        });
+
+        // Line for RCS coverage (connect non-null points)
+        const rcsPts = AMO_SERIES.map((d, i) => ({ i, y: d.taux_couverture_medicale_rcs_pct, yr: d.annee })).filter((p) => p.y !== null);
+        const pathD = "M " + rcsPts.map((p) => `${xOf(p.i).toFixed(1)},${yRight(p.y).toFixed(1)}`).join(" L ");
+        svg.appendChild(svgEl("path", { d: pathD, fill: "none", stroke: "#e11d48", "stroke-width": 3.2, "stroke-linecap": "round", class: "chart-path" }));
+        rcsPts.forEach((p) => {
+          const cx = xOf(p.i), cy = yRight(p.y);
+          svg.appendChild(svgEl("circle", { cx, cy, r: 5, fill: "#ffffff", stroke: "#e11d48", "stroke-width": 2.6 }));
+          const dy = p.yr === 2023 ? 17 : -10;
+          svg.appendChild(svgEl("text", { x: cx, y: cy + dy, "text-anchor": "middle", "font-size": 10.8, "font-weight": 800, fill: "#be123c" }, fmt(p.y, 1) + "%"));
+        });
+
+        // Maroc 2024 dot (69.8%)
+        const mx = xOf(12), my = yRight(69.8);
+        svg.appendChild(svgEl("circle", { cx: mx, cy: my, r: 5.5, fill: "#0d9488", stroke: "#ffffff", "stroke-width": 2 }));
+        svg.appendChild(svgEl("text", { x: mx - 10, y: my - 9, "text-anchor": "end", "font-size": 10.5, "font-weight": 800, fill: "#0f766e" }, "Maroc 2024 : 69,8 %"));
+
+      } else if (amoView === "regimes") {
+        legend.innerHTML = `
+          <span class="legend-item"><span class="swatch" style="background:#64748b"></span>CNOPS</span>
+          <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>CNSS</span>
+          <span class="legend-item"><span class="swatch" style="background:#7c3aed"></span>AMO-TNS</span>
+          <span class="legend-item"><span class="swatch" style="background:#0d9488"></span>AMO-Tadamon</span>
+          <span class="legend-item"><span class="swatch" style="background:#d97706"></span>Achamil</span>
+        `;
+        const maxAD = 18; // millions ayants droit
+        const yOf = (v) => padT + ((maxAD - v) / maxAD) * ch;
+        [0, 5, 10, 15].forEach((t) => {
+          const y = yOf(t);
+          svg.appendChild(svgEl("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+          svg.appendChild(svgEl("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 10.5, "font-weight": 650, fill: "#64748b" }, t + " M"));
+        });
+
+        const stacks = [
+          { key: "ayants_droit_cnops", col: "#64748b" },
+          { key: "ayants_droit_cnss", col: "#2563eb" },
+          { key: "ayants_droit_tns", col: "#7c3aed" },
+          { key: "ayants_droit_tadamon", col: "#0d9488" },
+          { key: "ayants_droit_achamil", col: "#d97706" }
+        ];
+        const barW = 36;
+        AMO_SERIES.forEach((d, i) => {
+          let cumM = 0;
+          stacks.forEach((s) => {
+            const valM = (d[s.key] || 0) / 1e6;
+            if (valM > 0) {
+              const yTop = yOf(cumM + valM);
+              const yBot = yOf(cumM);
+              svg.appendChild(svgEl("rect", { x: xOf(i) - barW / 2, y: yTop, width: barW, height: Math.max(1.5, yBot - yTop), rx: 2, fill: s.col }));
+              cumM += valM;
+            }
+          });
+          if (d.annee === 2012 || d.annee === 2022 || d.annee === 2023 || d.annee === 2024) {
+            svg.appendChild(svgEl("text", { x: xOf(i), y: yOf(cumM) - 5, "text-anchor": "middle", "font-size": 10.5, "font-weight": 800, fill: "#0f172a" }, fmt(cumM, 2) + "M"));
+          }
+        });
+
+      } else {
+        legend.innerHTML = `
+          <span class="legend-item"><span class="swatch-line" style="background:#0d9488"></span>Réserves totales (Mds DH)</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#2563eb"></span>Ressources totales (Mds DH)</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#7c3aed"></span>Cotisations (Mds DH)</span>
+        `;
+        const maxFin = 70; // Mds DH
+        const yOf = (v) => padT + ((maxFin - v) / maxFin) * ch;
+        [0, 20, 40, 60].forEach((t) => {
+          const y = yOf(t);
+          svg.appendChild(svgEl("line", { x1: padL, y1: y, x2: W - padR, y2: y, stroke: "#e2e8f0", "stroke-dasharray": "3 3" }));
+          svg.appendChild(svgEl("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 10.5, "font-weight": 650, fill: "#64748b" }, t + " Mds"));
+        });
+
+        const lines = [
+          { key: "reserves_totales_amo_mdh", col: "#0d9488", lbl: "Réserves" },
+          { key: "ressources_totales_amo_mdh", col: "#2563eb", lbl: "Ressources" },
+          { key: "cotisations_amo_mdh", col: "#7c3aed", lbl: "Cotisations" }
+        ];
+        lines.forEach((l) => {
+          const dPath = "M " + AMO_SERIES.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d[l.key] / 1000).toFixed(1)}`).join(" L ");
+          svg.appendChild(svgEl("path", { d: dPath, fill: "none", stroke: l.col, "stroke-width": 3, "stroke-linecap": "round", class: "chart-path" }));
+          AMO_SERIES.forEach((d, i) => {
+            const isKey = i === 0 || i === 10 || i === 12;
+            svg.appendChild(svgEl("circle", { cx: xOf(i), cy: yOf(d[l.key] / 1000), r: isKey ? 4.4 : 2.6, fill: isKey ? "#fff" : l.col, stroke: l.col, "stroke-width": isKey ? 2.4 : 1 }));
+          });
+          const lastV = AMO_SERIES[n - 1][l.key] / 1000;
+          svg.appendChild(svgEl("text", { x: xOf(n - 1) + 7, y: yOf(lastV) + 4, "font-size": 10.8, "font-weight": 800, fill: l.col }, `${fmt(lastV, 1)} Mds`));
+        });
+      }
+
+      // Hover vertical columns for all 13 years
+      const colW = cw / (n - 1);
+      AMO_SERIES.forEach((d, i) => {
+        const x = xOf(i);
+        const g = svgEl("g", { class: "hover-col" });
+        g.appendChild(svgEl("line", { x1: x, y1: padT, x2: x, y2: padT + ch, stroke: "#0f172a", "stroke-width": 1.2, "stroke-dasharray": "3 2", opacity: 0.45 }));
+        g.appendChild(svgEl("rect", { x: x - colW / 2, y: padT, width: colW, height: ch, fill: "transparent" }));
+        attachTooltip(g, () => `
+          <div style="font-weight:750;margin-bottom:3px;">Année ${d.annee}</div>
+          <div>Bénéficiaires AMO Maroc : <strong>${fmt(d.amo_beneficiaires_millions, 2)} M</strong></div>
+          <div>Ayants droit totaux : <strong>${fmt(d.ayants_droit_total_maroc / 1e6, 2)} M</strong> (Tadamon : ${fmt(d.ayants_droit_tadamon / 1e6, 2)} M · TNS : ${fmt(d.ayants_droit_tns / 1e6, 2)} M)</div>
+          <div>Cotisations : <strong>${fmt(d.cotisations_amo_mdh / 1000, 1)} Mds DH</strong> · Réserves : <strong>${fmt(d.reserves_totales_amo_mdh / 1000, 1)} Mds DH</strong></div>
+          ${d.taux_couverture_medicale_rcs_pct !== null ? `<div style="color:#fda4af;font-weight:700;margin-top:2px;">Couverture médicale RCS : ${fmt(d.taux_couverture_medicale_rcs_pct, 1)} %</div>` : ""}
+        `);
+        svg.appendChild(g);
+      });
+
+      container.appendChild(svg);
+    }
+
+    // =========================================================================
+    // 6. PRESENTATION ENGINE (Exact same UX as Profile des menages.html)
+    // =========================================================================
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const hudDots = document.getElementById("hudDots");
+    const hudSlideStatus = document.getElementById("hudSlideStatus");
+    const hudStepStatus = document.getElementById("hudStepStatus");
+    const progressFill = document.getElementById("progressFill");
+
+    let currentSlide = 0;
+    const revealedCount = slides.map(() => 0);
+
+    slides.forEach((slide, sIdx) => {
+      const lines = slide.querySelectorAll(".interp-line");
+      const dotsWrap = slide.querySelector(".interp-dots");
+      if (dotsWrap) {
+        lines.forEach(() => {
+          const d = document.createElement("span");
+          d.className = "step-dot";
+          dotsWrap.appendChild(d);
+        });
+      }
+      const sd = document.createElement("button");
+      sd.className = "slide-dot" + (sIdx === 0 ? " active" : "");
+      sd.title = `Aller à la slide ${sIdx + 1}`;
+      sd.addEventListener("click", () => { sd.blur(); goToSlide(sIdx, false); });
+      hudDots.appendChild(sd);
+    });
+
+    function syncSlideUI(slideIdx) {
+      const slide = slides[slideIdx];
+      const lines = Array.from(slide.querySelectorAll(".interp-line"));
+      const dots = Array.from(slide.querySelectorAll(".step-dot"));
+      const hint = slide.querySelector(".interp-hint");
+      const count = revealedCount[slideIdx];
+
+      lines.forEach((line, i) => {
+        line.classList.toggle("visible", i < count);
+        line.classList.toggle("latest", i === count - 1);
+      });
+      dots.forEach((dot, i) => dot.classList.toggle("revealed", i < count));
+
+      if (hint) {
+        if (count >= lines.length) {
+          hint.textContent = slideIdx < slides.length - 1 ? "Espace / → : Slide suivante" : "Fin de la présentation";
+          hint.classList.add("done");
+        } else {
+          hint.textContent = `Espace / → : Interprétation (${count + 1}/${lines.length})`;
+          hint.classList.remove("done");
+        }
+      }
+      hudSlideStatus.textContent = `Slide ${slideIdx + 1} / ${slides.length}`;
+      hudStepStatus.textContent = `Interprétation ${count} / ${lines.length}`;
+      progressFill.style.width = `${((slideIdx + 1) / slides.length) * 100}%`;
+      Array.from(hudDots.children).forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+    }
+
+    function goToSlide(targetIdx, revealAll = false) {
+      if (targetIdx < 0 || targetIdx >= slides.length || targetIdx === currentSlide) return;
+      const prevIdx = currentSlide;
+      const goingForward = targetIdx > prevIdx;
+
+      slides[prevIdx].classList.remove("active", "exit-left", "exit-right");
+      slides[prevIdx].classList.add(goingForward ? "exit-left" : "exit-right");
+
+      currentSlide = targetIdx;
+      slides[currentSlide].classList.remove("exit-left", "exit-right");
+      slides[currentSlide].classList.add("active");
+
+      if (revealAll) revealedCount[currentSlide] = slides[currentSlide].querySelectorAll(".interp-line").length;
+      syncSlideUI(currentSlide);
+    }
+
+    function stepForward() {
+      const lines = slides[currentSlide].querySelectorAll(".interp-line");
+      if (revealedCount[currentSlide] < lines.length) {
+        revealedCount[currentSlide]++;
+        syncSlideUI(currentSlide);
+      } else if (currentSlide < slides.length - 1) {
+        goToSlide(currentSlide + 1, false);
+      }
+    }
+
+    function stepBackward() {
+      if (revealedCount[currentSlide] > 0) {
+        revealedCount[currentSlide]--;
+        syncSlideUI(currentSlide);
+      } else if (currentSlide > 0) {
+        goToSlide(currentSlide - 1, true);
+      }
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.code === "ArrowRight" || e.code === "PageDown") {
+        e.preventDefault();
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        stepForward();
+      } else if (e.code === "ArrowLeft" || e.code === "PageUp" || e.code === "Backspace") {
+        e.preventDefault();
+        if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        stepBackward();
+      } else if (e.key >= "1" && e.key <= String(slides.length)) {
+        goToSlide(Number(e.key) - 1, false);
+      } else if (e.key === "f" || e.key === "F") {
+        toggleFullscreen();
+      } else if (e.key === "r" || e.key === "R") {
+        const total = slides[currentSlide].querySelectorAll(".interp-line").length;
+        revealedCount[currentSlide] = revealedCount[currentSlide] < total ? total : 0;
+        syncSlideUI(currentSlide);
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", (e) => { e.currentTarget.blur(); stepForward(); });
+    document.getElementById("btnPrev").addEventListener("click", (e) => { e.currentTarget.blur(); stepBackward(); });
+    document.getElementById("btnFs").addEventListener("click", (e) => { e.currentTarget.blur(); toggleFullscreen(); });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    const stage = document.getElementById("stage");
+    function fitStage() {
+      const pad = window.innerWidth < 900 ? 8 : 24;
+      const scale = Math.min((window.innerWidth - pad) / 1280, (window.innerHeight - pad) / 720);
+      stage.style.transform = `scale(${Math.max(0.2, scale)})`;
+    }
+    window.addEventListener("resize", fitStage);
+
+    // Bootstrap
+    fitStage();
+    initBenchmarkSlide();
+    initProvinceSlide();
+    initCasaSlide();
+    initAmoSlide();
+    syncSlideUI(0);
+  </script>
+</body>
+</html>

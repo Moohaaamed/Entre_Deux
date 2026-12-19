@@ -1,0 +1,15 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Python caches and temporary browser profiles
+__pycache__/
+*.py[cod]
+.edge-check/
+.language-check*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
