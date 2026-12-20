@@ -1,39 +1,69 @@
-# ENTRE-DEUX - Casablanca-Settat
+# ENTRE-DEUX - Atlas territorial Casablanca-Settat
 
-Atlas de data storytelling en français. Le RAR contient les six sources de données de référence. Les HTML collés fournissent le design des pages ; le ZIP Stitch apporte le code de référence de l'accueil et ses images. Les sources originales sont conservées dans `sources/archive-data/` et `sources/originales/`.
+Site de data storytelling sur les disparit?s territoriales de Casablanca-Settat. Le site est statique et peut ?tre publi? avec GitHub Pages.
 
-## Lancer le site
+## Lancer le site en local
 
-Ouvrir `index.html` dans un navigateur moderne. Les mises en page utilisent Tailwind et les polices Google via CDN : une connexion Internet est nécessaire pour obtenir le rendu complet. Les images de la carte et de la page d'accueil sont locales dans `assets/images/`.
+? la racine du d?p?t, lancer un serveur statique :
 
-La carte d'accueil reprend le fond géographique du ZIP et place neuf repères interactifs sur Casablanca, Mohammedia, Benslimane, Médiouna, Nouaceur, Berrechid, Settat, El Jadida et Sidi Bennour. Chaque repère affiche une fiche de territoire. Le ZIP original est conservé dans `sources/stitch-reference/`.
+```powershell
+py -m http.server 5500
+```
 
-La Méthodologie et la Vue transversale sont deux pages communes au site, reliées depuis le même menu global. Depuis l'accueil, le lien Méthodologie ouvre la même page de référence que depuis les rubriques. Urbanisation garde son emplacement 02 et son statut "En cours de finalisation" ; les graphiques sur les milieux déjà présents dans Démographie y restent.
+Ouvrir ensuite `http://127.0.0.1:5500/`. Un serveur local est recommand? : la page Film int?gre un lecteur dans une iframe et la traduction doit pouvoir acc?der au document de ce lecteur sur la m?me origine.
 
-## Sources et données
+Le rendu complet utilise Tailwind et des polices charg?es depuis Google Fonts. Une connexion Internet est n?cessaire pour ces ressources externes. Les photographies, cartes, pages et donn?es sont stock?es dans le d?p?t.
 
-Les six HTML du RAR sont conservés sans modification dans `sources/archive-data/` et `sources/originales/`. Les déclarations de données principales extraites pour le contrôle se trouvent dans `data/`. Les pages de rubrique utilisent les gabarits fournis avec leurs graphiques, tableaux, avertissements et interactions ; `sections/<partie>/content.html` conserve aussi la page source complète extraite de l'archive.
+## Pages du site
 
-Avant toute modification, comparer les valeurs au HTML du RAR et préserver les unités, années, territoires, populations cibles, sources et valeurs absentes. Une valeur absente reste "non disponible" ; elle ne devient pas zéro. Pour l'Éducation, les lignes `C_RAW` et la transformation d'origine sont conservées dans `data/education.js` et `sections/education/prepare.js`.
+- `index.html` : accueil, carte des neuf territoires, parcours des sept dimensions et comparateur.
+- `sections/demographie/` : d?mographie et graphiques urbains/ruraux conserv?s ? la demande de l'utilisateur.
+- `sections/urbanisation/` : page autonome construite avec le gabarit fourni et les donn?es RGPH 2014/2024.
+- `sections/menages/`, `education/`, `sante/`, `travail/`, `conditions/` : chapitres de l'atlas.
+- `sections/film/` : page de pr?sentation, lecteur documentaire interactif de deux minutes, guide des sept s?quences et rep?res de l'?tude.
+- `methodologie.html` et `transversal.html` : pages communes de m?thodologie et de lecture transversale.
 
-## Urbanisation
-
-Lorsque les données validées seront disponibles :
-
-1. Remplacer le panneau d'attente de `sections/urbanisation/index.html`.
-2. Ajouter et archiver les sources, puis documenter les données et le rendu.
-3. Indiquer pour chaque graphique l'année, le territoire, la population cible, l'unité, l'échelle géographique, la source et ses limites.
-4. Ne pas déplacer ici les graphiques d'urbanisation présents dans le gabarit Démographie.
+Les pages de chapitre partagent la navigation, le pied de page, les polices et le changement de langue. Le menu Film est disponible depuis l'accueil et les autres pages.
 
 ## Organisation
 
-- `index.html` : accueil et parcours des sept parties.
-- `sections/` : six rubriques, la page Urbanisation en attente et les pages sources de référence.
-- `data/` : déclarations principales extraites pour le contrôle.
-- `assets/` : styles, scripts et images locales.
-- `assets/i18n/` : catalogues de traduction hors ligne FR → EN et FR → AR.
-- `sources/templates/` : gabarits HTML de référence.
-- `sources/stitch-reference/` : code et images du ZIP Stitch.
-- `methodologie.html`, `transversal.html` : pages éditoriales communes et reliées au menu global.
-- `CONTROLE.md` : tableau de contrôle et points à valider.
-- `tools/build_i18n.py` : régénération des catalogues avec `DEEPL_AUTH_KEY` défini dans l'environnement local ; la clé n'est jamais inscrite dans le dépôt.
+- `sections/<chapitre>/index.html` : page publi?e du chapitre.
+- `sections/film/player/` : sortie statique du lecteur React/Vite, servie par GitHub Pages et int?gr?e dans `sections/film/index.html`.
+- `film-player-src/` : code source du lecteur, ses m?dias, donn?es et configuration de build. `node_modules/` est ignor? par Git.
+- `data/` : d?clarations de donn?es externalis?es pour les chapitres et leur documentation.
+- `assets/css/`, `assets/js/`, `assets/images/`, `assets/i18n/` : styles, interactions partag?es, m?dias de l'atlas et catalogues hors ligne.
+- `sources/archive-data/` : copies des fichiers de donn?es d'origine.
+- `sources/originales/` : HTML auteur conserv?s pour r?f?rence.
+- `sources/templates/` : gabarits fournis pour les pages.
+- `sources/stitch-reference/` : r?f?rence Stitch conserv?e avec le d?p?t.
+- `tools/build_i18n.py` : g?n?ration des catalogues de langue.
+- `CONTROLE.md` : p?rim?tres, sources et points d'attention ?ditoriaux.
+
+## Recompiler le lecteur Film
+
+Depuis `film-player-src/` :
+
+```powershell
+npm ci
+npm run build
+```
+
+Vite ?crit les fichiers statiques dans `sections/film/player/`. Ces fichiers de production doivent rester dans le d?p?t pour que GitHub Pages serve le lecteur. Les m?dias source demeurent dans `film-player-src/src/assets/images/`.
+
+Le lecteur anime sept s?quences, permet la navigation par chapitre et propose l'export MP4 depuis les navigateurs compatibles. L'archive fournie ne contenait pas de fichier MP4 pr?-rendu.
+
+## Traductions
+
+Le fran?ais est la langue source. `assets/i18n/en.json` et `ar.json` contiennent les correspondances hors ligne utilis?es par le commutateur FR / EN / AR. Le g?n?rateur prend en compte les pages HTML et les textes de l'interface React du lecteur.
+
+Pour r?g?n?rer les catalogues, d?finir `DEEPL_AUTH_KEY` dans l'environnement local puis lancer :
+
+```powershell
+python tools/build_i18n.py
+```
+
+La cl? API n'est jamais ?crite dans les fichiers du d?p?t. La traduction au runtime fonctionne sans appel ? l'API.
+
+## Donn?es et prudence de lecture
+
+Les donn?es sont rattach?es ? leur source, p?riode, territoire, population cible et unit?. Distinguer les recensements, enqu?tes, estimations et projections. Une valeur absente reste indisponible et ne devient pas z?ro. Le milieu urbain/rural est une cat?gorie statistique et administrative ; il ne mesure pas directement l'artificialisation des sols.

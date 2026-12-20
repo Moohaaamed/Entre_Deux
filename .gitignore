@@ -13,3 +13,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Film player dependencies
+node_modules/

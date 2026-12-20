@@ -23,6 +23,7 @@ PACK_DIR = ROOT / "assets" / "i18n"
 ENDPOINT = "https://api-free.deepl.com/v2/translate"
 BRAND_RE = re.compile(r"entre[-\u2010-\u2011\u2012\u2013\u2014]deux", re.I)
 JS_STRING_RE = re.compile(r"(['\"`])((?:\\.|(?!\1)[\s\S])*)\1")
+JSX_TEXT_RE = re.compile(r">([^<>{}\n]+)<")
 ACRONYMS = ("RGPH", "HCP", "AMO", "MSPS", "ACAPS", "ANAM", "CERED", "ESSP", "BIT", "ODD")
 
 
@@ -169,6 +170,15 @@ def main() -> None:
         parser = TextInventory()
         parser.feed(page.read_text(encoding="utf-8"))
         source_texts.update(parser.items)
+    film_source = ROOT / "film-player-src" / "src"
+    if film_source.exists():
+        for source in sorted([*film_source.rglob("*.tsx"), *film_source.rglob("*.ts")]):
+            text = source.read_text(encoding="utf-8")
+            parser = TextInventory()
+            parser.add_script_strings(text)
+            for jsx_text in JSX_TEXT_RE.findall(text):
+                parser.add(jsx_text)
+            source_texts.update(parser.items)
     sources = sorted(source_texts)
     PACK_DIR.mkdir(parents=True, exist_ok=True)
     print(f"Found {len(sources)} unique page and script strings ({sum(map(len, sources)):,} characters).")
