@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ENTRE-DEUX — 01 / Démographie &amp; Urbanisation (2014–2024)</title>
+  <title>ENTRE-DEUX — 01 Démographie (2014–2024)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&amp;family=Lato:wght@400;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -164,38 +164,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
         <div class="h-14 flex items-center justify-between border-b border-light-outline-variant/60">
           <div class="flex items-center gap-gutter-md">
-            <a href="../accueil/Accueil.html" class="font-headline text-title-lg font-bold tracking-tight text-light-primary uppercase">ENTRE-DEUX</a>
+            <a href="../../index.html" class="inline-flex items-center gap-gutter-sm font-headline text-title-lg font-bold tracking-tight text-light-primary uppercase"><img src="../../assets/images/entre-deux-mark.svg" class="w-9 h-9 shrink-0" alt="" aria-hidden="true">ENTRE-DEUX</a>
             <span class="hidden md:inline-block font-mono text-label-sm uppercase text-light-secondary">Une région. Des rythmes inégaux.</span>
           </div>
           <div class="flex items-center gap-gutter-md">
             <span class="hidden sm:inline-block font-mono text-label-sm text-light-on-surface-variant">CASABLANCA-SETTAT · 33.57°N 7.59°W</span>
-            <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 border border-light-outline-variant rounded-sm font-mono text-label-sm uppercase text-light-primary" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <div class="language-switcher"><select class="language-select" aria-label="Langue" title="Langue"><option value="fr">FR</option><option value="en">EN</option><option value="ar">&#1593;&#1585;&#1576;&#1610;</option></select></div><button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 border border-light-outline-variant rounded-sm font-mono text-label-sm uppercase text-light-primary" aria-expanded="false" aria-controls="mobile-nav-drawer">
               <span>Menu</span>
             </button>
           </div>
         </div>
         <nav aria-label="Navigation principale" class="hidden lg:flex items-center justify-between h-11 font-mono text-label-sm uppercase">
-          <div class="flex items-center gap-gutter-md overflow-x-auto">
-            <a href="../accueil/Accueil.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Accueil</a>
-            <a href="../demographie/Demographie.html" aria-current="page" class="whitespace-nowrap py-2.5 text-light-primary font-semibold border-b-2 border-light-secondary"><span class="text-light-secondary mr-1">●</span>01 Démographie</a>
-            <a href="../menages/Menages.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">02 Ménages</a>
-            <a href="../education/Education.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">03 Éducation</a>
-            <a href="../sante/Sante.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">04 Santé</a>
-            <a href="../travail/Travail.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">05 Travail</a>
-            <a href="../conditions/ConditionsDeVie.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">06 Conditions de vie</a>
+          <div class="flex items-center gap-gutter-md overflow-x-auto nav-scroll">
+            <a href="../../index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Accueil</a>
+            <a href="../demographie/index.html" aria-current="page" class="whitespace-nowrap py-2.5 text-light-primary font-semibold border-b-2 border-light-secondary"><span class="text-light-secondary" aria-hidden="true">&#9679;</span><span>01 D&eacute;mographie</span></a>
+            <a href="../urbanisation/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">02 Urbanisation</a>
+            <a href="../menages/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">03 M&eacute;nages</a>
+            <a href="../education/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">04 &Eacute;ducation</a>
+            <a href="../sante/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">05 Sant&eacute;</a>
+            <a href="../travail/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">06 March&eacute; du travail</a>
+            <a href="../conditions/index.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">07 Conditions de vie</a>
           </div>
-          <a href="#methodologie" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Méthodologie</a>
+          <a href="../film/" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Film</a><a href="../../methodologie.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Méthodologie</a><a href="../../transversal.html" class="whitespace-nowrap py-2.5 text-light-on-surface-variant hover:text-light-primary transition-colors">Vue transversale</a>
         </nav>
       </div>
       <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md">
         <div class="flex flex-col gap-gutter-sm font-mono text-label-sm uppercase">
-          <a href="../accueil/Accueil.html" class="py-1.5 text-light-on-surface-variant">Accueil</a>
-          <a href="../demographie/Demographie.html" class="py-1.5 text-light-primary font-semibold">01 / Démographie &amp; Urbanisation</a>
-          <a href="../menages/Menages.html" class="py-1.5 text-light-on-surface-variant">02 / Ménages &amp; Âges</a>
-          <a href="../education/Education.html" class="py-1.5 text-light-on-surface-variant">03 / Éducation</a>
-          <a href="../sante/Sante.html" class="py-1.5 text-light-on-surface-variant">04 / Santé &amp; AMO</a>
-          <a href="../travail/Travail.html" class="py-1.5 text-light-on-surface-variant">05 / Marché du travail</a>
-          <a href="../conditions/ConditionsDeVie.html" class="py-1.5 text-light-on-surface-variant">06 / Conditions de vie</a>
+          <a href="../../index.html" class="py-1.5 text-light-on-surface-variant">Accueil</a>
+          <a href="../demographie/index.html" class="py-1.5 text-light-primary font-semibold">01 D&eacute;mographie</a>
+            <a href="../urbanisation/index.html" class="py-1.5 text-light-on-surface-variant">02 Urbanisation</a>
+          <a href="../menages/index.html" class="py-1.5 text-light-on-surface-variant">03 M&eacute;nages</a>
+          <a href="../education/index.html" class="py-1.5 text-light-on-surface-variant">04 &Eacute;ducation</a>
+          <a href="../sante/index.html" class="py-1.5 text-light-on-surface-variant">05 Sant&eacute;</a>
+          <a href="../travail/index.html" class="py-1.5 text-light-on-surface-variant">06 March&eacute; du travail</a>
+          <a href="../conditions/index.html" class="py-1.5 text-light-on-surface-variant">07 Conditions de vie</a><a href="../film/" class="py-1.5 text-light-on-surface-variant">Film documentaire</a>
         </div>
       </div>
     </header>
@@ -206,7 +208,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-light-inverse-surface text-light-inverse-on-surface py-section border-b border-light-outline-variant">
         <div class="max-w-[1280px] mx-auto px-gutter-md md:px-page-margin">
           <div class="flex items-center justify-between gap-gutter-md pb-gutter-lg mb-gutter-lg border-b border-light-outline-variant/30">
-            <span class="font-mono text-label-sm uppercase text-dark-secondary">01 / Démographie &amp; Urbanisation · RGPH 2014–2024</span>
+            <span class="font-mono text-label-sm uppercase text-dark-secondary">01 Démographie · RGPH 2014–2024</span>
             <span class="font-mono text-label-sm uppercase text-light-inverse-primary">Casablanca-Settat · Enquête visuelle</span>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
@@ -453,7 +455,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="pt-gutter-lg flex flex-col sm:flex-row justify-between gap-gutter-md font-mono text-label-sm uppercase">
             <a href="../accueil/Accueil.html" class="text-light-primary hover:text-light-secondary transition-colors">← Revenir à l&#39;atlas Casablanca-Settat</a>
-            <a href="../menages/Menages.html" class="text-light-secondary hover:text-light-primary font-semibold transition-colors">Chapitre suivant : 02 / Ménages &amp; Âges →</a>
+            <a href="../menages/Menages.html" class="text-light-secondary hover:text-light-primary font-semibold transition-colors">Chapitre suivant : 03 Ménages →</a>
           </div>
         </div>
       </section>
@@ -473,11 +475,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="md:col-span-4 flex flex-col gap-gutter-xs font-mono text-label-sm">
             <span class="uppercase text-light-inverse-primary mb-1">Dimensions</span>
-            <a href="../demographie/Demographie.html" class="text-dark-secondary font-semibold">01 Démographie &amp; Urbanisation →</a>
-            <a href="../menages/Menages.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">02 Ménages &amp; Âges</a>
-            <a href="../education/Education.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">03 Éducation</a>
-            <a href="../sante/Sante.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">04 Santé &amp; AMO</a>
-            <a href="../travail/Travail.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">05 Marché du travail</a>
+            <a href="../demographie/Demographie.html" class="text-dark-secondary font-semibold">01 Démographie →</a>
+            <a href="../menages/Menages.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">03 Ménages &amp; Âges</a>
+            <a href="../education/Education.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">04 Éducation</a>
+            <a href="../sante/Sante.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">05 Santé &amp; AMO</a>
+            <a href="../travail/Travail.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">06 Marché du travail</a>
             <a href="../conditions/ConditionsDeVie.html" class="text-light-inverse-on-surface/80 hover:text-light-inverse-on-surface">06 Conditions de vie</a>
           </div>
           <div class="md:col-span-3 flex flex-col gap-gutter-xs font-mono text-label-sm">

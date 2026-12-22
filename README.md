@@ -39,6 +39,12 @@ Les pages de chapitre partagent la navigation, le pied de page, les polices et l
 - `tools/build_i18n.py` : g?n?ration des catalogues de langue.
 - `CONTROLE.md` : p?rim?tres, sources et points d'attention ?ditoriaux.
 
+## Navigation et libell?s des chapitres
+
+Les pages publi?es sont des fichiers HTML statiques. Les en-t?tes et les liens de pied de page sont donc pr?sents dans chaque page. Apr?s un changement de nom ou d'ordre, garder synchronis?s `index.html`, `methodologie.html`, `transversal.html`, les chapitres dans `sections/` et leurs copies dans `sources/templates/`. Les pages de r?f?rence Stitch suivent aussi l'accueil.
+
+Ordre de r?f?rence : 01 D?mographie, 02 Urbanisation, 03 M?nages, 04 ?ducation, 05 Sant?, 06 March? du travail, 07 Conditions de vie. La D?mographie et l'Urbanisation ont chacune leur propre carte et leur propre page. Les HTML de `sources/originales/` et `sources/archive-data/` sont des archives de r?f?rence, pas des pages publi?es.
+
 ## Recompiler le lecteur Film
 
 Depuis `film-player-src/` :

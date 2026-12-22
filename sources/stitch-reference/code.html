@@ -205,12 +205,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex items-center gap-gutter-lg">
             <a href="Accueil.html" aria-current="page" class="text-light-secondary font-semibold border-b-2 border-light-secondary py-2">Accueil</a>
             <a href="../demographie/Demographie.html" class="text-light-primary hover:text-light-secondary py-2">01 Démographie</a>
-            <a href="../menages/Menages.html" class="text-light-primary hover:text-light-secondary py-2">02 Ménages</a>
+            <a href="../menages/Menages.html" class="text-light-primary hover:text-light-secondary py-2">03 Ménages</a>
             <a href="../education/Education.html" class="text-light-primary font-semibold hover:text-light-secondary py-2 inline-flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-light-secondary"></span>
-              <span>03 Éducation</span>
+              <span>04 Éducation</span>
             </a>
-            <a href="../sante/Sante.html" class="text-light-primary hover:text-light-secondary py-2">04 Santé</a>
+            <a href="../sante/Sante.html" class="text-light-primary hover:text-light-secondary py-2">05 Santé</a>
             <a href="../travail/Travail.html" class="text-light-primary hover:text-light-secondary py-2">05 Travail</a>
             <a href="../conditions/ConditionsDeVie.html" class="text-light-primary hover:text-light-secondary py-2">06 Conditions de vie</a>
           </div>
@@ -223,11 +223,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-gutter-sm font-mono text-label-sm uppercase">
           <a href="Accueil.html" class="text-light-secondary font-semibold py-1">Accueil — Atlas</a>
           <a href="#fil-conducteur" class="text-light-primary py-1">Le fil conducteur</a>
-          <a href="../demographie/Demographie.html" class="text-light-primary py-1">01 Démographie &amp; Urbanisation — Lire →</a>
-          <a href="../menages/Menages.html" class="text-light-primary py-1">02 Ménages &amp; Âges — Lire →</a>
-          <a href="../education/Education.html" class="text-light-primary font-semibold py-1">03 Éducation — Lire →</a>
-          <a href="../sante/Sante.html" class="text-light-primary py-1">04 Santé &amp; AMO — Lire →</a>
-          <a href="../travail/Travail.html" class="text-light-primary py-1">05 Marché du travail — Lire →</a>
+          <a href="../demographie/Demographie.html" class="text-light-primary py-1">01 Démographie — Lire →</a>
+          <a href="../menages/Menages.html" class="text-light-primary py-1">03 Ménages &amp; Âges — Lire →</a>
+          <a href="../education/Education.html" class="text-light-primary font-semibold py-1">04 Éducation — Lire →</a>
+          <a href="../sante/Sante.html" class="text-light-primary py-1">05 Santé &amp; AMO — Lire →</a>
+          <a href="../travail/Travail.html" class="text-light-primary py-1">06 Marché du travail — Lire →</a>
           <a href="../conditions/ConditionsDeVie.html" class="text-light-primary py-1">06 Conditions de vie — Lire →</a>
           <a href="#methodologie" class="text-light-on-surface py-1 pt-gutter-sm border-t border-light-outline-variant">Méthodologie &amp; Sources</a>
         </div>
@@ -488,8 +488,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">01</span>
                 <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#0E2239" stroke-width="1.2"></circle><circle cx="24" cy="12" r="5" fill="none" stroke="#1A6966" stroke-width="1.2"></circle></svg>
               </div>
-              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Démographie &amp; Urbanisation</h3></div>
-              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">La redistribution des habitants et l&#39;expansion périphérique.</p></div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Démographie</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">La croissance et la redistribution des habitants entre 2014 et 2024.</p></div>
               <div class="md:col-span-2 flex md:justify-end">
                 <a href="../demographie/Demographie.html" class="inline-flex items-center gap-gutter-xs font-mono text-label-sm uppercase text-light-primary hover:text-light-secondary font-semibold transition-colors">
                   <span>Explorer →</span>
@@ -497,9 +497,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
             </article>
 
-            <article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+<article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
               <div class="md:col-span-2 flex items-center gap-gutter-md">
                 <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">02</span>
+                <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#0E2239" stroke-width="1.2"></circle><circle cx="24" cy="12" r="5" fill="none" stroke="#1A6966" stroke-width="1.2"></circle></svg>
+              </div>
+              <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Urbanisation</h3></div>
+              <div class="md:col-span-5"><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Les milieux urbains et ruraux, l&#39;habitat et l&#39;expansion des couronnes.</p></div>
+              <div class="md:col-span-2 flex md:justify-end">
+                <a href="../urbanisation/index.html" class="inline-flex items-center gap-gutter-xs font-mono text-label-sm uppercase text-light-primary hover:text-light-secondary font-semibold transition-colors">
+                  <span>Explorer →</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+              <div class="md:col-span-2 flex items-center gap-gutter-md">
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">03</span>
                 <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><polygon points="6,20 18,4 30,20" fill="none" stroke="#0E2239" stroke-width="1.2"></polygon><line x1="12" y1="14" x2="24" y2="14" stroke="#1A6966" stroke-width="1.2"></line></svg>
               </div>
               <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Ménages &amp; Âges</h3></div>
@@ -513,7 +527,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <article class="py-gutter-lg px-gutter-md -mx-gutter-md bg-light-surface-container-lowest border-l-4 border-light-secondary grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
               <div class="md:col-span-2 flex items-center gap-gutter-md">
-                <span class="font-headline text-headline-lg text-light-secondary tabular-nums">03</span>
+                <span class="font-headline text-headline-lg text-light-secondary tabular-nums">04</span>
                 <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><line x1="4" y1="18" x2="32" y2="6" stroke="#A63A0B" stroke-width="1.5"></line><circle cx="10" cy="15.5" r="2.5" fill="#0E2239"></circle><circle cx="26" cy="8.5" r="2.5" fill="#A63A0B"></circle></svg>
               </div>
               <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary font-semibold">Éducation</h3></div>
@@ -527,7 +541,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
               <div class="md:col-span-2 flex items-center gap-gutter-md">
-                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">04</span>
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">05</span>
                 <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><line x1="18" y1="4" x2="18" y2="20" stroke="#0E2239" stroke-width="1.2"></line><line x1="10" y1="12" x2="26" y2="12" stroke="#1A6966" stroke-width="1.2"></line></svg>
               </div>
               <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Santé &amp; AMO</h3></div>
@@ -541,7 +555,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
               <div class="md:col-span-2 flex items-center gap-gutter-md">
-                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">05</span>
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">06</span>
                 <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><path d="M 4,18 L 12,10 L 20,14 L 32,6" fill="none" stroke="#0E2239" stroke-width="1.2"></path></svg>
               </div>
               <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Marché du travail</h3></div>
@@ -555,7 +569,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <article class="py-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
               <div class="md:col-span-2 flex items-center gap-gutter-md">
-                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">06</span>
+                <span class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">07</span>
                 <svg width="36" height="24" viewBox="0 0 36 24" aria-hidden="true"><rect x="6" y="6" width="24" height="12" fill="none" stroke="#0E2239" stroke-width="1.2"></rect><line x1="6" y1="12" x2="30" y2="12" stroke="#1A6966" stroke-width="1.2"></line></svg>
               </div>
               <div class="md:col-span-3"><h3 class="font-mono text-label-lg uppercase tracking-wider text-light-primary">Conditions de vie</h3></div>
