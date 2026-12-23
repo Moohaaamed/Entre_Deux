@@ -32,7 +32,7 @@ Les pages de chapitre partagent la navigation, le pied de page, les polices et l
 - `film-player-src/` : code source du lecteur, ses m?dias, donn?es et configuration de build. `node_modules/` est ignor? par Git.
 - `data/` : d?clarations de donn?es externalis?es pour les chapitres et leur documentation.
 - `assets/css/`, `assets/js/`, `assets/images/`, `assets/i18n/` : styles, interactions partag?es, m?dias de l'atlas et catalogues hors ligne.
-- `sources/archive-data/` : copies des fichiers de donn?es d'origine.
+- `sources/archive-data/` : fichiers de donn?es d'origine et rapports de r?f?rence, dont le rapport ?ducation qui documente la comparaison r?gionale 2014?2024.
 - `sources/originales/` : HTML auteur conserv?s pour r?f?rence.
 - `sources/templates/` : gabarits fournis pour les pages.
 - `sources/stitch-reference/` : r?f?rence Stitch conserv?e avec le d?p?t.
